@@ -156,7 +156,12 @@ public class BundleWrapper
 		default:
 			throw new NotImplementedException();
 		}
+#if !UNITY_PSP2 || UNITY_EDITOR
 		OnScreenLog.Instance.AddLine(empty + " iscached=" + Caching.IsVersionCached(empty, mDownloadVersion));
+#else
+		// The PS Vita player has no asset bundle cache.
+		OnScreenLog.Instance.AddLine(empty + " iscached=False");
+#endif
 	}
 
 	private void MakeBundleInvalid()

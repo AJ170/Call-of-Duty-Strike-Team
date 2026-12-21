@@ -32,7 +32,11 @@ public class ProbeKiller : MonoBehaviour
 				}
 			}
 			Array.Resize(ref array3, newSize);
+#if UNITY_EDITOR
+			// Since Unity 2018 the probe positions can only be changed in the editor. Nothing in the game calls
+			// Execute; it is a level-editing tool.
 			lightProbeGroup.probePositions = array3;
+#endif
 		}
 	}
 }

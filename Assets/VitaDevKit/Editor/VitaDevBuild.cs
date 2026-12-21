@@ -1,0 +1,158 @@
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.Build.Reporting;
+using UnityEngine;
+
+// PS Vita Development (profiling) build that runs on a retail (HENkaku / taiHEN) console, for any Unity 2018.2.19f1
+// project. Builds the enabled scenes of Build Settings into Builds/PSVita_dev (a release build elsewhere is never
+// replaced), then:
+//   * patches the devkit-only calls out of Unity's Development player (VitaDevPlayerPatch), without which it crashes
+//     right after launch on a retail console;
+//   * makes the player connect to this PC's editor at startup (Media/boot.config player-connection-mode=Connect), so
+//     Unity's Profiler window gets it: the editor cannot reach a listening player on a retail Vita. Untick
+//     Tools > PS Vita > Profiler connects to this editor to keep it listening. With Connect and no editor listening,
+//     the player retries every 4 s and blocks its main thread; with the Profiler window open the whole run is
+//     profiled (much slower), so compare frame rates only between runs made the same way.
+// Pack Builds/PSVita_dev into a .vpk the way you pack release builds. The PS Vita build type in Build Settings must
+// make a folder (<name>.self + Media), not a .vpk: the player is patched before packing.
+//
+// Batch mode: Unity.exe -batchmode -quit -projectPath <project> -buildTarget PSP2
+//             -executeMethod VitaDevBuild.BuildDevelopment -logFile <log> [-vitalisten]
+public static class VitaDevBuild
+{
+	public const string OutputPath = "Builds/PSVita_dev";
+
+	private const string ConnectPref = "VitaDevKit.ConnectToEditor";
+	private const string ConnectMenu = "Tools/PS Vita/Profiler connects to this editor";
+
+	[MenuItem("Tools/PS Vita/Build Development (retail, profiling)", false, 1)]
+	public static void BuildDevelopment()
+	{
+		BuildResult result = Build(OutputPath);
+		if (Application.isBatchMode)
+		{
+			EditorApplication.Exit(result == BuildResult.Succeeded ? 0 : 1);
+		}
+		else if (result == BuildResult.Succeeded)
+		{
+			EditorUtility.RevealInFinder(Path.Combine(OutputPath, "Media"));
+		}
+	}
+
+	// a Development build made elsewhere (Build Settings window, another script): patch it the same way
+	[MenuItem("Tools/PS Vita/Patch a Development build folder for retail...", false, 2)]
+	public static void PatchFolder()
+	{
+		string folder = EditorUtility.OpenFolderPanel("Development build folder (holds <name>.self and Media)", "Builds", "");
+		if (string.IsNullOrEmpty(folder))
+		{
+			return;
+		}
+		if (VitaDevPlayerPatch.Patch(folder))
+		{
+			SetConnection(folder, EditorPrefs.GetBool(ConnectPref, true));
+			EditorUtility.DisplayDialog("PS Vita", "Patched for retail consoles: " + folder, "OK");
+		}
+		else
+		{
+			EditorUtility.DisplayDialog("PS Vita", "Not patched: see the Console.", "OK");
+		}
+	}
+
+	[MenuItem(ConnectMenu, false, 20)]
+	private static void ToggleConnect()
+	{
+		EditorPrefs.SetBool(ConnectPref, !EditorPrefs.GetBool(ConnectPref, true));
+	}
+
+	[MenuItem(ConnectMenu, true)]
+	private static bool ToggleConnectValidate()
+	{
+		Menu.SetChecked(ConnectMenu, EditorPrefs.GetBool(ConnectPref, true));
+		return true;
+	}
+
+	public static BuildResult Build(string outputPath)
+	{
+		string[] scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
+		if (scenes.Length == 0)
+		{
+			Debug.LogError("[VitaDevKit] no enabled scenes in Build Settings");
+			return BuildResult.Failed;
+		}
+		BuildPlayerOptions options = new BuildPlayerOptions
+		{
+			scenes = scenes,
+			locationPathName = outputPath,
+			target = BuildTarget.PSP2,
+			options = BuildOptions.Development
+		};
+		// A release PS Vita player with "Use Player Log" off passes no Debug.Log message on; on for this build.
+		bool previousPlayerLog = PlayerSettings.usePlayerLog;
+		PlayerSettings.usePlayerLog = true;
+		// On a retail Vita every log stack trace fails ("backtrace failed 0x80020008") and that spam pushes the real
+		// messages out of the console buffer kept in crash dumps: no stack traces in this build.
+		LogType[] logTypes = (LogType[])Enum.GetValues(typeof(LogType));
+		StackTraceLogType[] previousStackTraces = logTypes.Select(t => PlayerSettings.GetStackTraceLogType(t)).ToArray();
+		foreach (LogType t in logTypes)
+		{
+			PlayerSettings.SetStackTraceLogType(t, StackTraceLogType.None);
+		}
+		// Mono only: the PS Vita Mono runtime does not turn a null dereference in AOT code into a NullReferenceException
+		// (the process dies); explicit null checks make it throw as on PC.
+		string previousMonoDebug = Environment.GetEnvironmentVariable("MONO_DEBUG");
+		if (PlayerSettings.GetScriptingBackend(BuildTargetGroup.PSP2) == ScriptingImplementation.Mono2x)
+		{
+			Environment.SetEnvironmentVariable("MONO_DEBUG", "explicit-null-checks");
+		}
+		BuildReport report;
+		try
+		{
+			report = BuildPipeline.BuildPlayer(options);
+		}
+		finally
+		{
+			Environment.SetEnvironmentVariable("MONO_DEBUG", previousMonoDebug);
+			PlayerSettings.usePlayerLog = previousPlayerLog;
+			for (int i = 0; i < logTypes.Length; i++)
+			{
+				PlayerSettings.SetStackTraceLogType(logTypes[i], previousStackTraces[i]);
+			}
+		}
+		BuildResult result = report.summary.result;
+		if (result == BuildResult.Succeeded)
+		{
+			if (!VitaDevPlayerPatch.Patch(outputPath))
+			{
+				result = BuildResult.Failed;
+			}
+			else
+			{
+				bool listen = Array.IndexOf(Environment.GetCommandLineArgs(), "-vitalisten") >= 0;
+				SetConnection(outputPath, !listen && EditorPrefs.GetBool(ConnectPref, true));
+			}
+		}
+		Debug.Log(string.Format("[VitaDevKit] result={0} errors={1} warnings={2} size={3} time={4} ({5})",
+			result, report.summary.totalErrors, report.summary.totalWarnings, report.summary.totalSize, report.summary.totalTime, outputPath));
+		return result;
+	}
+
+	// Connect: the player reaches this PC's editor at startup (BuildOptions.ConnectWithProfiler does not change the PS
+	// Vita's boot.config). Listen: Unity's default, for runs without the editor.
+	public static void SetConnection(string buildFolder, bool connect)
+	{
+		string bootConfig = Path.Combine(buildFolder, "Media/boot.config");
+		if (!File.Exists(bootConfig))
+		{
+			Debug.LogWarning("[VitaDevKit] no " + bootConfig);
+			return;
+		}
+		string text = File.ReadAllText(bootConfig);
+		text = connect ? text.Replace("player-connection-mode=Listen", "player-connection-mode=Connect")
+			: text.Replace("player-connection-mode=Connect", "player-connection-mode=Listen");
+		File.WriteAllText(bootConfig, text);
+		Debug.Log("[VitaDevKit] dev player " + (connect ? "connects to the editor's profiler" : "listens (no editor needed)") + " (" + bootConfig + ")");
+	}
+}

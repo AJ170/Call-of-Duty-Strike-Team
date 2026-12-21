@@ -75,7 +75,10 @@ public class BundleManager : MonoBehaviour
 	public void ClearCache()
 	{
 		OnScreenLog.Instance.AddLine("Clearning asset bundle cache...");
+#if !UNITY_PSP2 || UNITY_EDITOR
+		// The PS Vita player has no asset bundle cache.
 		Caching.ClearCache();
+#endif
 		BundleWrapper.ResetStaticData();
 		OnScreenLog.Instance.AppendToLine("done");
 		BundleWrapper.SetAssetBundleSubPath(mVersionData.content[0]);
