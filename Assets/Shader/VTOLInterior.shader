@@ -73,7 +73,7 @@ Shader "Corona/Effects/VTOL Interior"
                   o.texcoord3 = normalize(mul(unity_ObjectToWorld, tmpvar_5).xyz);
                 return o;
             }
-            float4 frag(v2f i) : SV_TARGET
+            float4 frag(v2f i) : SV_Target
             {
                   float4 tmpvar_1;
                   float4 tmpvar_2;

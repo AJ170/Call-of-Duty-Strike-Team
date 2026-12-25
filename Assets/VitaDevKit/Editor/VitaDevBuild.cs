@@ -122,6 +122,13 @@ public static class VitaDevBuild
 			}
 		}
 		BuildResult result = report.summary.result;
+		// Unity 2018.2's PS Vita build reports Succeeded even when il2cpp.exe or the linker failed; the output folder is
+		// then missing. The cause is in the log: search for "IL2CPP error" and "undefined symbol".
+		if (result == BuildResult.Succeeded && !Directory.Exists(Path.Combine(outputPath, "Media")))
+		{
+			Debug.LogError("[VitaDevKit] Unity reported success but wrote no player to " + outputPath + ": the script compile or link failed, see the log (IL2CPP error / undefined symbol)");
+			result = BuildResult.Failed;
+		}
 		if (result == BuildResult.Succeeded)
 		{
 			if (!VitaDevPlayerPatch.Patch(outputPath))

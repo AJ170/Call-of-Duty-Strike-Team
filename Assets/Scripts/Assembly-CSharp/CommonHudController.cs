@@ -642,7 +642,7 @@ public class CommonHudController : MonoBehaviour
 
 	private void CheckTapZone(Vector2 position)
 	{
-		if (!Application.isMobilePlatform)
+		if (!TouchPlatform.IsTouch)
 		{
 			mActiveTapZones = 0;
 			return;
@@ -2040,7 +2040,7 @@ public class CommonHudController : MonoBehaviour
 
 	public void OnContextInteractionButtonClick()
 	{
-		if (Application.isMobilePlatform)
+		if (TouchPlatform.IsTouch)
 		{
 			CallContextInteraction();
 		}
@@ -2552,7 +2552,7 @@ public class CommonHudController : MonoBehaviour
 		}
 #endif
 		MeleePressed = false;
-		bool separateMelee = !Application.isMobilePlatform;
+		bool separateMelee = !TouchPlatform.IsTouch;
 		bool meleeInput = separateMelee ? mMeleePressedBuffer : mTriggerPressedBuffer;
 		if (flag && firstPersonActor != null && firstPersonActor.realCharacter != null)
 		{

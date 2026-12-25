@@ -54,7 +54,7 @@ Shader "Corona/Effects/BloodEffect"
                   o.texcoord0 = tmpvar_3;
                 return o;
             }
-            float4 frag(v2f i) : SV_TARGET
+            float4 frag(v2f i) : SV_Target
             {
                   float4 colour_1;
                   float4 tmpvar_2;

@@ -77,7 +77,7 @@ Shader "Corona/Effects/RainSplashes"
                   o.texcoord3 = tmpvar_4;
                 return o;
             }
-            float4 frag(v2f i) : SV_TARGET
+            float4 frag(v2f i) : SV_Target
             {
                   float4 tmpvar_1;
                   tmpvar_1 = tex2D (_Splashes, i.texcoord2);

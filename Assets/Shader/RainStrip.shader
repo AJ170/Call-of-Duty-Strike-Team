@@ -73,7 +73,7 @@ Shader "Corona/Effects/RainStrip"
                   o.texcoord2 = tmpvar_4;
                 return o;
             }
-            float4 frag(v2f i) : SV_TARGET
+            float4 frag(v2f i) : SV_Target
             {
                   float2 mainUV_1;
                   float4 tmpvar_2;

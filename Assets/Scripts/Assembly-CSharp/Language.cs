@@ -155,7 +155,7 @@ public static class Language
     private static string GetLanguageFileContents(string sheetTitle)
     {
         string fileName = string.Concat(currentLanguage, "_", sheetTitle);
-        if (!Application.isMobilePlatform)
+        if (!TouchPlatform.IsTouch)
         {
             TextAsset desktopSheet = Resources.Load<TextAsset>("Languages/PC/" + fileName);
             if (desktopSheet != null)

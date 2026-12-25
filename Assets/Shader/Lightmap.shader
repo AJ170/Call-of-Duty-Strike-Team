@@ -69,7 +69,7 @@ Shader "Corona/Lightmap/Base"
                   o.texcoord5 = tmpvar_4;
                 return o;
             }
-            float4 frag(v2f i) : SV_TARGET
+            float4 frag(v2f i) : SV_Target
             {
                   float4 tmpvar_1;
                   tmpvar_1.w = 1.0;

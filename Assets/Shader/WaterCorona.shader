@@ -61,7 +61,7 @@ Shader "Corona/Water/Corona"
                   o.texcoord2 = tmpvar_1;
                 return o;
             }
-            float4 frag(v2f i) : SV_TARGET
+            float4 frag(v2f i) : SV_Target
             {
                   float fresnel_1;
                   float3 viewDir_2;
@@ -73,7 +73,7 @@ Shader "Corona/Water/Corona"
                   float tmpvar_5;
                   tmpvar_5 = dot (viewDir_2, tmpvar_4);
                   fresnel_1 = tmpvar_5;
-                  return tex2D (_ColorControl, (fresnel_1));
+                  return tex2D (_ColorControl, float2(fresnel_1, fresnel_1));
             }
             ENDCG
         }

@@ -154,7 +154,7 @@ Shader "Hidden/ProbeNormalmapSpecmapSpecLookup NoFogFading"
                   o.texcoord5 = tmpvar_7;
                 return o;
             }
-            float4 frag(v2f i) : SV_TARGET
+            float4 frag(v2f i) : SV_Target
             {
                   float tmpvar_1;
                   float spec_2;

@@ -53,7 +53,7 @@ Shader "Corona/Effects/SoldierPath"
                   o.texcoord0 = v.texcoord0.xy;
                 return o;
             }
-            float4 frag(v2f i) : SV_TARGET
+            float4 frag(v2f i) : SV_Target
             {
                   float2 tmpvar_1;
                   tmpvar_1.y = i.texcoord0.y;
@@ -115,7 +115,7 @@ Shader "Corona/Effects/SoldierPath"
                   o.texcoord0 = v.texcoord0.xy;
                 return o;
             }
-            float4 frag(v2f i) : SV_TARGET
+            float4 frag(v2f i) : SV_Target
             {
                   float2 tmpvar_1;
                   tmpvar_1.y = i.texcoord0.y;

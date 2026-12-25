@@ -66,7 +66,7 @@ Shader "Corona/HUD/AnimatedScreenBackground"
                   o.texcoord2 = tmpvar_3;
                 return o;
             }
-            float4 frag(v2f i) : SV_TARGET
+            float4 frag(v2f i) : SV_Target
             {
                   float4 tileColour_1;
                   float alpha_2;

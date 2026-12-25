@@ -103,7 +103,7 @@ Shader "Corona/Probe/Base"
                   o.texcoord5 = tmpvar_3;
                 return o;
             }
-            float4 frag(v2f i) : SV_TARGET
+            float4 frag(v2f i) : SV_Target
             {
                   float4 tmpvar_1;
                   tmpvar_1.w = 1.0;
@@ -237,7 +237,7 @@ Shader "Corona/Probe/Base"
                   o.texcoord5 = tmpvar_3;
                 return o;
             }
-            float4 frag(v2f i) : SV_TARGET
+            float4 frag(v2f i) : SV_Target
             {
                   float4 tmpvar_1;
                   tmpvar_1.w = 1.0;

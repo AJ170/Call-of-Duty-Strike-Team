@@ -79,7 +79,7 @@ Shader "Corona/Water/Waves"
                   o.texcoord2 = tmpvar_3;
                 return o;
             }
-            float4 frag(v2f i) : SV_TARGET
+            float4 frag(v2f i) : SV_Target
             {
                   float4 mainUVs_1;
                   float2 offsets_2;

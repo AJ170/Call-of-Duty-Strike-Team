@@ -41,7 +41,7 @@ Shader "Color Space/YCrCbtoRGB"
                   o.texcoord0 = ((v.texcoord0.xy * _YTex_ST.xy) + _YTex_ST.zw);
                 return o;
             }
-            float4 frag(v2f i) : SV_TARGET
+            float4 frag(v2f i) : SV_Target
             {
                   float4 rgbVec;
                   float4 yuvVec;

@@ -130,7 +130,7 @@ Shader "Corona/Effects/CloseSnow2"
                   o.color = tmpvar_3;
                 return o;
             }
-            float4 frag(v2f i) : SV_TARGET
+            float4 frag(v2f i) : SV_Target
             {
                   float4 tmpvar_1;
                   tmpvar_1.xyz = float3(1.0, 1.0, 1.0);

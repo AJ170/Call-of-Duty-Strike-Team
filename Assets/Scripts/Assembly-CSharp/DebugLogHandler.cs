@@ -76,11 +76,12 @@ public class DebugLogHandler : SingletonMonoBehaviour
 	public void SaveOutLogFile()
 	{
 		UnRegisterCallback();
-		string path = Application.persistentDataPath + Path.DirectorySeparatorChar + logFile;
+		string path = VitaPaths.PersistentDataPath + Path.DirectorySeparatorChar + logFile;
 		if (File.Exists(path))
 		{
 			File.Delete(path);
 		}
+		VitaPaths.PrepareWrite(path);
 		using (FileStream fileStream = new FileStream(path, FileMode.OpenOrCreate))
 		{
 			try
@@ -103,7 +104,7 @@ public class DebugLogHandler : SingletonMonoBehaviour
 	public void LoadLogFile()
 	{
 		UnRegisterCallback();
-		string path = Application.persistentDataPath + Path.DirectorySeparatorChar + logFile;
+		string path = VitaPaths.PersistentDataPath + Path.DirectorySeparatorChar + logFile;
 		if (File.Exists(path))
 		{
 			using (FileStream fileStream = new FileStream(path, FileMode.Open))

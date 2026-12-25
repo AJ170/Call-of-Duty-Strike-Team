@@ -53,7 +53,7 @@ Shader "Corona/FX/AdditiveBlend"
                   o.texcoord0 = tmpvar_1;
                 return o;
             }
-            float4 frag(v2f i) : SV_TARGET
+            float4 frag(v2f i) : SV_Target
             {
                   return (tex2D (_MainTex, i.texcoord0) * _TintColor);
             }

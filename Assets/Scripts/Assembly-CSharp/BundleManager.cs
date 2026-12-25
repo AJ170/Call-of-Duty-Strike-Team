@@ -101,12 +101,20 @@ public class BundleManager : MonoBehaviour
 
 	public void Start()
 	{
-		DirectoryInfo directoryInfo = new DirectoryInfo(Application.persistentDataPath);
-		FileInfo[] files = directoryInfo.GetFiles();
-		FileInfo[] array = files;
-		foreach (FileInfo fileInfo in array)
+		// The listing is only for the on-screen log: a folder that cannot be read (PS Vita) must not stop the bundles loading.
+		try
 		{
-			OnScreenLog.Instance.AddLine("pf - " + fileInfo.Name);
+			DirectoryInfo directoryInfo = new DirectoryInfo(VitaPaths.PersistentDataPath);
+			FileInfo[] files = directoryInfo.GetFiles();
+			FileInfo[] array = files;
+			foreach (FileInfo fileInfo in array)
+			{
+				OnScreenLog.Instance.AddLine("pf - " + fileInfo.Name);
+			}
+		}
+		catch (Exception ex)
+		{
+			Debug.LogWarning("BundleManager: cannot list " + VitaPaths.PersistentDataPath + ": " + ex.Message);
 		}
 		OnScreenLog.Instance.AddLine("Looking for local resources...");
 		StringHolder stringHolder = Resources.Load("embeddedbundlelist", typeof(StringHolder)) as StringHolder;

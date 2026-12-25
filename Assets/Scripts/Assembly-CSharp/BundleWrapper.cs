@@ -173,7 +173,7 @@ public class BundleWrapper
 
 	private bool IsAssetTheSameAsVersionInPersistantData(byte[] bytes)
 	{
-		string text = Application.persistentDataPath + Path.DirectorySeparatorChar + mBundleName + ".assetbundle";
+		string text = VitaPaths.PersistentDataPath + Path.DirectorySeparatorChar + mBundleName + ".assetbundle";
 		OnScreenLog.Instance.AddLine("Comparing " + text + " against downloaded data...");
 		if (File.Exists(text))
 		{
@@ -196,7 +196,7 @@ public class BundleWrapper
 
 	private bool ReadAssetBundleFromPersistantData()
 	{
-		string text = Application.persistentDataPath + Path.DirectorySeparatorChar + mBundleName + ".assetbundle";
+		string text = VitaPaths.PersistentDataPath + Path.DirectorySeparatorChar + mBundleName + ".assetbundle";
 		OnScreenLog.Instance.AddLine("Reading " + text + "...");
 		if (File.Exists(text))
 		{
@@ -209,12 +209,13 @@ public class BundleWrapper
 
 	private void WriteAssetBundleToPersistantData(byte[] bytes)
 	{
-		string text = Application.persistentDataPath + Path.DirectorySeparatorChar + mBundleName + ".assetbundle";
+		string text = VitaPaths.PersistentDataPath + Path.DirectorySeparatorChar + mBundleName + ".assetbundle";
 		OnScreenLog.Instance.AddLine("Writing " + text + "...");
 		if (File.Exists(text))
 		{
 			File.Delete(text);
 		}
+		VitaPaths.PrepareWrite(text);
 		File.WriteAllBytes(text, bytes);
 	}
 

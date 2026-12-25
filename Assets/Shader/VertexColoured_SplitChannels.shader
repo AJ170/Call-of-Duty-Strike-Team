@@ -47,7 +47,7 @@ Shader "Sprite/Vertex Colored, Split Channels"
                   o.texcoord0 = v.texcoord0.xy;
                 return o;
             }
-            float4 frag(v2f i) : SV_TARGET
+            float4 frag(v2f i) : SV_Target
             {
                   float4 tmpvar_1;
                   tmpvar_1.xyz = tex2D (_MainTex, i.texcoord0).xyz;

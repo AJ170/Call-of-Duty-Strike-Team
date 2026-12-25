@@ -96,7 +96,17 @@ public class ProgressBar : MonoBehaviour
 			{
 				mWidthInPixels = (RightPin.transform.position.x - BackgroundBar.transform.position.x) / mPixelSize;
 			}
-			mHeightInPixels = (float)mainTexture.height * uVs.height;
+			if (uVs.width >= 1f && uVs.height >= 1f && BackgroundBar != null && BackgroundBar.height > 0f && mPixelSize > 0f)
+			{
+				// The fill sprite has no atlas rectangle (lost in the reconstructed project; most bars are like this),
+				// so the whole texture's height would be used and the bar becomes a tall box. Keep the height the
+				// background was authored with instead.
+				mHeightInPixels = BackgroundBar.height / mPixelSize;
+			}
+			else
+			{
+				mHeightInPixels = (float)mainTexture.height * uVs.height;
+			}
 			ForegroundBar.SetSize(0f, mHeightInPixels * mPixelSize);
 			BackgroundBar.SetSize(mWidthInPixels * mPixelSize, mHeightInPixels * mPixelSize);
 			if (PreviewBar != null)

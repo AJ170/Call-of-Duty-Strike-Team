@@ -34,7 +34,7 @@ Shader "Hidden/FirstPersonTransition"
                   o.vertex = UnityObjectToClipPos(v.vertex);
                 return o;
             }
-            float4 frag(v2f i) : SV_TARGET
+            float4 frag(v2f i) : SV_Target
             {
                   return _Color;
             }

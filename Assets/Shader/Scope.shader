@@ -40,7 +40,7 @@ Shader "Corona/HUD/Scope"
                   o.texcoord0 = tmpvar_1;
                 return o;
             }
-            float4 frag(v2f i) : SV_TARGET
+            float4 frag(v2f i) : SV_Target
             {
                   float4 main_1;
                   float4 scope_2;

@@ -145,7 +145,7 @@ Shader "Corona/Effects/Datapad [ViewModel]"
                   o.texcoord6 = tmpvar_7;
                 return o;
             }
-            float4 frag(v2f i) : SV_TARGET
+            float4 frag(v2f i) : SV_Target
             {
                   float4 diffusemap_1;
                   float4 tmpvar_2;

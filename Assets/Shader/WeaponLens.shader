@@ -160,7 +160,7 @@ Shader "Corona/Effects/WeaponLens [ViewModel]"
                   o.texcoord4 = tmpvar_5;
                 return o;
             }
-            float4 frag(v2f i) : SV_TARGET
+            float4 frag(v2f i) : SV_Target
             {
                   float specDotPow_1;
                   float specDot_2;

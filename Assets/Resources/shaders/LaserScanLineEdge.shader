@@ -69,7 +69,7 @@ Shader "Corona/Effects/LaserScanLineEdge"
                   o.color = v.color;
                 return o;
             }
-            float4 frag(v2f i) : SV_TARGET
+            float4 frag(v2f i) : SV_Target
             {
                   float2 uv_1;
                   float4 col_2;
