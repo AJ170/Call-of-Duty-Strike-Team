@@ -8,8 +8,9 @@ using UnityEngine.SceneManagement;
 // ux0:data/CODStrikeTeam/boot.txt, rewritten on every launch: what the player reports at startup, whether a new file
 // could be created and deleted (see VitaPaths), every scene load, the first touches and button presses, and the first
 // log lines (errors and exceptions with their stack, a repeated message three times, up to MaxLines in total). It
-// also writes frames.txt: where the frame time goes, every ten seconds (see FrameWatcher). A release build does
-// nothing here.
+// also writes frames.txt: where the frame time goes, every ten seconds (see FrameWatcher), and starts a mission by
+// itself when autostart.txt asks for one (see AutoStart; used by Tools/VitaDevKit/vita_playtest.py). A release build
+// does nothing here.
 public static class VitaBootLog
 {
 #if UNITY_PSP2 && !UNITY_EDITOR
@@ -58,6 +59,9 @@ public static class VitaBootLog
 #endif
 			Add("boot " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + ", Unity " + Application.unityVersion + ", " + backend + ", " + Application.platform);
 			Add("processors " + SystemInfo.processorCount + ", memory " + SystemInfo.systemMemorySize + " MB");
+			Add("graphics '" + SystemInfo.graphicsDeviceName + "', render thread " + (SystemInfo.graphicsMultiThreaded ? "yes" : "NO")
+				+ ", fixed step " + Time.fixedDeltaTime.ToString("F3") + " s, longest step " + Time.maximumDeltaTime.ToString("F2") + " s, physics auto sync " + Physics.autoSyncTransforms
+				+ ", vsync " + QualitySettings.vSyncCount + ", target fps " + Application.targetFrameRate + ", quality " + QualitySettings.GetQualityLevel() + " '" + QualitySettings.names[QualitySettings.GetQualityLevel()] + "'");
 			Add("Application.persistentDataPath '" + Application.persistentDataPath + "', dataPath '" + Application.dataPath + "'");
 			Add("folder " + folder + (folderWasThere ? " was there" : " was missing") + ", now " + (Directory.Exists(folder) ? "exists" : "MISSING"));
 			Add("boot.txt " + (fileWasThere ? "was there" : "was missing") + ", after PrepareWrite " + (File.Exists(s_File) ? "exists" : "MISSING"));
@@ -85,6 +89,7 @@ public static class VitaBootLog
 			UnityEngine.Object.DontDestroyOnLoad(watcher);
 			watcher.AddComponent<InputWatcher>();
 			watcher.AddComponent<FrameWatcher>();
+			ReadAutoStart(folder, watcher);
 		}
 		catch (Exception)
 		{
@@ -119,35 +124,437 @@ public static class VitaBootLog
 					}
 				}
 			}
-			if (m_Keys < MaxEach && Input.anyKeyDown)
+			// every button the first time it goes down, and every axis the first time it is pushed each way: one
+			// session of play gives the console's whole numbering
+			if (Input.anyKeyDown)
 			{
-				m_Keys++;
 				string which = string.Empty;
-				for (KeyCode key = KeyCode.JoystickButton0; key <= KeyCode.JoystickButton19; key++)
+				for (int i = 0; i < m_ButtonSeen.Length; i++)
 				{
-					if (Input.GetKeyDown(key))
+					if (!m_ButtonSeen[i] && Input.GetKeyDown(KeyCode.JoystickButton0 + i))
 					{
-						which += " " + key;
+						m_ButtonSeen[i] = true;
+						which += " JoystickButton" + i;
 					}
 				}
-				if (Input.GetMouseButtonDown(0))
+				if (which.Length > 0)
 				{
-					which += " Mouse0";
+					AddNow("first press:" + which + ", touches " + Input.touchCount + ", axes" + Axes());
 				}
-				AddNow("anyKeyDown:" + (which.Length > 0 ? which : " (no joystick or mouse button)") + ", touches " + Input.touchCount);
+				else if (m_Keys < MaxEach)
+				{
+					m_Keys++;
+					AddNow("anyKeyDown:" + (Input.GetMouseButtonDown(0) ? " Mouse0" : " (no new joystick button)") + ", touches " + Input.touchCount);
+				}
 			}
-			if (m_Touches >= MaxEach && m_Keys >= MaxEach)
+			for (int i = 0; i < AxisNames.Length; i++)
 			{
-				enabled = false;
+				float value = Input.GetAxisRaw(AxisNames[i]);
+				int way = value > 0.6f ? 0 : (value < -0.6f ? 1 : -1);
+				if (way >= 0 && !m_AxisSeen[i * 2 + way])
+				{
+					m_AxisSeen[i * 2 + way] = true;
+					AddNow("first push: axis " + i + (way == 0 ? " positive" : " negative") + ", axes" + Axes());
+				}
 			}
+		}
+
+		// the input settings' AndAxis1 to AndAxis6 are the joystick's axes 0 to 5, nearly raw
+		private static readonly string[] AxisNames = new string[6] { "AndAxis1", "AndAxis2", "AndAxis3", "AndAxis4", "AndAxis5", "AndAxis6" };
+
+		private readonly bool[] m_ButtonSeen = new bool[20];
+
+		private readonly bool[] m_AxisSeen = new bool[12];
+
+		private static string Axes()
+		{
+			string text = string.Empty;
+			for (int i = 0; i < AxisNames.Length; i++)
+			{
+				text += " " + Input.GetAxisRaw(AxisNames[i]).ToString("F2");
+			}
+			return text;
 		}
 
 		private static void AddNow(string line)
 		{
-			if (s_Lines < MaxLines + 2 * MaxEach)
+			// not held back when the log is full: there are at most 2 * MaxEach + 32 of these lines
+			Add(Time.realtimeSinceStartup.ToString("F1") + " s " + line);
+			Flush();
+		}
+	}
+
+	// An unattended run. A file autostart.txt beside boot.txt holds one line: a mission scene's name (for example
+	// 01_Arc_Mission_S1_Baked), then optionally "invulnerable" (the player's soldiers cannot be hurt) and "combat"
+	// (every enemy is told where the player's soldiers are, the way the game's own spotting does). The file is
+	// deleted as soon as it is read, so the next launch by hand is a normal one.
+	private static void ReadAutoStart(string folder, GameObject watcher)
+	{
+		string file = folder + "/autostart.txt";
+		if (!File.Exists(file))
+		{
+			return;
+		}
+		string text = string.Empty;
+		try
+		{
+			text = File.ReadAllText(file);
+			File.Delete(file);
+			if (File.Exists(file))
 			{
-				Add(Time.realtimeSinceStartup.ToString("F1") + " s " + line);
-				Flush();
+				File.WriteAllText(file, string.Empty);
+			}
+		}
+		catch (Exception e)
+		{
+			Add("[autostart] autostart.txt: " + e.GetType().Name + " " + e.Message);
+		}
+		string scene = null;
+		bool invulnerable = false;
+		bool combat = false;
+		bool profile = false;
+		foreach (string word in text.Split(new char[] { ' ', '\t', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries))
+		{
+			long number;
+			if (word == "nocull")
+			{
+				// leave every sound playing, to measure what culling the inaudible ones saves
+				SoundManager.SoundInstance.CullInaudible = false;
+				Add("[autostart] inaudible sounds are not culled in this run");
+			}
+			else if (word == "occlusion")
+			{
+				// cameras use the baked occlusion query again (the Vita default is off), to compare
+				CameraManager.VitaUseOcclusionCulling = true;
+				Add("[autostart] cameras use occlusion culling in this run");
+			}
+			else if (word == "invulnerable")
+			{
+				invulnerable = true;
+			}
+			else if (word == "combat")
+			{
+				combat = true;
+			}
+			else if (word == "profile")
+			{
+				profile = true;
+			}
+			else if (scene == null && !long.TryParse(word, out number))
+			{
+				scene = word;
+			}
+		}
+		if (scene == null)
+		{
+			Add("[autostart] autostart.txt names no scene; normal launch");
+			Flush();
+			return;
+		}
+		Add("[autostart] asked for " + scene + (invulnerable ? ", invulnerable" : string.Empty) + (combat ? ", combat" : string.Empty) + "; autostart.txt " + (File.Exists(file) ? "emptied" : "deleted"));
+		Flush();
+		AutoStart auto = watcher.AddComponent<AutoStart>();
+		auto.Scene = scene;
+		auto.Invulnerable = invulnerable;
+		auto.Combat = combat;
+		auto.Profile = profile;
+	}
+
+	private class AutoStart : MonoBehaviour
+	{
+		public string Scene;
+
+		// how much the cameras draw, a few times during the run: the number to compare when a culling setting changes
+		private System.Collections.IEnumerator VisibleCensus()
+		{
+			for (int round = 0; round < 6; round++)
+			{
+				yield return new WaitForSeconds(20f);
+				int all = 0;
+				int visible = 0;
+				int batched = 0;
+				int big = 0;
+				float area = 0f;
+				foreach (Renderer renderer in UnityEngine.Object.FindObjectsOfType<Renderer>())
+				{
+					all++;
+					if (renderer.enabled && renderer.isVisible)
+					{
+						visible++;
+						if (renderer.isPartOfStaticBatch)
+						{
+							batched++;
+						}
+						Vector3 size = renderer.bounds.size;
+						if (size.x > 10f || size.y > 10f || size.z > 10f)
+						{
+							big++;
+						}
+						area += size.x * size.z;
+					}
+				}
+				Camera main = null;
+				foreach (Camera camera in Camera.allCameras)
+				{
+					if (main == null || camera.depth < main.depth)
+					{
+						main = camera;
+					}
+				}
+				Say("visible renderers " + visible + " of " + all + " (static-batched " + batched + ", over 10 m " + big + ", ground area " + area.ToString("F0") + " m2)"
+					+ (main != null ? "; " + main.name + " at " + main.transform.position.ToString("F0") + " facing " + main.transform.forward.ToString("F1") + ", occlusion " + (main.useOcclusionCulling ? "on" : "off") : string.Empty));
+			}
+		}
+
+		public bool Invulnerable;
+
+		public bool Combat;
+
+		// "profile": 30 s into the mission, Unity's own profiler records ProfileFrames frames into profile.raw beside
+		// boot.txt (every thread, every script call); Tools > PS Vita > Dump a profile reads it on the PC.
+		public bool Profile;
+
+		private const int ProfileFrames = 150;
+
+		private System.Collections.IEnumerator Record()
+		{
+			yield return new WaitForSeconds(30f);
+			string file = VitaPaths.PersistentDataPath + "/profile";
+			try
+			{
+				VitaPaths.PrepareWrite(file);
+				VitaPaths.PrepareWrite(file + ".raw");
+			}
+			catch (Exception)
+			{
+			}
+			UnityEngine.Profiling.Profiler.logFile = file;
+			UnityEngine.Profiling.Profiler.enableBinaryLog = true;
+			UnityEngine.Profiling.Profiler.enabled = true;
+			Say("profiler recording " + ProfileFrames + " frames to " + file + ".raw");
+			int first = Time.frameCount;
+			float begun = Time.realtimeSinceStartup;
+			while (Time.frameCount - first < ProfileFrames)
+			{
+				yield return null;
+			}
+			UnityEngine.Profiling.Profiler.enabled = false;
+			UnityEngine.Profiling.Profiler.enableBinaryLog = false;
+			UnityEngine.Profiling.Profiler.logFile = string.Empty;
+			yield return null;
+			string sizes = string.Empty;
+			foreach (string name in new string[] { file, file + ".raw" })
+			{
+				if (File.Exists(name))
+				{
+					sizes += " " + name + " " + new FileInfo(name).Length + " bytes";
+				}
+			}
+			Say("profiler stopped after " + (Time.realtimeSinceStartup - begun).ToString("F1") + " s:" + (sizes.Length > 0 ? sizes : " NO FILE"));
+		}
+
+		private static void Say(string line)
+		{
+			Add(Time.realtimeSinceStartup.ToString("F1") + " s [autostart] " + line);
+			Flush();
+		}
+
+		private System.Collections.IEnumerator Start()
+		{
+			// the front end: the splash screen (the globe loads on top of it) with the game's managers alive, for 10 s
+			float begun = Time.realtimeSinceStartup;
+			float since = -1f;
+			while (true)
+			{
+				string level = SceneManager.GetActiveScene().name;
+				bool frontEnd = (level == "Splash" || level.StartsWith("GlobeSelect")) && ActStructure.Instance != null && MissionListings.Instance != null;
+				if (!frontEnd)
+				{
+					since = -1f;
+				}
+				else if (since < 0f)
+				{
+					since = Time.realtimeSinceStartup;
+				}
+				else if (Time.realtimeSinceStartup - since > 10f)
+				{
+					break;
+				}
+				if (Time.realtimeSinceStartup - begun > 240f)
+				{
+					Say("FAILED: no front end after 240 s, scene " + level);
+					yield break;
+				}
+				yield return null;
+			}
+			string full = null;
+			try
+			{
+				int section;
+				MissionListings.eMissionID id = MissionListings.Instance.FindIDAndSectionForScene(Scene, out section);
+				if (section < 0)
+				{
+					Say("FAILED: " + Scene + " is not in the mission list");
+					yield break;
+				}
+				GameSettings.DisableLoadoutAndBriefing = true;
+				ActStructure.Instance.MissionStart(id, DifficultyMode.Regular, section);
+				full = MissionListings.Instance.Mission(id).Sections[section].SceneName;
+				Say("starting mission " + id + " section " + section + ", scene " + full + ", from " + SceneManager.GetActiveScene().name);
+				SceneLoader.AsyncLoadSceneWithLoadingScreen(full);
+			}
+			catch (Exception e)
+			{
+				Say("FAILED: " + e.GetType().Name + " " + e.Message);
+				yield break;
+			}
+			// in the mission: its scene is the active one and the HUD is a play HUD (after the opening cutscene)
+			begun = Time.realtimeSinceStartup;
+			since = -1f;
+			string last = null;
+			while (true)
+			{
+				GameSettings.DisableLoadoutAndBriefing = true;
+				string level = SceneManager.GetActiveScene().name;
+				HudStateController hud = HudStateController.Instance;
+				string state = level + ", hud " + (hud != null ? hud.State.ToString() : "none");
+				if (state != last)
+				{
+					last = state;
+					Say("now in " + state);
+				}
+				bool play = level.StartsWith(Scene) && hud != null && (hud.State == HudStateController.HudState.TPP || hud.State == HudStateController.HudState.FPP
+					|| hud.State == HudStateController.HudState.FPPLockedMountedWeapon || hud.State == HudStateController.HudState.Strategy);
+				if (!play)
+				{
+					since = -1f;
+				}
+				else if (since < 0f)
+				{
+					since = Time.realtimeSinceStartup;
+				}
+				else if (Time.realtimeSinceStartup - since > 3f)
+				{
+					break;
+				}
+				if (Time.realtimeSinceStartup - begun > 400f)
+				{
+					Say("FAILED: not playing 400 s after the load began, " + state);
+					yield break;
+				}
+				yield return null;
+			}
+			int soldiers = 0;
+			int mine = 0;
+			foreach (Actor actor in UnityEngine.Object.FindObjectsOfType<Actor>())
+			{
+				soldiers++;
+				if (actor.behaviour != null && actor.behaviour.PlayerControlled)
+				{
+					mine++;
+					if (Invulnerable && actor.health != null)
+					{
+						actor.health.Invulnerable = true;
+					}
+				}
+			}
+			Say("in mission " + SceneManager.GetActiveScene().name + ", hud " + HudStateController.Instance.State + ", soldiers " + soldiers + ", the player's " + mine
+				+ ", time scale " + Time.timeScale.ToString("F2"));
+			if (Profile)
+			{
+				StartCoroutine(Record());
+			}
+			StartCoroutine(VisibleCensus());
+			// what the frame is made of, once: the cameras, and how much there is to draw
+			try
+			{
+				string cameras = string.Empty;
+				foreach (Camera camera in Camera.allCameras)
+				{
+					cameras += " " + camera.name + "(depth " + camera.depth + ", mask " + camera.cullingMask.ToString("X") + ", clear " + camera.clearFlags + ", far " + camera.farClipPlane.ToString("F0")
+						+ (camera.targetTexture != null ? ", to " + camera.targetTexture.width + "x" + camera.targetTexture.height : string.Empty) + ")";
+				}
+				Say("cameras:" + cameras);
+				int renderers = 0;
+				int visible = 0;
+				int skinned = 0;
+				int skinnedVisible = 0;
+				foreach (Renderer renderer in UnityEngine.Object.FindObjectsOfType<Renderer>())
+				{
+					bool seen = renderer.enabled && renderer.isVisible;
+					renderers++;
+					if (seen)
+					{
+						visible++;
+					}
+					if (renderer is SkinnedMeshRenderer)
+					{
+						skinned++;
+						if (seen)
+						{
+							skinnedVisible++;
+						}
+					}
+				}
+				Say("renderers " + renderers + ", visible to some camera " + visible + "; skinned " + skinned + ", visible " + skinnedVisible
+					+ "; lights " + UnityEngine.Object.FindObjectsOfType<Light>().Length + ", particle systems " + UnityEngine.Object.FindObjectsOfType<ParticleSystem>().Length
+					+ ", legacy animations " + UnityEngine.Object.FindObjectsOfType<Animation>().Length + ", audio sources " + UnityEngine.Object.FindObjectsOfType<AudioSource>().Length
+					+ ", rigidbodies " + UnityEngine.Object.FindObjectsOfType<Rigidbody>().Length + ", colliders " + UnityEngine.Object.FindObjectsOfType<Collider>().Length);
+				// which audio sources the engine updates every frame (enabled, on an active object), and whether each
+				// could be heard: the answer decides what a culling rule may touch
+				AudioListener listener = UnityEngine.Object.FindObjectOfType<AudioListener>();
+				Vector3 ear = listener != null ? listener.transform.position : Vector3.zero;
+				AudioSource[] sources = UnityEngine.Object.FindObjectsOfType<AudioSource>();
+				int live = 0;
+				for (int i = 0; i < sources.Length; i++)
+				{
+					AudioSource a = sources[i];
+					if (!a.enabled || !a.gameObject.activeInHierarchy)
+					{
+						continue;
+					}
+					live++;
+					Say("audio " + a.gameObject.name + (a.transform.parent != null ? " <" + a.transform.parent.name : "") + ": clip " + (a.clip != null ? a.clip.name : "none")
+						+ (a.isPlaying ? ", playing" : ", silent") + (a.loop ? ", loop" : "") + ", 3D " + a.spatialBlend.ToString("F1") + ", " + a.rolloffMode
+						+ " " + a.minDistance.ToString("F0") + "-" + a.maxDistance.ToString("F0") + " m, volume " + a.volume.ToString("F2") + (a.mute ? " muted" : "")
+						+ ", " + (a.transform.position - ear).magnitude.ToString("F0") + " m away");
+				}
+				Say("audio: " + live + " of " + sources.Length + " sources are updated every frame, " + SoundManager.SoundInstance.CulledNow + " culled as inaudible");
+			}
+			catch (Exception e)
+			{
+				Say("scene count failed: " + e.GetType().Name + " " + e.Message);
+			}
+			while (Combat)
+			{
+				yield return new WaitForSeconds(3f);
+				Actor[] all = UnityEngine.Object.FindObjectsOfType<Actor>();
+				foreach (Actor p in all)
+				{
+					if (p.awareness == null || p.awareness.faction != FactionHelper.Category.Player)
+					{
+						continue;
+					}
+					if (Invulnerable && p.health != null)
+					{
+						p.health.Invulnerable = true;
+					}
+					foreach (Actor e in all)
+					{
+						if (e == p || e.awareness == null || !FactionHelper.AreEnemies(p.awareness.faction, e.awareness.faction))
+						{
+							continue;
+						}
+						try
+						{
+							e.awareness.BecomeAware(p);
+							p.awareness.BecomeAware(e);
+						}
+						catch (Exception)
+						{
+						}
+					}
+				}
 			}
 		}
 	}
@@ -174,8 +581,67 @@ public static class VitaBootLog
 			"Shadows.RenderShadowMap", "Render.OpaqueGeometry", "Render.TransparentGeometry", "MeshSkinning.Render",
 			"Gfx.WaitForPresent", "Graphics.PresentAndSync", "WaitForTargetFPS",
 			"GUI.Repaint", "ParticleSystem.Update", "ParticleSystem.Draw", "AudioManager.Update", "NavMeshManager",
-			"GC.Collect", "Loading.UpdatePreloading"
+			"GC.Collect", "Loading.UpdatePreloading",
+			// the engine's own per-frame work on the main thread, for the question of what can leave it
+			"TransformChangedDispatch", "UpdateRendererBoundingVolumes", "FinalizeUpdateRendererBoundingVolumes",
+			"SkinnedMeshFinalizeUpdate", "SceneCulling", "CullSendEvents", "PrepareSceneNodes", "CullResults.CreateSharedRendererScene",
+			"RenderForward.RenderLoopJob", "Render.Mesh", "Material.SetPassUncached", "RenderTexture.SetActive",
+			"Physics.SyncColliderTransform", "Physics.SyncRigidbodyTransform", "Physics.UpdateBodies", "Physics.Interpolation",
+			"PreUpdate.AIUpdate", "Crowd.Pathfinding", "SynchronizeAgentTransformsToSimulation", "SynchronizeSimulationToAgentTransforms",
+			"AudioSource.Update", "PreUpdate.SendMouseEvents", "ParticleSystem.ScheduleGeometryJobs", "WaitForJobGroupID",
+			"UpdateScreenManagerAndInput", "PostLateUpdate.UpdateAudio"
 		};
+
+		// Every script callback and coroutine that has run has a profiler marker of its own ("RealCharacter.Update()",
+		// "SpriteAnimationPump.AnimationPump() [Coroutine: MoveNext]"). They are looked up again every third window and
+		// at a change of scene; the thirty that took most are written as a third line, "scripts".
+		private const int MaxScripts = 700;
+
+		private const int ScriptsShown = 30;
+
+		private System.Collections.Generic.List<string> m_ScriptNames = new System.Collections.Generic.List<string>();
+
+		private System.Collections.Generic.List<UnityEngine.Profiling.Recorder> m_ScriptRecorders = new System.Collections.Generic.List<UnityEngine.Profiling.Recorder>();
+
+		private long[] m_ScriptNanoseconds = new long[MaxScripts];
+
+		private int[] m_ScriptCalls = new int[MaxScripts];
+
+		private System.Collections.Generic.Dictionary<string, bool> m_ScriptKnown = new System.Collections.Generic.Dictionary<string, bool>();
+
+		private System.Collections.Generic.List<string> m_AllNames = new System.Collections.Generic.List<string>();
+
+		private string m_ScannedScene;
+
+		private void ScanScripts()
+		{
+			try
+			{
+				m_AllNames.Clear();
+				UnityEngine.Profiling.Sampler.GetNames(m_AllNames);
+				for (int i = 0; i < m_AllNames.Count && m_ScriptNames.Count < MaxScripts; i++)
+				{
+					string name = m_AllNames[i];
+					if (name == null || !(name.EndsWith("()") || name.IndexOf("[Coroutine") >= 0) || m_ScriptKnown.ContainsKey(name))
+					{
+						continue;
+					}
+					m_ScriptKnown[name] = true;
+					UnityEngine.Profiling.Recorder recorder = UnityEngine.Profiling.Recorder.Get(name);
+					if (!recorder.isValid)
+					{
+						continue;
+					}
+					recorder.enabled = true;
+					m_ScriptNames.Add(name);
+					m_ScriptRecorders.Add(recorder);
+				}
+				m_AllNames.Clear();
+			}
+			catch (Exception)
+			{
+			}
+		}
 
 		private UnityEngine.Profiling.Recorder[] m_Recorders;
 
@@ -196,6 +662,58 @@ public static class VitaBootLog
 		private int m_Windows;
 
 		private bool m_SkipFrame;
+
+		// Main-thread time per camera, from its culling to the end of its drawing (image effects come after that and
+		// are not in it; a camera rendered from inside another one's image effect is counted on its own).
+		private System.Collections.Generic.Dictionary<string, long> m_CameraTicks = new System.Collections.Generic.Dictionary<string, long>();
+
+		private System.Collections.Generic.Dictionary<string, int> m_CameraCalls = new System.Collections.Generic.Dictionary<string, int>();
+
+		private long[] m_CameraStart = new long[8];
+
+		private int m_CameraDepth;
+
+		private void OnEnable()
+		{
+			Camera.onPreCull += CameraBegins;
+			Camera.onPostRender += CameraEnds;
+		}
+
+		private void OnDisable()
+		{
+			Camera.onPreCull -= CameraBegins;
+			Camera.onPostRender -= CameraEnds;
+		}
+
+		private void CameraBegins(Camera camera)
+		{
+			if (m_CameraDepth < m_CameraStart.Length)
+			{
+				m_CameraStart[m_CameraDepth] = System.Diagnostics.Stopwatch.GetTimestamp();
+			}
+			m_CameraDepth++;
+		}
+
+		private void CameraEnds(Camera camera)
+		{
+			if (m_CameraDepth == 0)
+			{
+				return;
+			}
+			m_CameraDepth--;
+			if (m_CameraDepth >= m_CameraStart.Length)
+			{
+				return;
+			}
+			long ticks = System.Diagnostics.Stopwatch.GetTimestamp() - m_CameraStart[m_CameraDepth];
+			string name = camera.name;
+			long sum;
+			int calls;
+			m_CameraTicks.TryGetValue(name, out sum);
+			m_CameraCalls.TryGetValue(name, out calls);
+			m_CameraTicks[name] = sum + ticks;
+			m_CameraCalls[name] = calls + 1;
+		}
 
 		private void Start()
 		{
@@ -232,6 +750,11 @@ public static class VitaBootLog
 				m_Nanoseconds[i] += m_Recorders[i].elapsedNanoseconds;
 				m_Calls[i] += m_Recorders[i].sampleBlockCount;
 			}
+			for (int i = 0; i < m_ScriptRecorders.Count; i++)
+			{
+				m_ScriptNanoseconds[i] += m_ScriptRecorders[i].elapsedNanoseconds;
+				m_ScriptCalls[i] += m_ScriptRecorders[i].sampleBlockCount;
+			}
 			m_Frames++;
 			if (m_SkipFrame)
 			{
@@ -267,6 +790,54 @@ public static class VitaBootLog
 				m_Calls[i] = 0;
 			}
 			m_Text.Append("\r\n");
+			if (m_CameraTicks.Count > 0)
+			{
+				m_Text.Append("    cameras, ms per frame (renders per frame):");
+				foreach (System.Collections.Generic.KeyValuePair<string, long> pair in m_CameraTicks)
+				{
+					float ms = pair.Value * 1000f / System.Diagnostics.Stopwatch.Frequency / m_Frames;
+					if (ms >= 0.1f)
+					{
+						m_Text.Append(' ').Append(pair.Key).Append(' ').Append(ms.ToString("F1")).Append('(').Append(((float)m_CameraCalls[pair.Key] / m_Frames).ToString("F1")).Append("),");
+					}
+				}
+				m_Text.Append("\r\n");
+				m_CameraTicks.Clear();
+				m_CameraCalls.Clear();
+			}
+			m_CameraDepth = 0;
+			if (m_ScriptRecorders.Count > 0)
+			{
+				int[] order = new int[m_ScriptRecorders.Count];
+				for (int i = 0; i < order.Length; i++)
+				{
+					order[i] = i;
+				}
+				Array.Sort(order, (a, b) => m_ScriptNanoseconds[b].CompareTo(m_ScriptNanoseconds[a]));
+				m_Text.Append("    scripts, ms per frame (calls per frame), " + order.Length + " known:");
+				for (int i = 0; i < order.Length && i < ScriptsShown; i++)
+				{
+					int which = order[i];
+					float ms = m_ScriptNanoseconds[which] / 1000000f / m_Frames;
+					if (ms < 0.05f)
+					{
+						break;
+					}
+					m_Text.Append(' ').Append(m_ScriptNames[which]).Append(' ').Append(ms.ToString("F2")).Append('(').Append(((float)m_ScriptCalls[which] / m_Frames).ToString("F1")).Append(");");
+				}
+				m_Text.Append("\r\n");
+				for (int i = 0; i < order.Length; i++)
+				{
+					m_ScriptNanoseconds[i] = 0;
+					m_ScriptCalls[i] = 0;
+				}
+			}
+			string scene = SceneManager.GetActiveScene().name;
+			if (scene != m_ScannedScene || m_Windows % 3 == 0)
+			{
+				m_ScannedScene = scene;
+				ScanScripts();
+			}
 			try
 			{
 				File.WriteAllText(m_File, m_Text.ToString());
@@ -284,6 +855,10 @@ public static class VitaBootLog
 				for (int i = 0; i < m_Recorders.Length; i++)
 				{
 					m_Recorders[i].enabled = false;
+				}
+				for (int i = 0; i < m_ScriptRecorders.Count; i++)
+				{
+					m_ScriptRecorders[i].enabled = false;
 				}
 				enabled = false;
 			}

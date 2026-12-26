@@ -105,12 +105,28 @@ public class BlobShadow : MonoBehaviour
 		UnityEngine.Object.Destroy(base.gameObject);
 	}
 
+	private Material mShadowMaterial;
+
+	private Material ShadowMaterial()
+	{
+		if (mShadowMaterial == null)
+		{
+			mShadowMaterial = base.gameObject.GetComponent<Renderer>().material;
+		}
+		return mShadowMaterial;
+	}
+
 	private void PositionShadow()
 	{
 		Vector3 position = ShadowCaster.position;
 		position.y = ShadowCasterRoot.position.y + GroundOffset;
 		base.gameObject.transform.position = position;
-		base.gameObject.GetComponent<Renderer>().material.color = ShadowColour;
+		// the fades write their own alpha into the material, so only set the colour when it differs from what is there
+		Material material = ShadowMaterial();
+		if (material.color != ShadowColour)
+		{
+			material.color = ShadowColour;
+		}
 		RaycastHit hitInfo;
 		if (SnapToGround && Physics.Raycast(base.gameObject.transform.position, -Vector3.up, out hitInfo, 3f, 1))
 		{
@@ -125,9 +141,9 @@ public class BlobShadow : MonoBehaviour
 		{
 			mFadeAlpha = 0f;
 		}
-		Color color = base.gameObject.GetComponent<Renderer>().material.color;
+		Color color = ShadowMaterial().color;
 		color.a = mFadeAlpha;
-		base.gameObject.GetComponent<Renderer>().material.color = color;
+		ShadowMaterial().color = color;
 		return mFadeAlpha;
 	}
 
@@ -138,9 +154,9 @@ public class BlobShadow : MonoBehaviour
 		{
 			mFadeAlpha = 1f;
 		}
-		Color color = base.gameObject.GetComponent<Renderer>().material.color;
+		Color color = ShadowMaterial().color;
 		color.a = mFadeAlpha;
-		base.gameObject.GetComponent<Renderer>().material.color = color;
+		ShadowMaterial().color = color;
 		return mFadeAlpha;
 	}
 

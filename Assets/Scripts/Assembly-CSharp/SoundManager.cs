@@ -15,6 +15,15 @@ public class SoundManager : SingletonMonoBehaviour
 
 		private bool m_isPaused;
 
+		// Vita: a looping 3D sound that cannot be heard (volume 0, or beyond the end of its linear rolloff) has its
+		// AudioSource switched off so the engine stops updating it every frame; it starts again when it could be
+		// heard. To the rest of the game a culled sound is still playing.
+		public static bool CullInaudible = true;
+
+		public static int CulledNow;
+
+		private bool m_culled;
+
 		private GameObject m_sourceObj;
 
 		private float m_volume;
@@ -110,6 +119,7 @@ public class SoundManager : SingletonMonoBehaviour
 					}
 					else
 					{
+						Uncull();
 						m_soundObj.m_audioSource.Pause();
 					}
 					m_isPaused = value;
@@ -128,7 +138,7 @@ public class SoundManager : SingletonMonoBehaviour
 					if (audioSource != null)
 					{
 						bool flag = m_sfx != null && m_sfx.m_sfxData != null && m_sfx.m_sfxData.VolGroup != SoundFXData.VolumeGroup.FrontEnd && m_sfx.m_sfxData.VolGroup != SoundFXData.VolumeGroup.FrontEnd_Music;
-						result = IsPaused || (flag && m_lastTimescale < 0.001f) || audioSource.isPlaying;
+						result = m_culled || IsPaused || (flag && m_lastTimescale < 0.001f) || audioSource.isPlaying;
 					}
 				}
 				return result;
@@ -234,6 +244,7 @@ public class SoundManager : SingletonMonoBehaviour
 
 		public void Delete()
 		{
+			ForgetCull();
 			m_soundObj = null;
 			m_sfx = null;
 			m_sourceObj = null;
@@ -248,6 +259,7 @@ public class SoundManager : SingletonMonoBehaviour
 			m_sourceObj = sourceObj;
 			m_lastTimescale = 1f;
 			m_fadeDuration = 0f;
+			ForgetCull();
 			if (m_soundObj != null && m_sfx != null)
 			{
 				SoundFXData sfxData = m_sfx.m_sfxData;
@@ -281,8 +293,83 @@ public class SoundManager : SingletonMonoBehaviour
 			}
 		}
 
+		private void ForgetCull()
+		{
+			if (m_culled)
+			{
+				m_culled = false;
+				CulledNow--;
+			}
+		}
+
+		private void Uncull()
+		{
+			if (!m_culled)
+			{
+				return;
+			}
+			ForgetCull();
+			if (m_soundObj != null && m_soundObj.m_audioSource != null)
+			{
+				m_soundObj.m_audioSource.enabled = true;
+				// with time stopped the game keeps world sounds paused and starts them itself when time runs again
+				if (m_lastTimescale > 0.001f)
+				{
+					m_soundObj.m_audioSource.Play();
+				}
+			}
+		}
+
+		public void UpdateCull(int slot, bool hasEar, Vector3 ear)
+		{
+			if (m_soundObj == null || m_soundObj.m_audioSource == null)
+			{
+				return;
+			}
+			if (!CullInaudible)
+			{
+				Uncull();
+				return;
+			}
+			if (((Time.frameCount + slot) & 3) != 0)
+			{
+				return;
+			}
+			AudioSource audioSource = m_soundObj.m_audioSource;
+			bool silent = false;
+			if (hasEar && audioSource.loop && (m_soundObj.m_flags & PoolObjectFlags.Is2D) == 0 && !m_isPaused && m_fadeDuration == 0f && m_lastTimescale > 0.001f)
+			{
+				if (audioSource.volume <= 0.0005f)
+				{
+					silent = true;
+				}
+				else if (audioSource.spatialBlend >= 0.999f && audioSource.rolloffMode == AudioRolloffMode.Linear)
+				{
+					float limit = audioSource.maxDistance + (m_culled ? 3f : 5f);
+					silent = (m_soundObj.m_gameObj.transform.position - ear).sqrMagnitude > limit * limit;
+				}
+			}
+			if (silent)
+			{
+				if (!m_culled && audioSource.isPlaying)
+				{
+					m_culled = true;
+					CulledNow++;
+					audioSource.enabled = false;
+				}
+			}
+			else
+			{
+				Uncull();
+			}
+		}
+
 		public void Play()
 		{
+			if (m_culled)
+			{
+				return;
+			}
 			if (m_soundObj != null)
 			{
 				AudioSource audioSource = m_soundObj.m_audioSource;
@@ -295,6 +382,7 @@ public class SoundManager : SingletonMonoBehaviour
 
 		public void Stop()
 		{
+			ForgetCull();
 			if (m_soundObj != null)
 			{
 				AudioSource audioSource = m_soundObj.m_audioSource;
@@ -307,6 +395,12 @@ public class SoundManager : SingletonMonoBehaviour
 
 		public void StopAfterLoop()
 		{
+			if (m_culled)
+			{
+				// it cannot be heard, so there is no loop to let finish
+				Stop();
+				return;
+			}
 			if (m_soundObj != null && m_sfx.m_sfxData.m_loop)
 			{
 				AudioSource audioSource = m_soundObj.m_audioSource;
@@ -365,6 +459,10 @@ public class SoundManager : SingletonMonoBehaviour
 			}
 			bool isPlaying = audioSource.isPlaying;
 			audioSource.pitch = m_pitch * newTimescale;
+			if (m_culled)
+			{
+				return;
+			}
 			if (isPlaying)
 			{
 				if (newTimescale < 0.001f)
@@ -1382,6 +1480,12 @@ public class SoundManager : SingletonMonoBehaviour
 		}
 	}
 
+	private static int s_cullPlatform = -1;
+
+	private static AudioListener s_ear;
+
+	private static float s_nextEarSearch;
+
 	private void CleanupFinishedSounds()
 	{
 		for (int num = m_playingInstances.Count - 1; num >= 0; num--)
@@ -1434,6 +1538,28 @@ public class SoundManager : SingletonMonoBehaviour
 		{
 			SoundInstance soundInstance = m_playingInstances[i];
 			soundInstance.Update();
+		}
+		if (s_cullPlatform < 0)
+		{
+			s_cullPlatform = Application.platform == RuntimePlatform.PSP2 ? 1 : 0;
+		}
+		if (s_cullPlatform == 1)
+		{
+			if (s_ear == null || !s_ear.isActiveAndEnabled)
+			{
+				s_ear = null;
+				if (Time.unscaledTime >= s_nextEarSearch)
+				{
+					s_nextEarSearch = Time.unscaledTime + 1f;
+					s_ear = UnityEngine.Object.FindObjectOfType<AudioListener>();
+				}
+			}
+			bool hasEar = s_ear != null;
+			Vector3 ear = hasEar ? s_ear.transform.position : Vector3.zero;
+			for (int i = 0; i < m_playingInstances.Count; i++)
+			{
+				m_playingInstances[i].UpdateCull(i, hasEar, ear);
+			}
 		}
 		GameUpdate();
 	}

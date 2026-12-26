@@ -208,9 +208,52 @@ public class OptimisationManager : ScriptableObject, iSwrveUpdatable
 		return "unknown (" + text + ") - report please";
 	}
 
+#if UNITY_PSP2 && !UNITY_EDITOR
+	// PS Vita: the High tier, as on PC (bloom, depth of field, colour correction, extra decals, anti-aliasing).
+	// What made High slow on the console was how the post-processing was drawn, not that it was there (frames.txt,
+	// 2026-12-25: Camera.ImageEffects 15 to 50 ms of a 67 ms frame on the main thread); PostProcessGFXInterface now
+	// draws it in one pass on the Vita. To compare, put another tier's name (for example Iphone4S) in
+	// ux0:data/CODStrikeTeam/tier.txt.
+	public const HardwareType VitaDefaultHardware = HardwareType.High;
+
+	private static bool s_VitaHardwareRead;
+
+	private static HardwareType s_VitaHardware = VitaDefaultHardware;
+
+	private static HardwareType GetVitaHardware()
+	{
+		if (!s_VitaHardwareRead)
+		{
+			s_VitaHardwareRead = true;
+			string from = "default";
+			try
+			{
+				string file = VitaPaths.VitaFolder + "/tier.txt";
+				if (System.IO.File.Exists(file))
+				{
+					string text = System.IO.File.ReadAllText(file).Trim();
+					s_VitaHardware = (HardwareType)Enum.Parse(typeof(HardwareType), text, true);
+					from = "tier.txt";
+				}
+			}
+			catch (Exception e)
+			{
+				s_VitaHardware = VitaDefaultHardware;
+				from = "default, tier.txt not usable: " + e.Message;
+			}
+			Debug.Log("[Vita] hardware tier " + s_VitaHardware + " (" + from + ")");
+		}
+		return s_VitaHardware;
+	}
+#endif
+
 	public static HardwareType GetCurrentHardware()
 	{
+#if UNITY_PSP2 && !UNITY_EDITOR
+		return GetVitaHardware();
+#else
 		return HardwareType.High;
+#endif
 
 		if (Instance.PhoneModel == string.Empty)
 		{

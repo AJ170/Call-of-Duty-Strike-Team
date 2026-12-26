@@ -229,56 +229,8 @@ public class Moga_Input : MonoBehaviour
 
 	private void Update()
 	{
-		foreach (Dictionary<int, float> value in mAxes.Values)
-		{
-			foreach (int item in new List<int>(value.Keys))
-			{
-				//value[item] = mControllerManager.getAxisValue(item);
-			}
-		}
-		foreach (int item2 in new List<int>(mogaButtons.Keys))
-		{
-			/*int keyCode = mControllerManager.getKeyCode(item2);
-			switch (mogaButtons[item2])
-			{
-			case ButtonState.RELEASED:
-				if (keyCode == 0)
-				{
-					mogaButtons[item2] = ButtonState.PRESSING;
-				}
-				break;
-			case ButtonState.PRESSING:
-				if (keyCode == 1)
-				{
-					mogaButtons[item2] = ButtonState.RELEASING;
-				}
-				else
-				{
-					mogaButtons[item2] = ButtonState.PRESSED;
-				}
-				break;
-			case ButtonState.PRESSED:
-				mAnyKeyDown = true;
-				mAnyKey = true;
-				if (keyCode == 1)
-				{
-					mogaButtons[item2] = ButtonState.RELEASING;
-				}
-				break;
-			case ButtonState.RELEASING:
-				mAnyKeyDown = false;
-				mAnyKey = false;
-				if (keyCode == 0)
-				{
-					mogaButtons[item2] = ButtonState.PRESSING;
-				}
-				else
-				{
-					mogaButtons[item2] = ButtonState.RELEASED;
-				}
-				break;
-			}*/
-		}
+		// The controller polling that lived here is commented out in this reconstruction; what was left only built
+		// two throw-away lists every frame (48 allocations a frame on the Vita).
 	}
 
 	public static void RegisterMogaController()

@@ -1099,10 +1099,18 @@ public class CommonHudController : MonoBehaviour
 	{
 		bool isMogaBasic = Controller.GetIsMogaBasic();
 		bool isMogaPro = Controller.GetIsMogaPro();
+#if UNITY_PSP2 && !UNITY_EDITOR
+		// PS Vita: Select switches between the soldier's view and the map view (D-pad down is "follow me")
+		if (controllerState.select)
+		{
+			ZoomToggled();
+		}
+#else
 		if (isMogaPro && controllerState.leftShoulder.down)
 		{
 			ZoomToggled();
 		}
+#endif
 		if (!GameController.Instance.IsFirstPerson)
 		{
 			return;
@@ -1177,7 +1185,11 @@ public class CommonHudController : MonoBehaviour
 		{
 			SnapUnitRightButtonClick();
 		}
+#if UNITY_PSP2 && !UNITY_EDITOR
+		if (controllerState.dpad.down.down)
+#else
 		if ((!isMogaBasic && controllerState.dpad.down.down) || controllerState.select)
+#endif
 		{
 			ToggleFollowMe();
 		}

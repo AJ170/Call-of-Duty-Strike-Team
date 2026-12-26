@@ -82,6 +82,10 @@ public static class VitaDevBuild
 			Debug.LogError("[VitaDevKit] no enabled scenes in Build Settings");
 			return BuildResult.Failed;
 		}
+		if (!BuildBundle())
+		{
+			return BuildResult.Failed;
+		}
 		BuildPlayerOptions options = new BuildPlayerOptions
 		{
 			scenes = scenes,
@@ -108,6 +112,7 @@ public static class VitaDevBuild
 			Environment.SetEnvironmentVariable("MONO_DEBUG", "explicit-null-checks");
 		}
 		BuildReport report;
+		DateTime started = DateTime.Now;
 		try
 		{
 			report = BuildPipeline.BuildPlayer(options);
@@ -129,6 +134,16 @@ public static class VitaDevBuild
 			Debug.LogError("[VitaDevKit] Unity reported success but wrote no player to " + outputPath + ": the script compile or link failed, see the log (IL2CPP error / undefined symbol)");
 			result = BuildResult.Failed;
 		}
+		// ...or, when an earlier build is still in the folder, it is left as it was (seen 2026-12-25: three undefined
+		// symbols at link, "Succeeded", and the previous build's files untouched). The IL2CPP code module is written by
+		// every good build, so an old one means this build did not produce a player.
+		string codeModule = Path.Combine(outputPath, "Media/Modules/il2CppAssemblies.suprx");
+		if (result == BuildResult.Succeeded && PlayerSettings.GetScriptingBackend(BuildTargetGroup.PSP2) == ScriptingImplementation.IL2CPP
+			&& (!File.Exists(codeModule) || File.GetLastWriteTime(codeModule) < started))
+		{
+			Debug.LogError("[VitaDevKit] Unity reported success but the player in " + outputPath + " is from an earlier build: the script compile or link failed, see the log (IL2CPP error / undefined symbol)");
+			result = BuildResult.Failed;
+		}
 		if (result == BuildResult.Succeeded)
 		{
 			if (!VitaDevPlayerPatch.Patch(outputPath))
@@ -144,6 +159,49 @@ public static class VitaDevBuild
 		Debug.Log(string.Format("[VitaDevKit] result={0} errors={1} warnings={2} size={3} time={4} ({5})",
 			result, report.summary.totalErrors, report.summary.totalWarnings, report.summary.totalSize, report.summary.totalTime, outputPath));
 		return result;
+	}
+
+	// Assets that were added after a build was installed go into one asset bundle, not into the player's own asset
+	// files: an asset added to Resources (or to a scene) renumbers the references in every level file, and a
+	// changed-files update of the installed game then has to send nearly all of it. Everything in Assets/VitaBundle
+	// is built into Assets/StreamingAssets/vitabundle, which the player build copies as it is; the game loads it with
+	// AssetBundle.LoadFromFile(Application.streamingAssetsPath + "/vitabundle"). No such folder: nothing happens.
+	public const string BundleFolder = "Assets/VitaBundle";
+
+	public const string BundleFile = "Assets/StreamingAssets/vitabundle";
+
+	private static bool BuildBundle()
+	{
+		if (!AssetDatabase.IsValidFolder(BundleFolder))
+		{
+			return true;
+		}
+		string[] assets = AssetDatabase.FindAssets(string.Empty, new string[] { BundleFolder }).Select(g => AssetDatabase.GUIDToAssetPath(g))
+			.Where(a => !AssetDatabase.IsValidFolder(a)).Distinct().OrderBy(a => a, StringComparer.Ordinal).ToArray();
+		if (assets.Length == 0)
+		{
+			return true;
+		}
+		string work = "Builds/vitabundle_work";
+		Directory.CreateDirectory(work);
+		AssetBundleBuild build = new AssetBundleBuild { assetBundleName = "vitabundle", assetNames = assets };
+		AssetBundleManifest manifest = BuildPipeline.BuildAssetBundles(work, new AssetBundleBuild[] { build },
+			BuildAssetBundleOptions.ChunkBasedCompression, BuildTarget.PSP2);
+		string built = Path.Combine(work, "vitabundle");
+		if (manifest == null || !File.Exists(built))
+		{
+			Debug.LogError("[VitaDevKit] the asset bundle of " + BundleFolder + " was not built");
+			return false;
+		}
+		Directory.CreateDirectory(Path.GetDirectoryName(BundleFile));
+		bool same = File.Exists(BundleFile) && File.ReadAllBytes(BundleFile).SequenceEqual(File.ReadAllBytes(built));
+		if (!same)
+		{
+			File.Copy(built, BundleFile, true);
+			AssetDatabase.ImportAsset(BundleFile, ImportAssetOptions.ForceUpdate);
+		}
+		Debug.Log("[VitaDevKit] bundle " + BundleFile + ": " + assets.Length + " asset(s), " + new FileInfo(BundleFile).Length + " bytes, " + (same ? "unchanged" : "written") + " (" + string.Join(", ", assets) + ")");
+		return true;
 	}
 
 	// Connect: the player reaches this PC's editor at startup (BuildOptions.ConnectWithProfiler does not change the PS

@@ -198,6 +198,49 @@ public static class Controller
 		{
 			state.extended = false;
 		}
+#if UNITY_PSP2 && !UNITY_EDITOR
+		UpdateVita(ref state);
+	}
+
+	// PS Vita. Unity numbers the console's controls differently from the Android pads the code below was written for
+	// (numbers checked on consoles in other ports of the owner):
+	//   buttons 0 to 11 = Cross, Circle, Square, Triangle, L, R, Select, Start, D-pad up, right, down, left
+	//   axes 0 / 1 = left stick, 3 / 4 = right stick (up reads negative), 2 = L and R as one axis (R negative)
+	// Read the Android way, R turned the view left (axis 2 as the right stick's X), the right stick's left/right came
+	// out as look up/down (axis 3 as its Y), its up/down as the left trigger (axis 4), and the D-pad, Start and Select
+	// did nothing (arrow keys, Return, Escape).
+	// The console has no triggers, so the game's own layout for a pad with two shoulder buttons applies:
+	//   L aim, R fire, Cross interact / hold breath, Circle crouch, Square reload (hold: next weapon),
+	//   Triangle grenade (hold: claymore), D-pad left / right snap to a target, up next soldier, down follow me,
+	//   Start pause, Select switches between the soldier's view and the map view (CommonHudController).
+	private static void UpdateVita(ref State state)
+	{
+		state.extended = false;
+		state.connected = true;
+		EvaluateButton(ref state.a, KeyCode.JoystickButton0);
+		EvaluateButton(ref state.b, KeyCode.JoystickButton1);
+		EvaluateButton(ref state.x, KeyCode.JoystickButton2);
+		EvaluateButton(ref state.y, KeyCode.JoystickButton3);
+		EvaluateButton(ref state.leftShoulder, KeyCode.JoystickButton4);
+		EvaluateButton(ref state.rightShoulder, KeyCode.JoystickButton5);
+		EvaluateButton(ref state.dpad.up, KeyCode.JoystickButton8);
+		EvaluateButton(ref state.dpad.right, KeyCode.JoystickButton9);
+		EvaluateButton(ref state.dpad.down, KeyCode.JoystickButton10);
+		EvaluateButton(ref state.dpad.left, KeyCode.JoystickButton11);
+		state.select = Input.GetKeyDown(KeyCode.JoystickButton6);
+		state.pause = Input.GetKeyDown(KeyCode.JoystickButton7);
+		// the AndAxis entries of the input settings are plain axes 0 to 5
+		state.leftThumbstick.x = Input.GetAxis("AndAxis1");
+		state.leftThumbstick.y = 0f - Input.GetAxis("AndAxis2");
+		state.rightThumbstick.x = Input.GetAxis("AndAxis4");
+		state.rightThumbstick.y = 0f - Input.GetAxis("AndAxis5");
+		state.leftTrigger = default(Button);
+		state.rightTrigger = default(Button);
+	}
+
+	private static void UpdateAndroid(ref State state)
+	{
+#endif
 		state.connected = Moga_Input.GetControllerConnected();
 		EvaluateButton(ref state.a, KeyCode.JoystickButton0);
 		EvaluateButton(ref state.b, KeyCode.JoystickButton1);

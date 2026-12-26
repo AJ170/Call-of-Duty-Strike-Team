@@ -159,8 +159,28 @@ public class CameraManager : MonoBehaviour
 		}
 	}
 
+	// PS Vita: the baked occlusion query makes the main thread wait every frame and, measured on the console,
+	// costs far more than it saves (22.5 ms a frame without it against 32.6 ms with it in the first mission).
+	// Every camera skips it; set this to true to compare.
+	public static bool VitaUseOcclusionCulling;
+
+	private static bool sVitaCullHook;
+
+	private static void VitaPreCull(Camera camera)
+	{
+		if (camera.useOcclusionCulling != VitaUseOcclusionCulling)
+		{
+			camera.useOcclusionCulling = VitaUseOcclusionCulling;
+		}
+	}
+
 	private void Awake()
 	{
+		if (!sVitaCullHook && Application.platform == RuntimePlatform.PSP2)
+		{
+			sVitaCullHook = true;
+			Camera.onPreCull += VitaPreCull;
+		}
 		if (smInstance != null)
 		{
 			throw new Exception("Can not have multiple CameraManager");
