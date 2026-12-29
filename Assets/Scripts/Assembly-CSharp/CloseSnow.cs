@@ -79,6 +79,62 @@ public class CloseSnow : MonoBehaviour
 
 	private static bool g_CutSceneSwitch = true;
 
+	private struct SharedRay
+	{
+		public Vector3 Origin;
+
+		public Vector3 Direction;
+
+		public float Distance;
+
+		public int Mask;
+
+		public bool Hit;
+
+		public RaycastHit Info;
+	}
+
+	// The snow layers of a mission look along the same rays from the same camera: each different ray is cast once a frame.
+	private static readonly SharedRay[] s_Rays = new SharedRay[8];
+
+	private static int s_RayCount;
+
+	private static int s_RayFrame = -1;
+
+	private static int s_DefaultLayerMask;
+
+	private Renderer m_Renderer;
+
+	private static bool CastShared(Vector3 origin, Vector3 direction, float distance, int mask, out RaycastHit hitInfo)
+	{
+		int frame = Time.frameCount;
+		if (frame != s_RayFrame)
+		{
+			s_RayFrame = frame;
+			s_RayCount = 0;
+		}
+		for (int i = 0; i < s_RayCount; i++)
+		{
+			if (s_Rays[i].Mask == mask && s_Rays[i].Distance == distance && s_Rays[i].Origin.Equals(origin) && s_Rays[i].Direction.Equals(direction))
+			{
+				hitInfo = s_Rays[i].Info;
+				return s_Rays[i].Hit;
+			}
+		}
+		bool hit = Physics.Raycast(origin, direction, out hitInfo, distance, mask);
+		if (s_RayCount < s_Rays.Length)
+		{
+			s_Rays[s_RayCount].Origin = origin;
+			s_Rays[s_RayCount].Direction = direction;
+			s_Rays[s_RayCount].Distance = distance;
+			s_Rays[s_RayCount].Mask = mask;
+			s_Rays[s_RayCount].Hit = hit;
+			s_Rays[s_RayCount].Info = hitInfo;
+			s_RayCount++;
+		}
+		return hit;
+	}
+
 	protected virtual Camera CameraToUse
 	{
 		get
@@ -155,6 +211,7 @@ public class CloseSnow : MonoBehaviour
 		if (s_properties == null)
 		{
 			s_properties = new MaterialPropertyBlock();
+			s_DefaultLayerMask = 1 << LayerMask.NameToLayer("Default");
 			g_cameraForward = Shader.PropertyToID("g_cameraForward");
 			g_cameraRight = Shader.PropertyToID("g_cameraRight");
 			g_cameraUp = Shader.PropertyToID("g_cameraUp");
@@ -355,11 +412,11 @@ public class CloseSnow : MonoBehaviour
 		if (!flag)
 		{
 			RaycastHit hitInfo;
-			if (m_rayCastForWindDir && Physics.Raycast(position, -m_windDir, out hitInfo, m_forwardRayDist))
+			if (m_rayCastForWindDir && CastShared(position, -m_windDir, m_forwardRayDist, Physics.DefaultRaycastLayers, out hitInfo))
 			{
 				num5 = Mathf.Min(num5, Mathf.Max(0f, (hitInfo.distance - m_fowardRayCutoff) / (m_forwardRayDist - m_fowardRayCutoff)));
 			}
-			if (Physics.Raycast(position, transform.forward, out hitInfo, m_forwardRayDist, 1 << LayerMask.NameToLayer("Default")) && hitInfo.collider as MeshCollider != null)
+			if (CastShared(position, forward, m_forwardRayDist, s_DefaultLayerMask, out hitInfo) && hitInfo.collider as MeshCollider != null)
 			{
 				num5 = Mathf.Min(num5, Mathf.Max(0f, (hitInfo.distance - m_fowardRayCutoff) / (m_forwardRayDist - m_fowardRayCutoff)));
 			}
@@ -377,7 +434,11 @@ public class CloseSnow : MonoBehaviour
 		Vector4 value = new Vector4(m_snowAlpha - num6, num6, m_fowardRayCutoff * (0f - m_fadeScale), m_fadeScale);
 		s_properties.SetVector(g_closeSnowFade, value);
 		s_properties.SetVector(g_closeSnowWindData, new Vector4(m_windDirTime, m_windSpeed, m_windDirTime, m_windDirTime));
-		base.GetComponent<Renderer>().SetPropertyBlock(s_properties);
+		if (m_Renderer == null)
+		{
+			m_Renderer = base.GetComponent<Renderer>();
+		}
+		m_Renderer.SetPropertyBlock(s_properties);
 	}
 
 	public static void CutSceneWeatherSwitch(bool bOnOff)

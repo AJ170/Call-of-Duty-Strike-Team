@@ -174,13 +174,19 @@ public class HudBlipIcon : MonoBehaviour
 				return;
 			}
 			Vector3 vector = Target.position + WorldOffset;
-			if (OffsetTarget != null && OffsetTarget.position.y < 1000f)
+			if (OffsetTarget != null)
 			{
-				vector = OffsetTarget.position + OffsetTargetOffset;
+				Vector3 position = OffsetTarget.position;
+				if (position.y < 1000f)
+				{
+					vector = position + OffsetTargetOffset;
+				}
 			}
-			if (GameController.Instance != null && GameController.Instance.IsFirstPerson && GameController.Instance.mFirstPersonActor != null)
+			GameController instance = GameController.Instance;
+			bool flag2 = instance != null && instance.IsFirstPerson;
+			if (flag2 && instance.mFirstPersonActor != null)
 			{
-				DistToFppSqrMag = (GameController.Instance.mFirstPersonActor.GetPosition() - vector).sqrMagnitude;
+				DistToFppSqrMag = (instance.mFirstPersonActor.GetPosition() - vector).sqrMagnitude;
 			}
 			if ((bool)CameraOverride)
 			{
@@ -210,7 +216,7 @@ public class HudBlipIcon : MonoBehaviour
 			{
 				return;
 			}
-			if (GameController.Instance != null && GameController.Instance.IsFirstPerson && !IsAllowedInFirstPerson)
+			if (flag2 && !IsAllowedInFirstPerson)
 			{
 				mIsOnScreen = false;
 			}
@@ -281,7 +287,13 @@ public class HudBlipIcon : MonoBehaviour
 	public virtual void UpdateOnScreen()
 	{
 		Vector3 vector = mGuiCamRef.ScreenToWorldPoint(ScreenPos);
-		base.transform.position = new Vector3(vector.x, vector.y, FinalPositionZOffset);
+		vector.z = FinalPositionZOffset;
+		// a blip that stays where it is must not mark its transform, renderer and collider as moved
+		Transform transform = base.transform;
+		if (!transform.position.Equals(vector))
+		{
+			transform.position = vector;
+		}
 	}
 
 	public virtual void UpdateOffScreen()

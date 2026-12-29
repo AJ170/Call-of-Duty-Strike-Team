@@ -580,18 +580,19 @@ public class MoveAimModule : BasePoseModule
 		if (forwardBlendRate > 0f)
 		{
 			Vector3 vector = mDesiredForward;
-			if (Vector3.Dot(base.modeltransforward, vector) < 0f)
+			Vector3 forward = base.modeltransforward;
+			if (Vector3.Dot(forward, vector) < 0f)
 			{
-				if (base.modeltransforward.z * vector.x - base.modeltransforward.x * vector.z > 0f)
+				if (forward.z * vector.x - forward.x * vector.z > 0f)
 				{
-					vector.Set(base.modeltransforward.z, 0f, 0f - base.modeltransforward.x);
+					vector.Set(forward.z, 0f, 0f - forward.x);
 				}
 				else
 				{
-					vector.Set(0f - base.modeltransforward.z, 0f, base.modeltransforward.x);
+					vector.Set(0f - forward.z, 0f, forward.x);
 				}
 			}
-			base.modeltransforward = WorldHelper.ExpBlend(base.modeltransforward, vector, forwardBlendRate);
+			base.modeltransforward = WorldHelper.ExpBlend(forward, vector, forwardBlendRate);
 		}
 		if (aimingForbidden || newState == PoseModuleSharedData.CommandCode.Stealth || newState == PoseModuleSharedData.CommandCode.StealthStand)
 		{

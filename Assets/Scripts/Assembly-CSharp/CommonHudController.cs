@@ -2719,7 +2719,11 @@ public class CommonHudController : MonoBehaviour
 			{
 				FriendlyUnitName.Hide(false);
 			}
-			FriendlyUnitName.Text = firstPersonTarget.realCharacter.UnitName;
+			string unitName = firstPersonTarget.realCharacter.UnitName;
+			if (FriendlyUnitName.Text != unitName)
+			{
+				FriendlyUnitName.Text = unitName;
+			}
 		}
 		else if (!FriendlyUnitName.IsHidden())
 		{

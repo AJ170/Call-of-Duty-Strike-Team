@@ -14,10 +14,6 @@ public class WindManager : MonoBehaviour
 	{
 	}
 
-	private void Update()
-	{
-	}
-
 	private void LateUpdate()
 	{
 		float num = Mathf.Sin(Time.time * 0.5f);

@@ -52,10 +52,6 @@ public class AuditoryAwarenessComponent : BaseActorComponent
 		AuditoryAwarenessManager.Instance.RemoveAuditoryAwarenessComponent(this);
 	}
 
-	private void Update()
-	{
-	}
-
 	public bool CanIHear(AuditoryAwarenessComponent aac)
 	{
 		return mICanHear.Contains(aac);

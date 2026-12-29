@@ -107,14 +107,20 @@ public class MusicTrigger : MonoBehaviour
 
 	private void Update()
 	{
-		if (m_Interface != null && MusicManager.Instance != null)
+		if (m_Interface == null)
 		{
-			m_Interface.CurrentlyPlaying = MusicManager.Instance.CurrentlyPlaying;
+			return;
 		}
-		if (!mWasForced && m_Interface != null && MusicManager.Instance != null)
+		MusicManager instance = MusicManager.Instance;
+		if (instance == null)
+		{
+			return;
+		}
+		m_Interface.CurrentlyPlaying = instance.CurrentlyPlaying;
+		if (!mWasForced)
 		{
 			bool flag = AreConditionsMet();
-			if (!MusicManager.Instance.IsPlayingTrack(m_Interface.GetTrackNameAsString()) && flag)
+			if (flag && !instance.IsPlayingTrack(m_Interface.GetTrackNameAsString()))
 			{
 				PlayTrack();
 			}

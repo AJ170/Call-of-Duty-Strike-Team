@@ -362,3 +362,43 @@ public class OptimisationManager : ScriptableObject, iSwrveUpdatable
 		}
 	}
 }
+
+// Frame-time savings for the Vita that keep behaviour as it was; Enabled is there so a test run can compare.
+public static class VitaPerf
+{
+	public static bool Enabled = true;
+
+	// With autoSyncTransforms on, every raycast (and the particle and lens-flare updates) first hands all moved
+	// transforms to the physics engine, about 30 times a frame in a fight. During a mission that is done once
+	// instead, at the start of the frame; physics steps still do it for themselves.
+	public static void FrameBegin()
+	{
+#if UNITY_PSP2
+		bool auto = !Enabled;
+		if (Physics.autoSyncTransforms != auto)
+		{
+			Physics.autoSyncTransforms = auto;
+		}
+		if (!auto)
+		{
+			Physics.SyncTransforms();
+		}
+#endif
+	}
+
+	// For code that moves colliders and queries them in the same frame.
+	public static void SyncNow()
+	{
+		if (!Physics.autoSyncTransforms)
+		{
+			Physics.SyncTransforms();
+		}
+	}
+
+	public static void MissionEnds()
+	{
+#if UNITY_PSP2
+		Physics.autoSyncTransforms = true;
+#endif
+	}
+}

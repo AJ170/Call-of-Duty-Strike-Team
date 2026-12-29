@@ -17,10 +17,6 @@ public class CharacterPropertyModifier : MonoBehaviour
 	{
 	}
 
-	private void Update()
-	{
-	}
-
 	public void addToActors(GameObject mEnemy)
 	{
 		Actor component = mEnemy.GetComponent<Actor>();

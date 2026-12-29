@@ -821,8 +821,9 @@ public class BaseCharacter : BaseActorComponent
 
 	protected void CachePositionGproj()
 	{
-		mGProj.x = mTransform.position.x;
-		mGProj.y = mTransform.position.z;
+		Vector3 position = mTransform.position;
+		mGProj.x = position.x;
+		mGProj.y = position.z;
 	}
 
 	public virtual void TurnToFaceDirection(Vector3 direction)

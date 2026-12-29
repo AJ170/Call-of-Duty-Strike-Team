@@ -52,6 +52,10 @@ public class EnemyBlip : HudBlipIcon
 
 	private float mAimedFor;
 
+	private Transform mTargetOfCharacter;
+
+	private RealCharacter mTargetCharacter;
+
 	private int DefaultFrame()
 	{
 		if (mIsInOverwatch || ActStructure.Instance.CurrentMissionMode != DifficultyMode.Veteran)
@@ -115,7 +119,12 @@ public class EnemyBlip : HudBlipIcon
 			UnityEngine.Object.Destroy(base.gameObject);
 			return;
 		}
-		RealCharacter component = Target.GetComponent<RealCharacter>();
+		if (!object.ReferenceEquals(mTargetOfCharacter, Target) || mTargetCharacter == null)
+		{
+			mTargetOfCharacter = Target;
+			mTargetCharacter = Target.GetComponent<RealCharacter>();
+		}
+		RealCharacter component = mTargetCharacter;
 		if (component == null || component.myActor.OnScreen)
 		{
 			base.LateUpdate();
@@ -130,7 +139,11 @@ public class EnemyBlip : HudBlipIcon
 			}
 			else
 			{
-				base.gameObject.transform.localScale = Vector3.one;
+				Transform transform = base.transform;
+				if (!transform.localScale.Equals(Vector3.one))
+				{
+					transform.localScale = Vector3.one;
+				}
 			}
 		}
 		else

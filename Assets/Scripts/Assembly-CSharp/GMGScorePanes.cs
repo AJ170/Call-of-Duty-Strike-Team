@@ -54,7 +54,7 @@ public class GMGScorePanes : MonoBehaviour
 	{
 		if (PlayerScore != null)
 		{
-			PlayerScore.Text = playerScore.ToString("N", mNfi);
+			SetText(PlayerScore, ref mShownPlayerScore, playerScore.ToString("N", mNfi));
 		}
 		UpdateBackground(mPlayerScoreRoot);
 	}
@@ -73,10 +73,26 @@ public class GMGScorePanes : MonoBehaviour
 		ShowFriendScoreRoot(friend != null);
 		if (friend != null && FriendName != null && FriendScore != null)
 		{
-			FriendName.Text = friend.Name;
-			FriendScore.Text = friend.Rating.ToString("N", mNfi);
+			SetText(FriendName, ref mShownFriendName, friend.Name);
+			SetText(FriendScore, ref mShownFriendScore, friend.Rating.ToString("N", mNfi));
 		}
 		UpdateVisibility();
+	}
+
+	private string mShownPlayerScore;
+
+	private string mShownFriendName;
+
+	private string mShownFriendScore;
+
+	// the scores are sent every frame; setting a SpriteText rebuilds its mesh even when the text is the same
+	private static void SetText(SpriteText label, ref string shown, string text)
+	{
+		if (text != shown || label.Text != text)
+		{
+			label.Text = text;
+			shown = text;
+		}
 	}
 
 	private void UpdateVisibility()

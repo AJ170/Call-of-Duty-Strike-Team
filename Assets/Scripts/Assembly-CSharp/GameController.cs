@@ -1940,6 +1940,8 @@ public class GameController : MonoBehaviour
 			{
 				array[i].realCharacter.Ragdoll.ParentBones();
 			}
+			// the trace below has to meet the hit boxes where they were just put
+			VitaPerf.SyncNow();
 		}
 		GameObject outGo;
 		Vector3 outPosition;

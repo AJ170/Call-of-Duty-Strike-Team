@@ -23,10 +23,6 @@ public class SpawnController : MonoBehaviour
 	{
 	}
 
-	private void Update()
-	{
-	}
-
 	public void Activate()
 	{
 		DoSpawn();

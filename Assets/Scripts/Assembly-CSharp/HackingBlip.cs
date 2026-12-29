@@ -21,7 +21,7 @@ public class HackingBlip : HudBlipIcon
 	{
 		if (!(GUISystem.Instance == null))
 		{
-			if (mProgressBar != null)
+			if (mProgressBar != null && !mProgressBar.IsHidden())
 			{
 				mProgressBar.Value = mProgress;
 			}
@@ -47,6 +47,7 @@ public class HackingBlip : HudBlipIcon
 		if (mProgressBar != null)
 		{
 			mProgressBar.Hide(false);
+			mProgressBar.Value = mProgress;
 		}
 	}
 

@@ -117,9 +117,12 @@ public class AuditoryAwarenessManager : MonoBehaviour
 		{
 			mUpdateHearingSpread = 0;
 		}
-		for (int i = 0; i < mAANodes.Count; i++)
+		if (mAAEvents.Count > 0 || mAAWorldEvents.Count > 0)
 		{
-			UpdateEvents(mAANodes[i]);
+			for (int i = 0; i < mAANodes.Count; i++)
+			{
+				UpdateEvents(mAANodes[i]);
+			}
 		}
 		mUpdateHearingSpread++;
 		mAAEvents.Clear();
@@ -192,8 +195,20 @@ public class AuditoryAwarenessManager : MonoBehaviour
 				this.OnHeard(this, new HeardEventArgs(source, mAAEvents[i]));
 			}
 		}
+		if (mAAWorldEvents.Count == 0)
+		{
+			return;
+		}
+		Vector3 position = source.transform.position;
 		for (int j = 0; j < mAAWorldEvents.Count; j++)
 		{
+			// out of earshot is by far the most common answer and the cheapest to find
+			float radius = mAAWorldEvents[j].Radius;
+			float sqrMagnitude = (position - mAAWorldEvents[j].Origin).sqrMagnitude;
+			if (sqrMagnitude > radius * radius || sqrMagnitude > source.RangeSqr)
+			{
+				continue;
+			}
 			if (source.CanHearEvent(mAAWorldEvents[j]))
 			{
 				this.OnHeard(this, new HeardEventArgs(source, mAAWorldEvents[j]));

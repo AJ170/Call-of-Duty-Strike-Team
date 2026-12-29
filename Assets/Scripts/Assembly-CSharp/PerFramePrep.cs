@@ -6,8 +6,14 @@ public class PerFramePrep : MonoBehaviour
 	{
 	}
 
+	private void OnDestroy()
+	{
+		VitaPerf.MissionEnds();
+	}
+
 	private void Update()
 	{
+		VitaPerf.FrameBegin();
 		WorldHelper.PerFramePrep();
 	}
 }

@@ -41,6 +41,23 @@ public static class VitaDevBuild
 		}
 	}
 
+	public const string ReleaseOutputPath = "Builds/PSVita_release";
+
+	// The player people actually play: no profiler, no engine checks. Nothing in it needs patching for retail.
+	[MenuItem("Tools/PS Vita/Build Release (retail)", false, 1)]
+	public static void BuildRelease()
+	{
+		BuildResult result = Build(ReleaseOutputPath, false);
+		if (Application.isBatchMode)
+		{
+			EditorApplication.Exit(result == BuildResult.Succeeded ? 0 : 1);
+		}
+		else if (result == BuildResult.Succeeded)
+		{
+			EditorUtility.RevealInFinder(Path.Combine(ReleaseOutputPath, "Media"));
+		}
+	}
+
 	// a Development build made elsewhere (Build Settings window, another script): patch it the same way
 	[MenuItem("Tools/PS Vita/Patch a Development build folder for retail...", false, 2)]
 	public static void PatchFolder()
@@ -76,6 +93,11 @@ public static class VitaDevBuild
 
 	public static BuildResult Build(string outputPath)
 	{
+		return Build(outputPath, true);
+	}
+
+	public static BuildResult Build(string outputPath, bool development)
+	{
 		string[] scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
 		if (scenes.Length == 0)
 		{
@@ -91,7 +113,7 @@ public static class VitaDevBuild
 			scenes = scenes,
 			locationPathName = outputPath,
 			target = BuildTarget.PSP2,
-			options = BuildOptions.Development
+			options = development ? BuildOptions.Development : BuildOptions.None
 		};
 		// A release PS Vita player with "Use Player Log" off passes no Debug.Log message on; on for this build.
 		bool previousPlayerLog = PlayerSettings.usePlayerLog;
@@ -144,7 +166,7 @@ public static class VitaDevBuild
 			Debug.LogError("[VitaDevKit] Unity reported success but the player in " + outputPath + " is from an earlier build: the script compile or link failed, see the log (IL2CPP error / undefined symbol)");
 			result = BuildResult.Failed;
 		}
-		if (result == BuildResult.Succeeded)
+		if (result == BuildResult.Succeeded && development)
 		{
 			if (!VitaDevPlayerPatch.Patch(outputPath))
 			{

@@ -24,6 +24,13 @@ public class SpriteMesh : ISpriteMesh
 
 	protected bool m_useUV2;
 
+	// what the mesh holds now, so that values it already has are not sent again; only valid while m_uploaded is set
+	private bool m_uploaded;
+
+	private readonly Vector3[] m_meshVertices = new Vector3[4];
+
+	private readonly Vector2[] m_meshUVs = new Vector2[4];
+
 	public virtual SpriteRoot sprite
 	{
 		get
@@ -33,6 +40,7 @@ public class SpriteMesh : ISpriteMesh
 		set
 		{
 			m_sprite = value;
+			m_uploaded = false;
 			if (m_sprite != null)
 			{
 				if (m_sprite.spriteMesh != this)
@@ -132,6 +140,7 @@ public class SpriteMesh : ISpriteMesh
 		set
 		{
 			m_mesh = value;
+			m_uploaded = false;
 		}
 	}
 
@@ -147,6 +156,10 @@ public class SpriteMesh : ISpriteMesh
 		m_mesh.colors = m_colors;
 		m_mesh.triangles = m_faces;
 		m_mesh.MarkDynamic();
+		m_mesh.RecalculateBounds();
+		m_vertices.CopyTo(m_meshVertices, 0);
+		m_uvs.CopyTo(m_meshUVs, 0);
+		m_uploaded = true;
 		SetWindingOrder(m_sprite.winding);
 		if (!m_sprite.uvsInitialized)
 		{
@@ -185,6 +198,7 @@ public class SpriteMesh : ISpriteMesh
 	{
 		meshFilter.sharedMesh = new Mesh();
 		m_mesh = meshFilter.sharedMesh;
+		m_uploaded = false;
 		if (m_sprite.persistent)
 		{
 			Object.DontDestroyOnLoad(m_mesh);
@@ -197,15 +211,25 @@ public class SpriteMesh : ISpriteMesh
 		{
 			CreateMesh();
 		}
+		if (m_uploaded && SameVertices())
+		{
+			return;
+		}
 		m_mesh.vertices = m_vertices;
 		m_mesh.RecalculateBounds();
+		m_vertices.CopyTo(m_meshVertices, 0);
 	}
 
 	public virtual void UpdateUVs()
 	{
 		if (m_mesh != null)
 		{
+			if (m_uploaded && !m_useUV2 && SameUVs())
+			{
+				return;
+			}
 			m_mesh.uv = m_uvs;
+			m_uvs.CopyTo(m_meshUVs, 0);
 			if (m_useUV2)
 			{
 				m_mesh.uv2 = m_uvs2;
@@ -213,8 +237,38 @@ public class SpriteMesh : ISpriteMesh
 		}
 	}
 
+	private bool SameVertices()
+	{
+		for (int i = 0; i < 4; i++)
+		{
+			// component by component: Vector3 == is only approximate
+			if (m_vertices[i].x != m_meshVertices[i].x || m_vertices[i].y != m_meshVertices[i].y || m_vertices[i].z != m_meshVertices[i].z)
+			{
+				return false;
+			}
+		}
+		return true;
+	}
+
+	private bool SameUVs()
+	{
+		for (int i = 0; i < 4; i++)
+		{
+			if (m_uvs[i].x != m_meshUVs[i].x || m_uvs[i].y != m_meshUVs[i].y)
+			{
+				return false;
+			}
+		}
+		return true;
+	}
+
 	public virtual void UpdateColors(Color color)
 	{
+		// all four corners always have the same colour
+		if (m_uploaded && m_mesh != null && m_colors[0].r == color.r && m_colors[0].g == color.g && m_colors[0].b == color.b && m_colors[0].a == color.a)
+		{
+			return;
+		}
 		m_colors[0] = color;
 		m_colors[1] = color;
 		m_colors[2] = color;

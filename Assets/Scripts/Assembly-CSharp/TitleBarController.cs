@@ -305,6 +305,11 @@ public class TitleBarController : SingletonMonoBehaviour
 		int num2 = cash.SoftCash();
 		int num3 = StatsHelper.PlayerXP();
 		int num4 = (int)(Time.realtimeSinceStartup % 4f) / 2;
+		if (mSetup && mAnimationTime >= ANIMATION_LENGTH && mToPosition == mOffScreenPosition)
+		{
+			// dismissed and off the screen (all through a mission): the two texts need not take turns, the first Update after it is called back catches up
+			num4 = mLastKnownAnimFrame;
+		}
 		ActivateWatcher.ActivateCloudSaveStatus cloudSaveSatus = instance.CloudSaveSatus;
 		bool flag = instance.ShowCloudSaveSuccess();
 		if (num != mLastKnownHardCurrency || num2 != mLastKnownSoftCurrency || num3 != mLastKnownPlayerXp || num4 != mLastKnownAnimFrame || cloudSaveSatus != mLastKnownCloudStatus || flag != mLastKnownCloudSuccess || Bedrock.getUserConnectionStatus() != ActivateWatcher.Instance.LastUserConnectionStatus)

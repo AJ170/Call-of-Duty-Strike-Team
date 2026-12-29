@@ -83,6 +83,21 @@ public class NavMeshCamera : CameraBase, PlayCameraInterface
 
 	private UnityEngine.AI.NavMeshAgent mNavAgent;
 
+	// The last look for the ground under the camera. A camera at rest asks the same question every frame.
+	private const int GROUND_SAMPLE_FRAMES = 15;
+
+	private int mGroundSampleFrame = -GROUND_SAMPLE_FRAMES;
+
+	private Vector3 mGroundSamplePosition;
+
+	private float mGroundSampleDistance;
+
+	private int mGroundSampleMask;
+
+	private bool mGroundSampleHit;
+
+	private float mGroundSampleHeight;
+
 	private float mTargetingDist = 20f;
 
 	private float mTargetingAdjacent;
@@ -972,10 +987,10 @@ public class NavMeshCamera : CameraBase, PlayCameraInterface
 		{
 			mNavAgent.Move(mPanMove + mWorldSpacePan * num4);
 			base.transform.position += vector6;
-			UnityEngine.AI.NavMeshHit hit;
-			if (UnityEngine.AI.NavMesh.SamplePosition(base.transform.position, out hit, mTargetingDist * 2f, mCameraNavMeshMask))
+			float height;
+			if (SampleGround(base.transform.position, mTargetingDist * 2f, mCameraNavMeshMask, out height))
 			{
-				float to = hit.position.y - mNavAgent.transform.position.y;
+				float to = height - mNavAgent.transform.position.y;
 				base.transform.localPosition = new Vector3(base.transform.localPosition.x, Mathf.Lerp(base.transform.localPosition.y, to, 0.5f), base.transform.localPosition.z);
 			}
 		}
@@ -984,6 +999,25 @@ public class NavMeshCamera : CameraBase, PlayCameraInterface
 			base.transform.position += mPanMove + vector6 + mWorldSpacePan * num4;
 		}
 		mWorldSpacePan = Vector3.zero;
+	}
+
+	// The answer depends only on the arguments and on the nav mesh, which changes only when a scene loads:
+	// asked again for exactly the same place it is reused, and refreshed every few frames for the nav mesh's sake.
+	private bool SampleGround(Vector3 position, float distance, int mask, out float height)
+	{
+		int frameCount = Time.frameCount;
+		if (frameCount - mGroundSampleFrame >= GROUND_SAMPLE_FRAMES || mask != mGroundSampleMask || distance != mGroundSampleDistance || !position.Equals(mGroundSamplePosition))
+		{
+			UnityEngine.AI.NavMeshHit hit;
+			mGroundSampleHit = UnityEngine.AI.NavMesh.SamplePosition(position, out hit, distance, mask);
+			mGroundSampleHeight = hit.position.y;
+			mGroundSamplePosition = position;
+			mGroundSampleDistance = distance;
+			mGroundSampleMask = mask;
+			mGroundSampleFrame = frameCount;
+		}
+		height = mGroundSampleHeight;
+		return mGroundSampleHit;
 	}
 
 	private void LateUpdate()

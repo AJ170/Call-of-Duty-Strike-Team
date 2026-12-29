@@ -14,6 +14,14 @@ public class CMEnemySoldier : CMSoldier
 
 	private bool mDeferToCMDM;
 
+	private Collider mCollider;
+
+	private HudBlipIcon mBlipOfComponents;
+
+	private Renderer mBlipRenderer;
+
+	private Collider mBlipCollider;
+
 	protected override bool validInFirstPerson()
 	{
 		return UseBlip;
@@ -48,18 +56,19 @@ public class CMEnemySoldier : CMSoldier
 		}
 		else if (base.ContextBlip != null)
 		{
-			base.ContextBlip.GetComponent<Renderer>().enabled = false;
+			CacheComponents();
+			mBlipRenderer.enabled = false;
 			mContextBlip.IsAllowedInFirstPerson = false;
 			if (target != null && (target.realCharacter.Location == null || target.realCharacter.Location.ShouldShowInteriorObjects()) && base.ContextBlip.IsOnScreen && GameController.Instance != null && !GameController.Instance.IsFirstPerson)
 			{
-				base.GetComponent<Collider>().enabled = true;
+				mCollider.enabled = true;
 				base.ContextBlip.SwitchOn();
 			}
 			else
 			{
-				base.GetComponent<Collider>().enabled = false;
+				mCollider.enabled = false;
 				base.ContextBlip.SwitchOff();
-				base.ContextBlip.GetComponent<Collider>().enabled = false;
+				mBlipCollider.enabled = false;
 			}
 		}
 		if (mSuppress != null)
@@ -76,6 +85,21 @@ public class CMEnemySoldier : CMSoldier
 		}
 		AdjustCollider(target);
 		base.Update();
+	}
+
+	private void CacheComponents()
+	{
+		HudBlipIcon contextBlip = base.ContextBlip;
+		if (!object.ReferenceEquals(mBlipOfComponents, contextBlip) || mBlipRenderer == null || mBlipCollider == null)
+		{
+			mBlipOfComponents = contextBlip;
+			mBlipRenderer = contextBlip.GetComponent<Renderer>();
+			mBlipCollider = contextBlip.GetComponent<Collider>();
+		}
+		if (mCollider == null)
+		{
+			mCollider = base.GetComponent<Collider>();
+		}
 	}
 
 	public void Update_Old()

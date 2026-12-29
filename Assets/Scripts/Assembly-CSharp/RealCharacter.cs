@@ -841,11 +841,12 @@ public class RealCharacter : BaseCharacter, ICharacterDefinition
 
 	protected virtual void Update()
 	{
-		if (Time.deltaTime == 0f)
+		float deltaTime = Time.deltaTime;
+		if (deltaTime == 0f)
 		{
 			return;
 		}
-		AliveTime += Time.deltaTime;
+		AliveTime += deltaTime;
 		AliveTimeReal += TimeManager.DeltaTime;
 		ProcessBreathing();
 		ApplyAnimOverrides();
@@ -855,23 +856,27 @@ public class RealCharacter : BaseCharacter, ICharacterDefinition
 		{
 			OneTimeRegistration();
 		}
-		Vector3 vector = BaseCharacter.WorldSpaceToFrame(base.transform.position, mReferenceFrame);
+		// Nothing between here and UpdatePose moves the character
+		Vector3 position = base.transform.position;
+		Vector3 vector = BaseCharacter.WorldSpaceToFrame(position, mReferenceFrame);
 		Vector3 newVel = Vector3.zero;
-		if (myActor.navAgent != null && myActor.navAgent.enabled)
+		UnityEngine.AI.NavMeshAgent navAgent = myActor.navAgent;
+		bool flag2 = navAgent != null && navAgent.enabled;
+		if (flag2)
 		{
-			newVel = myActor.navAgent.velocity;
-			if (myActor.navAgent.isOnOffMeshLink)
+			newVel = navAgent.velocity;
+			if (navAgent.isOnOffMeshLink)
 			{
 				newVel.Set(0f, 0f, 0f);
 			}
 		}
 		else if (IsBeingMovedManually())
 		{
-			newVel = (vector - lastPosition) / Time.deltaTime;
+			newVel = (vector - lastPosition) / deltaTime;
 		}
 		newVel.y = 0f;
-		Vector3 vector2 = ((!(myActor.navAgent != null) || !myActor.navAgent.enabled) ? base.transform.position : myActor.navAgent.destination);
-		float num = Vector3.SqrMagnitude(base.transform.position - vector2);
+		Vector3 vector2 = ((!flag2) ? position : navAgent.destination);
+		float num = Vector3.SqrMagnitude(position - vector2);
 		float sqrMagnitude = newVel.sqrMagnitude;
 		string newStateStr = "Walk";
 		if (forcedCrouch || GetStance() == Stance.Crouched)
@@ -913,7 +918,7 @@ public class RealCharacter : BaseCharacter, ICharacterDefinition
 			}
 			else
 			{
-				mIdleTimer += Time.deltaTime;
+				mIdleTimer += deltaTime;
 				newStateStr = ((!forcedCrouch && GetStance() != Stance.Crouched) ? "Stand" : "Crouch");
 			}
 			if (mStealth)
@@ -947,7 +952,7 @@ public class RealCharacter : BaseCharacter, ICharacterDefinition
 		lastVelocity = Vector3.zero;
 		if (!base.IsUsingFixedGun || myActor.behaviour.PlayerControlled)
 		{
-			myActor.Pose.UpdatePose(vector2, base.transform.position, newVel, aimDir, ref newStateStr, expensiveTick);
+			myActor.Pose.UpdatePose(vector2, position, newVel, aimDir, ref newStateStr, expensiveTick);
 			if (CharacterTypeHelper.DoPosePostModuleUpdate(myActor.awareness.ChDefCharacterType) && mCarriedBy == null)
 			{
 				myActor.Pose.PostModuleUpdate();
@@ -993,9 +998,9 @@ public class RealCharacter : BaseCharacter, ICharacterDefinition
 		lastPosition = vector;
 		forcedCrouch = false;
 		float num2 = 4f;
-		float b = 4f * Time.deltaTime;
-		float num3 = 16f * Time.deltaTime;
-		mCrouchTransition = Mathf.Clamp01(mCrouchTransition + num2 * ((!IsCrouching()) ? Time.deltaTime : (0f - Time.deltaTime)));
+		float b = 4f * deltaTime;
+		float num3 = 16f * deltaTime;
+		mCrouchTransition = Mathf.Clamp01(mCrouchTransition + num2 * ((!IsCrouching()) ? deltaTime : (0f - deltaTime)));
 		if (mStandardCamera != null)
 		{
 			mStandardCamera.HeadHeight = Mathf.Lerp(InputSettings.FirstPersonHeightHeightCrouched, InputSettings.FirstPersonHeightHeightStanding, mCrouchTransition);
@@ -1056,8 +1061,9 @@ public class RealCharacter : BaseCharacter, ICharacterDefinition
 		{
 			float num2 = 1.4f;
 			Vector3 vector = base.transform.position + base.transform.up;
-			Vector3 vector2 = CameraManager.Instance.CurrentCamera.WorldToViewportPoint(vector);
-			float num3 = CameraManager.Instance.CurrentCamera.WorldToViewportPoint(vector + num2 * CameraManager.Instance.CurrentCamera.transform.right).x - vector2.x;
+			Camera currentCamera = CameraManager.Instance.CurrentCamera;
+			Vector3 vector2 = currentCamera.WorldToViewportPoint(vector);
+			float num3 = currentCamera.WorldToViewportPoint(vector + num2 * currentCamera.transform.right).x - vector2.x;
 			if ((vector2.z >= 0f && vector2.x >= 0f - num3 && vector2.x <= 1f + num3 && vector2.y >= 0f - num3 && vector2.y <= 1f + num3) || IsSniper)
 			{
 				myActor.OnScreen = !mForceOffscreen;

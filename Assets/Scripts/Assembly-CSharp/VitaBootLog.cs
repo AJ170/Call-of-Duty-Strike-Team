@@ -26,6 +26,12 @@ public static class VitaBootLog
 
 	private static bool s_Writing;
 
+	private static bool s_NoHalos;
+
+	// auto-start word "ab": windows of the frame log take turns with VitaPerf on and off, and with and without the
+	// profiler recorders, whose own cost would otherwise be part of every number
+	private static bool s_Compare;
+
 	// a message that repeats is kept MaxRepeats times; the count of the rest is written when the log is full or at
 	// a scene load
 	private const int MaxRepeats = 3;
@@ -41,7 +47,8 @@ public static class VitaBootLog
 	private static void Begin()
 	{
 #if UNITY_PSP2 && !UNITY_EDITOR
-		if (!Debug.isDebugBuild)
+		// a release player logs only when a test run has left its start file
+		if (!Debug.isDebugBuild && !File.Exists(VitaPaths.PersistentDataPath + "/autostart.txt"))
 		{
 			return;
 		}
@@ -57,7 +64,7 @@ public static class VitaBootLog
 #else
 			string backend = "Mono";
 #endif
-			Add("boot " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + ", Unity " + Application.unityVersion + ", " + backend + ", " + Application.platform);
+			Add((Debug.isDebugBuild ? "Development" : "RELEASE") + " player, boot " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + ", Unity " + Application.unityVersion + ", " + backend + ", " + Application.platform);
 			Add("processors " + SystemInfo.processorCount + ", memory " + SystemInfo.systemMemorySize + " MB");
 			Add("graphics '" + SystemInfo.graphicsDeviceName + "', render thread " + (SystemInfo.graphicsMultiThreaded ? "yes" : "NO")
 				+ ", fixed step " + Time.fixedDeltaTime.ToString("F3") + " s, longest step " + Time.maximumDeltaTime.ToString("F2") + " s, physics auto sync " + Physics.autoSyncTransforms
@@ -111,6 +118,10 @@ public static class VitaBootLog
 
 		private void Update()
 		{
+			if (s_Compare)
+			{
+				return;
+			}
 			if (m_Touches < MaxEach)
 			{
 				for (int i = 0; i < Input.touchCount; i++)
@@ -228,6 +239,22 @@ public static class VitaBootLog
 				CameraManager.VitaUseOcclusionCulling = true;
 				Add("[autostart] cameras use occlusion culling in this run");
 			}
+			else if (word == "ab")
+			{
+				s_Compare = true;
+				Add("[autostart] VitaPerf and the recorders are switched on and off in turn in this run");
+			}
+			else if (word == "nohalos")
+			{
+				// test only: lamp halos off, to see whether the render thread's ScheduleGeometryJobs time goes with them
+				s_NoHalos = true;
+				Add("[autostart] lamp halos are switched off in this run (test only, the picture is not the game's)");
+			}
+			else if (word == "meshblit")
+			{
+				PostProcessGFXInterface.VitaMeshBlit = true;
+				Add("[autostart] the glow passes draw a static square instead of Graphics.Blit in this run");
+			}
 			else if (word == "invulnerable")
 			{
 				invulnerable = true;
@@ -267,9 +294,121 @@ public static class VitaBootLog
 		// how much the cameras draw, a few times during the run: the number to compare when a culling setting changes
 		private System.Collections.IEnumerator VisibleCensus()
 		{
+			if (s_NoHalos)
+			{
+				int halos = 0;
+				foreach (Transform t in UnityEngine.Object.FindObjectsOfType<Transform>())
+				{
+					Behaviour halo = t.GetComponent("Halo") as Behaviour;
+					if (halo != null && halo.enabled)
+					{
+						halo.enabled = false;
+						halos++;
+					}
+				}
+				Say("halos switched off: " + halos);
+			}
 			for (int round = 0; round < 6; round++)
 			{
 				yield return new WaitForSeconds(20f);
+				if (round == 0)
+				{
+					// Which physics bodies there are and which of them move: every moving one costs each physics step.
+					Rigidbody[] bodies = UnityEngine.Object.FindObjectsOfType<Rigidbody>();
+					Vector3[] before = new Vector3[bodies.Length];
+					int[] moved = new int[bodies.Length];
+					for (int i = 0; i < bodies.Length; i++)
+					{
+						before[i] = bodies[i].transform.position;
+					}
+					for (int f = 0; f < 30; f++)
+					{
+						yield return null;
+						for (int i = 0; i < bodies.Length; i++)
+						{
+							if (bodies[i] != null && bodies[i].transform.position != before[i])
+							{
+								before[i] = bodies[i].transform.position;
+								moved[i]++;
+							}
+						}
+					}
+					System.Collections.Generic.Dictionary<string, int> kinds = new System.Collections.Generic.Dictionary<string, int>();
+					for (int i = 0; i < bodies.Length; i++)
+					{
+						if (bodies[i] == null)
+						{
+							continue;
+						}
+						string kind = bodies[i].name + (bodies[i].isKinematic ? " kinematic" : " free") + (bodies[i].IsSleeping() ? " asleep" : " awake") + (moved[i] > 5 ? " moving" : " still");
+						int n;
+						kinds.TryGetValue(kind, out n);
+						kinds[kind] = n + 1;
+					}
+					StringBuilder list = new StringBuilder();
+					foreach (System.Collections.Generic.KeyValuePair<string, int> pair in kinds)
+					{
+						list.Append(' ').Append(pair.Value).Append(" x ").Append(pair.Key).Append(';');
+					}
+					Say("physics bodies: " + bodies.Length + ":" + list);
+				}
+				if (round == 1)
+				{
+					// Which renderers move while nothing happens: each one has its bounds worked out again every frame.
+					Renderer[] watched = UnityEngine.Object.FindObjectsOfType<Renderer>();
+					Vector3[] was = new Vector3[watched.Length];
+					int[] moves = new int[watched.Length];
+					for (int i = 0; i < watched.Length; i++)
+					{
+						was[i] = watched[i].transform.position;
+					}
+					const int frames = 30;
+					for (int f = 0; f < frames; f++)
+					{
+						yield return null;
+						for (int i = 0; i < watched.Length; i++)
+						{
+							if (watched[i] == null)
+							{
+								continue;
+							}
+							Vector3 now = watched[i].transform.position;
+							if (now != was[i])
+							{
+								moves[i]++;
+								was[i] = now;
+							}
+						}
+					}
+					System.Collections.Generic.Dictionary<string, int> byType = new System.Collections.Generic.Dictionary<string, int>();
+					StringBuilder names = new StringBuilder();
+					int moving = 0;
+					int listed = 0;
+					for (int i = 0; i < watched.Length; i++)
+					{
+						if (watched[i] == null || moves[i] < frames / 2)
+						{
+							continue;
+						}
+						moving++;
+						string type = watched[i].GetType().Name + (watched[i].isVisible ? " seen" : " unseen");
+						int n;
+						byType.TryGetValue(type, out n);
+						byType[type] = n + 1;
+						if (listed < 25)
+						{
+							listed++;
+							Transform t = watched[i].transform;
+							names.Append(' ').Append(t.root.name).Append('/').Append(t.name).Append(';');
+						}
+					}
+					StringBuilder types = new StringBuilder();
+					foreach (System.Collections.Generic.KeyValuePair<string, int> pair in byType)
+					{
+						types.Append(' ').Append(pair.Key).Append(' ').Append(pair.Value).Append(',');
+					}
+					Say("renderers that moved in most of " + frames + " frames: " + moving + " of " + watched.Length + ":" + types + " first ones:" + names);
+				}
 				int all = 0;
 				int visible = 0;
 				int batched = 0;
@@ -301,6 +440,17 @@ public static class VitaBootLog
 						main = camera;
 					}
 				}
+				int actors = 0;
+				int players = 0;
+				foreach (Actor actor in UnityEngine.Object.FindObjectsOfType<Actor>())
+				{
+					actors++;
+					if (actor.awareness != null && actor.awareness.faction == FactionHelper.Category.Player)
+					{
+						players++;
+					}
+				}
+				Say("actors " + actors + ", the player's " + players + ", time scale " + Time.timeScale.ToString("F2"));
 				Say("visible renderers " + visible + " of " + all + " (static-batched " + batched + ", over 10 m " + big + ", ground area " + area.ToString("F0") + " m2)"
 					+ (main != null ? "; " + main.name + " at " + main.transform.position.ToString("F0") + " facing " + main.transform.forward.ToString("F1") + ", occlusion " + (main.useOcclusionCulling ? "on" : "off") : string.Empty));
 			}
@@ -318,7 +468,8 @@ public static class VitaBootLog
 
 		private System.Collections.IEnumerator Record()
 		{
-			yield return new WaitForSeconds(30f);
+			// in a firefight run, wait until the fight is going
+			yield return new WaitForSeconds(Combat ? 70f : 30f);
 			string file = VitaPaths.PersistentDataPath + "/profile";
 			try
 			{
@@ -387,6 +538,29 @@ public static class VitaBootLog
 				}
 				yield return null;
 			}
+			// As the game's own mission screen does before it loads (MissionOverviewController.DelayedLoadMission): put the
+			// front end away, or its title bar and news ticker stay up and keep updating over the mission.
+			FrontEndController frontEndController = FrontEndController.Instance;
+			if (frontEndController != null)
+			{
+				bool asked = false;
+				try
+				{
+					frontEndController.TransitionTo(ScreenID.None);
+					asked = true;
+				}
+				catch (Exception e)
+				{
+					Say("front end not put away: " + e.GetType().Name + " " + e.Message);
+				}
+				float waited = Time.realtimeSinceStartup;
+				while (asked && frontEndController != null && frontEndController.IsBusy && Time.realtimeSinceStartup - waited < 8f)
+				{
+					yield return null;
+				}
+				Say("front end put away: " + (asked ? "yes" : "no") + ", after " + (Time.realtimeSinceStartup - waited).ToString("F1") + " s");
+			}
+			GameSettings.LaunchedFromGlobe = true;
 			string full = null;
 			try
 			{
@@ -525,19 +699,149 @@ public static class VitaBootLog
 			{
 				Say("scene count failed: " + e.GetType().Name + " " + e.Message);
 			}
-			while (Combat)
+			if (Combat)
 			{
-				yield return new WaitForSeconds(3f);
-				Actor[] all = UnityEngine.Object.FindObjectsOfType<Actor>();
-				foreach (Actor p in all)
+				yield return StartCoroutine(Firefight());
+			}
+		}
+
+		// "combat": a firefight on demand, so the console can be measured while the game is busy. The mission's own
+		// script is left to bring the player's squad in for 12 s; if it has not (the opening cutscene never ends
+		// in an unattended run), every spawner in the scene is made to spawn: the player's soldiers first, then
+		// enemies until 6 actor slots are left. Everybody is then told where their enemies are every 3 s, the camera
+		// is put on the squad, and nobody can die for the first 60 s (a steady fight to measure); after that the
+		// enemies can be killed, which adds deaths and ragdolls.
+		private System.Collections.IEnumerator Firefight()
+		{
+			yield return new WaitForSeconds(12f);
+			int mine = CountFaction(true);
+			string why = "gameplay started " + (GameController.Instance != null && GameController.Instance.GameplayStarted)
+				+ ", in a cinematic " + CinematicHelper.IsInCinematic
+				+ ", section activated " + (SectionManager.GetSectionManager() == null ? "no manager" : SectionManager.GetSectionManager().SectionActivated.ToString());
+			Spawner[] spawners = UnityEngine.Object.FindObjectsOfType<Spawner>();
+			int forPlayer = 0;
+			int unspawned = 0;
+			foreach (Spawner spawner in spawners)
+			{
+				if (spawner.Spawn != null && spawner.Spawn.PlayerControlled)
 				{
-					if (p.awareness == null || p.awareness.faction != FactionHelper.Category.Player)
+					forPlayer++;
+				}
+				if (spawner.spawned == null)
+				{
+					unspawned++;
+				}
+			}
+			Say("firefight: the player's soldiers " + mine + "; " + why + "; spawners " + spawners.Length + " (for the player " + forPlayer + ", not spawned yet " + unspawned + ")");
+			if (CinematicHelper.IsInCinematic)
+			{
+				try
+				{
+					CinematicHelper.End(true, false, true, true, false);
+					Say("firefight: cinematic ended by the test");
+				}
+				catch (Exception e)
+				{
+					Say("firefight: ending the cinematic failed: " + e.GetType().Name + " " + e.Message);
+				}
+				yield return new WaitForSeconds(1f);
+			}
+			for (int pass = 0; pass < 2; pass++)
+			{
+				// pass 0 the player's soldiers, pass 1 the enemies
+				int made = 0;
+				int failed = 0;
+				foreach (Spawner spawner in spawners)
+				{
+					if (spawner == null || spawner.Spawn == null || spawner.spawned != null || spawner.Spawn.PlayerControlled != (pass == 0))
 					{
 						continue;
 					}
-					if (Invulnerable && p.health != null)
+					if (pass == 0 && mine > 0)
 					{
-						p.health.Invulnerable = true;
+						continue;
+					}
+					if (GKM.AvailableSpawnSlots() <= 6)
+					{
+						break;
+					}
+					try
+					{
+						spawner.ProcessSpawn();
+						made++;
+					}
+					catch (Exception e)
+					{
+						failed++;
+						if (failed <= 3)
+						{
+							Say("firefight: spawner " + spawner.name + " failed: " + e.GetType().Name + " " + e.Message);
+						}
+					}
+					yield return null;
+					yield return null;
+				}
+				Say("firefight: " + (pass == 0 ? "player soldiers" : "enemies") + " spawned by the test " + made + ", failed " + failed + ", actor slots left " + GKM.AvailableSpawnSlots());
+				if (pass == 0)
+				{
+					// The mission's tutorial steps expect a soldier in first person as soon as the squad exists.
+					EnterFirstPerson();
+					yield return new WaitForSeconds(1f);
+				}
+			}
+			try
+			{
+				if (GameplayController.Instance() != null)
+				{
+					GameplayController.Instance().EnableInput();
+					GameplayController.Instance().SelectAll();
+				}
+			}
+			catch (Exception e)
+			{
+				Say("firefight: selecting the squad failed: " + e.GetType().Name + " " + e.Message);
+			}
+			float begun = Time.realtimeSinceStartup;
+			int round = 0;
+			while (true)
+			{
+				bool steady = Time.realtimeSinceStartup - begun < 60f;
+				Actor[] all = UnityEngine.Object.FindObjectsOfType<Actor>();
+				Vector3 centre = Vector3.zero;
+				int players = 0;
+				int enemies = 0;
+				int alerted = 0;
+				foreach (Actor p in all)
+				{
+					if (p.awareness == null)
+					{
+						continue;
+					}
+					bool player = p.awareness.faction == FactionHelper.Category.Player;
+					if (player)
+					{
+						players++;
+						centre += p.transform.position;
+					}
+					else if (FactionHelper.AreEnemies(FactionHelper.Category.Player, p.awareness.faction))
+					{
+						enemies++;
+						if (p.behaviour != null && p.behaviour.InActiveAlertState())
+						{
+							alerted++;
+						}
+					}
+					if (p.health != null && (player ? Invulnerable : true))
+					{
+						p.health.Invulnerable = player || steady;
+					}
+					if (p.behaviour != null)
+					{
+						p.behaviour.aggressive = true;
+					}
+					if (!player)
+					{
+						continue;
 					}
 					foreach (Actor e in all)
 					{
@@ -555,7 +859,74 @@ public static class VitaBootLog
 						}
 					}
 				}
+				if (players > 0 && round % 5 == 0)
+				{
+					centre /= players;
+					try
+					{
+						CameraController controller = CameraManager.Instance.PlayCameraController;
+						NavMeshCamera nav = controller != null ? controller.CurrentCameraBase as NavMeshCamera : null;
+						if (nav == null && controller != null)
+						{
+							nav = controller.StartCamera as NavMeshCamera;
+						}
+						bool first = GameController.Instance != null && GameController.Instance.IsFirstPerson;
+						if (nav != null && !first)
+						{
+							nav.FocusOnPoint(centre);
+						}
+						Say("firefight: " + players + " of the player's, " + enemies + " enemies (" + alerted + " alerted), " + (steady ? "nobody can die" : "enemies can die")
+							+ ", squad at " + centre.ToString("F0") + ", camera " + (first ? "first person" : nav != null ? "put on it" : "NOT a play camera") + ", in a cinematic " + CinematicHelper.IsInCinematic);
+					}
+					catch (Exception e)
+					{
+						Say("firefight: camera: " + e.GetType().Name + " " + e.Message);
+					}
+				}
+				round++;
+				yield return new WaitForSeconds(3f);
 			}
+		}
+
+		private static void EnterFirstPerson()
+		{
+			try
+			{
+				GameController game = GameController.Instance;
+				if (game == null || game.IsFirstPerson)
+				{
+					Say("firefight: first person already " + (game != null));
+					return;
+				}
+				foreach (Actor actor in UnityEngine.Object.FindObjectsOfType<Actor>())
+				{
+					if (actor.awareness != null && actor.awareness.faction == FactionHelper.Category.Player
+						&& actor.behaviour != null && actor.behaviour.PlayerControlled && actor.realCharacter != null)
+					{
+						game.SwitchToFirstPerson(actor, false);
+						Say("firefight: first person on " + actor.name + ": " + (game.mFirstPersonActor == actor));
+						return;
+					}
+				}
+				Say("firefight: no soldier of the player's to put in first person");
+			}
+			catch (Exception e)
+			{
+				Say("firefight: first person failed: " + e.GetType().Name + " " + e.Message);
+			}
+		}
+
+		private static int CountFaction(bool player)
+		{
+			int count = 0;
+			foreach (Actor actor in UnityEngine.Object.FindObjectsOfType<Actor>())
+			{
+				if (actor.awareness != null && (actor.awareness.faction == FactionHelper.Category.Player) == player)
+				{
+					count++;
+				}
+			}
+			return count;
 		}
 	}
 
@@ -589,7 +960,10 @@ public static class VitaBootLog
 			"Physics.SyncColliderTransform", "Physics.SyncRigidbodyTransform", "Physics.UpdateBodies", "Physics.Interpolation",
 			"PreUpdate.AIUpdate", "Crowd.Pathfinding", "SynchronizeAgentTransformsToSimulation", "SynchronizeSimulationToAgentTransforms",
 			"AudioSource.Update", "PreUpdate.SendMouseEvents", "ParticleSystem.ScheduleGeometryJobs", "WaitForJobGroupID",
-			"UpdateScreenManagerAndInput", "PostLateUpdate.UpdateAudio"
+			"UpdateScreenManagerAndInput", "PostLateUpdate.UpdateAudio",
+			// render thread and its waits (every marker here is the sum over all threads)
+			"ScheduleGeometryJobs", "FillQuadIndexBuffer", "Halo.Render", "Halo.GeometryJob", "Gfx.PresentFrame",
+			"Gfx.SetRenderTarget", "Gfx.WaitForCommands", "RenderForwardOpaque.Sort", "Mesh.CreateVBO"
 		};
 
 		// Every script callback and coroutine that has run has a profiler marker of its own ("RealCharacter.Update()",
@@ -663,6 +1037,30 @@ public static class VitaBootLog
 
 		private bool m_SkipFrame;
 
+		private bool m_Measuring = true;
+
+		private void NextComparison()
+		{
+			// both on, plain new, plain old, both off: each neighbour differs in one thing only
+			int phase = (m_Windows + 1) % 4;
+			VitaPerf.Enabled = phase < 2;
+			m_Measuring = phase == 0 || phase == 3;
+			for (int i = 0; i < m_Recorders.Length; i++)
+			{
+				m_Recorders[i].enabled = m_Measuring;
+			}
+			for (int i = 0; i < m_ScriptRecorders.Count; i++)
+			{
+				m_ScriptRecorders[i].enabled = m_Measuring;
+			}
+		}
+
+		// How long the frames of a window were: with vsync a frame is a whole number of 16.7 ms refreshes, so an
+		// average of 22 ms can be a mix of 60 and 30 fps frames rather than a steady 45.
+		private static readonly float[] BucketEdges = { 0.014f, 0.019f, 0.028f, 0.038f };
+
+		private int[] m_Buckets = new int[5];
+
 		// Main-thread time per camera, from its culling to the end of its drawing (image effects come after that and
 		// are not in it; a camera rendered from inside another one's image effect is counted on its own).
 		private System.Collections.Generic.Dictionary<string, long> m_CameraTicks = new System.Collections.Generic.Dictionary<string, long>();
@@ -731,7 +1129,7 @@ public static class VitaBootLog
 				}
 			}
 			m_File = VitaPaths.PersistentDataPath + "/frames.txt";
-			m_Text.Append("frame times, " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + ", windows of " + WindowSeconds + " s, " + valid + " of " + Names.Length + " markers known to this player; ms per frame, (n) = calls per frame\r\n");
+			m_Text.Append("frame times, " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + ", windows of " + WindowSeconds + " s, " + valid + " of " + Names.Length + " markers known to this player; ms per frame summed over ALL threads, (n) = calls per frame\r\n");
 			try
 			{
 				VitaPaths.PrepareWrite(m_File);
@@ -745,12 +1143,12 @@ public static class VitaBootLog
 		private void Update()
 		{
 			// the recorders hold the frame before this one
-			for (int i = 0; i < m_Recorders.Length; i++)
+			for (int i = 0; m_Measuring && i < m_Recorders.Length; i++)
 			{
 				m_Nanoseconds[i] += m_Recorders[i].elapsedNanoseconds;
 				m_Calls[i] += m_Recorders[i].sampleBlockCount;
 			}
-			for (int i = 0; i < m_ScriptRecorders.Count; i++)
+			for (int i = 0; m_Measuring && i < m_ScriptRecorders.Count; i++)
 			{
 				m_ScriptNanoseconds[i] += m_ScriptRecorders[i].elapsedNanoseconds;
 				m_ScriptCalls[i] += m_ScriptRecorders[i].sampleBlockCount;
@@ -761,9 +1159,19 @@ public static class VitaBootLog
 				// the frame in which the file was written
 				m_SkipFrame = false;
 			}
-			else if (Time.unscaledDeltaTime > m_Longest)
+			else
 			{
-				m_Longest = Time.unscaledDeltaTime;
+				float delta = Time.unscaledDeltaTime;
+				if (delta > m_Longest)
+				{
+					m_Longest = delta;
+				}
+				int bucket = 0;
+				while (bucket < BucketEdges.Length && delta >= BucketEdges[bucket])
+				{
+					bucket++;
+				}
+				m_Buckets[bucket]++;
 			}
 			float seconds = Time.realtimeSinceStartup - m_WindowStart;
 			if (seconds < WindowSeconds)
@@ -773,6 +1181,10 @@ public static class VitaBootLog
 			m_Text.Append(Time.realtimeSinceStartup.ToString("F0")).Append(" s ").Append(SceneManager.GetActiveScene().name);
 			m_Text.Append(": ").Append((m_Frames / seconds).ToString("F1")).Append(" fps, frame ").Append((seconds * 1000f / m_Frames).ToString("F1"));
 			m_Text.Append(" ms, longest ").Append((m_Longest * 1000f).ToString("F0")).Append(" ms |");
+			if (s_Compare)
+			{
+				m_Text.Append(VitaPerf.Enabled ? " [new" : " [old").Append(m_Measuring ? ", recorders]" : ", plain]");
+			}
 			for (int i = 0; i < Names.Length; i++)
 			{
 				float ms = m_Nanoseconds[i] / 1000000f / m_Frames;
@@ -790,6 +1202,10 @@ public static class VitaBootLog
 				m_Calls[i] = 0;
 			}
 			m_Text.Append("\r\n");
+			m_Text.Append("    frame lengths: under 14 ms ").Append(m_Buckets[0]).Append(", 14-19 ms ").Append(m_Buckets[1]);
+			m_Text.Append(", 19-28 ms ").Append(m_Buckets[2]).Append(", 28-38 ms ").Append(m_Buckets[3]).Append(", longer ").Append(m_Buckets[4]);
+			m_Text.Append("; vsync ").Append(QualitySettings.vSyncCount).Append(", target fps ").Append(Application.targetFrameRate).Append("\r\n");
+			Array.Clear(m_Buckets, 0, m_Buckets.Length);
 			if (m_CameraTicks.Count > 0)
 			{
 				m_Text.Append("    cameras, ms per frame (renders per frame):");
@@ -806,7 +1222,7 @@ public static class VitaBootLog
 				m_CameraCalls.Clear();
 			}
 			m_CameraDepth = 0;
-			if (m_ScriptRecorders.Count > 0)
+			if (m_Measuring && m_ScriptRecorders.Count > 0)
 			{
 				int[] order = new int[m_ScriptRecorders.Count];
 				for (int i = 0; i < order.Length; i++)
@@ -833,7 +1249,7 @@ public static class VitaBootLog
 				}
 			}
 			string scene = SceneManager.GetActiveScene().name;
-			if (scene != m_ScannedScene || m_Windows % 3 == 0)
+			if (scene != m_ScannedScene || (s_Compare ? m_Windows % 4 == 0 : m_Windows % 3 == 0))
 			{
 				m_ScannedScene = scene;
 				ScanScripts();
@@ -844,6 +1260,10 @@ public static class VitaBootLog
 			}
 			catch (Exception)
 			{
+			}
+			if (s_Compare)
+			{
+				NextComparison();
 			}
 			m_Frames = 0;
 			m_Longest = 0f;

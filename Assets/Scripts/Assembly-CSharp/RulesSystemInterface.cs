@@ -16,10 +16,6 @@ public class RulesSystemInterface : BaseActorComponent
 	{
 	}
 
-	private void Update()
-	{
-	}
-
 	public void RefreshProjectileAttackDamageInterface(bool isExplosion, bool isCritical, bool isFlanking, float weaponDamageMultiplier)
 	{
 		ProjectileAttackDamageInterface.Initialise(isExplosion, isCritical, isFlanking, weaponDamageMultiplier);

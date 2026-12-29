@@ -706,9 +706,11 @@ public class PostProcessGFXInterface : MonoBehaviour
 			mQuad.name = "VitaPost square";
 			mQuad.hideFlags = HideFlags.HideAndDontSave;
 			mQuad.vertices = new Vector3[4] { new Vector3(0f, 0f, 0f), new Vector3(0f, 1f, 0f), new Vector3(1f, 1f, 0f), new Vector3(1f, 0f, 0f) };
+			mQuad.uv = new Vector2[4] { new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(1f, 0f) };
 			mQuad.triangles = new int[6] { 0, 1, 2, 0, 2, 3 };
 			mQuad.bounds = new Bounds(Vector3.zero, Vector3.one * 100000f);
 			mQuad.UploadMeshData(true);
+			s_BlitQuad = mQuad;
 		}
 		if (mCommands == null)
 		{
@@ -947,10 +949,32 @@ public class PostProcessGFXInterface : MonoBehaviour
 		return mGlow[2];
 	}
 
+	// Test switch (play test word "meshblit"): the glow passes draw the static square instead of Graphics.Blit.
+	// Graphics.Blit fills a dynamic vertex buffer; in the console profile the first one of a frame took the render
+	// thread 3 to 5 ms (FillQuadIndexBuffer). Off until it is measured and the picture is checked.
+	public static bool VitaMeshBlit;
+
+	private static Mesh s_BlitQuad;
+
 	private static void FoldBlit(Texture from, RenderTexture to, Material material, int pass)
 	{
 		// every pixel is written, so the old content need not be loaded into the tiles
 		to.DiscardContents(true, true);
+		if (VitaMeshBlit && s_BlitQuad != null)
+		{
+			RenderTexture before = RenderTexture.active;
+			Graphics.SetRenderTarget(to);
+			material.SetTexture(s_MainTexId, from);
+			GL.PushMatrix();
+			GL.LoadOrtho();
+			if (material.SetPass(pass))
+			{
+				Graphics.DrawMeshNow(s_BlitQuad, Matrix4x4.identity);
+			}
+			GL.PopMatrix();
+			RenderTexture.active = before;
+			return;
+		}
 		Graphics.Blit(from, to, material, pass);
 	}
 

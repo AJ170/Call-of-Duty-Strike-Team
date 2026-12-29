@@ -35,10 +35,6 @@ public class AIGunHandler : BaseActorComponent
 	{
 	}
 
-	private void Update()
-	{
-	}
-
 	public bool Process(float deltaTime, BaseCharacter owner, SoldierFiringState sfs, IWeapon weapon, out Actor target)
 	{
 		if (owner.IsFirstPerson)

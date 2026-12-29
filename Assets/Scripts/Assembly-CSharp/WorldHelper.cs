@@ -298,6 +298,9 @@ public static class WorldHelper
 		return q * Quaternion.Euler(90f, 0f, 0f);
 	}
 
+	// The layer names of a build never change, so they are looked up once
+	private static bool mLayersKnown;
+
 	public static void PerFramePrep()
 	{
 		mDeltaScale = Time.deltaTime * 60f;
@@ -310,17 +313,21 @@ public static class WorldHelper
 		oneSecondTick = (int)thisFrameTime - (int)num;
 		tenthSecondTick = (int)(thisFrameTime * 10f) - (int)(num * 10f);
 		hundredthSecondTick = (int)(thisFrameTime * 100f) - (int)(num * 100f);
-		LAYER_CONSTANT_HIT = 1 << LayerMask.NameToLayer("ConstantHitBox");
-		LAYER_GLASS = 1 << LayerMask.NameToLayer("Glass");
-		LAYER_SIMPLE_HIT = 1 << LayerMask.NameToLayer("SimpleHitBox");
-		LAYER_ACTOR_GAME_OBJECT = 1 << LayerMask.NameToLayer("ActorGameObject");
-		LAYER_IGNORERAYCASTS = 1 << LayerMask.NameToLayer("Ignore Raycast");
-		LAYER_LOS = 1 << LayerMask.NameToLayer("LineOfSightOnly");
-		LAYER_TFX = 1 << LayerMask.NameToLayer("TransparentFX");
-		LAYER_SNIPER = 1 << LayerMask.NameToLayer("SniperScope");
-		PROJECTILESPHERE = 1 << LayerMask.NameToLayer("ProjectileCharacterCollider");
-		LOCKONDETECTORS = 1 << LayerMask.NameToLayer("LockOnDetectors");
-		PELVICREGION = 1 << LayerMask.NameToLayer("PelvicRegion");
+		if (!mLayersKnown)
+		{
+			mLayersKnown = true;
+			LAYER_CONSTANT_HIT = 1 << LayerMask.NameToLayer("ConstantHitBox");
+			LAYER_GLASS = 1 << LayerMask.NameToLayer("Glass");
+			LAYER_SIMPLE_HIT = 1 << LayerMask.NameToLayer("SimpleHitBox");
+			LAYER_ACTOR_GAME_OBJECT = 1 << LayerMask.NameToLayer("ActorGameObject");
+			LAYER_IGNORERAYCASTS = 1 << LayerMask.NameToLayer("Ignore Raycast");
+			LAYER_LOS = 1 << LayerMask.NameToLayer("LineOfSightOnly");
+			LAYER_TFX = 1 << LayerMask.NameToLayer("TransparentFX");
+			LAYER_SNIPER = 1 << LayerMask.NameToLayer("SniperScope");
+			PROJECTILESPHERE = 1 << LayerMask.NameToLayer("ProjectileCharacterCollider");
+			LOCKONDETECTORS = 1 << LayerMask.NameToLayer("LockOnDetectors");
+			PELVICREGION = 1 << LayerMask.NameToLayer("PelvicRegion");
+		}
 		OptimisationManager.PerFramePrep();
 		OptimisationManager.ToggleTestOptimisations(true);
 	}

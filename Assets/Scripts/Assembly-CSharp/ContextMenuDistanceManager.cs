@@ -18,7 +18,16 @@ public class ContextMenuDistanceManager : MonoBehaviour
 
 	private InterfaceableObject[] mContextMenuObjects;
 
+	private Transform[] mContextMenuTransforms;
+
 	private bool[] mActivated;
+
+	// where the first-person camera is, looked up once per frame for all the managers
+	private static int sEyeFrame = -1;
+
+	private static Actor sEyeActor;
+
+	private static Vector3 sEye;
 
 	private List<Actor> mTriggerActors = new List<Actor>(4);
 
@@ -68,6 +77,11 @@ public class ContextMenuDistanceManager : MonoBehaviour
 		mActivated = new bool[list.Count];
 		mContextMenuObjects = new InterfaceableObject[list.Count];
 		list.CopyTo(mContextMenuObjects);
+		mContextMenuTransforms = new Transform[list.Count];
+		for (int j = 0; j < list.Count; j++)
+		{
+			mContextMenuTransforms[j] = list[j].transform;
+		}
 		m_fRadiusSqr = Radius * Radius;
 		StartCoroutine("CheckDistance");
 	}
@@ -161,18 +175,26 @@ public class ContextMenuDistanceManager : MonoBehaviour
 			}
 			return;
 		}
-		InterfaceableObject[] array = mContextMenuObjects;
-		foreach (InterfaceableObject interfaceableObject in array)
+		if (sEyeFrame != Time.frameCount || sEyeActor != mFirstPersonActor)
 		{
+			sEyeFrame = Time.frameCount;
+			sEyeActor = mFirstPersonActor;
+			sEye = mFirstPersonActor.realCharacter.FirstPersonCamera.transform.position;
+		}
+		InterfaceableObject[] array = mContextMenuObjects;
+		for (int i = 0; i < array.Length; i++)
+		{
+			InterfaceableObject interfaceableObject = array[i];
 			if (!(interfaceableObject != null) || !interfaceableObject.CanTurnOn())
 			{
 				continue;
 			}
 			bool flag = false;
-			float num = Vector2.SqrMagnitude(mFirstPersonActor.realCharacter.FirstPersonCamera.transform.position.xz() - interfaceableObject.transform.position.xz());
+			Vector3 position = mContextMenuTransforms[i].position;
+			float num = Vector2.SqrMagnitude(sEye.xz() - position.xz());
 			if (num < interfaceableObject.FirstPersonVisibleRadiusSqr && IsInteriorRelative(mFirstPersonActor, interfaceableObject))
 			{
-				if (interfaceableObject.IsInCaptureRange(mFirstPersonActor.realCharacter.FirstPersonCamera.transform.position - interfaceableObject.transform.position, num))
+				if (interfaceableObject.IsInCaptureRange(sEye - position, num))
 				{
 					if (!interfaceableObject.enabled || mForceUpdate)
 					{

@@ -24,6 +24,10 @@ public class ContextObjectBlip : HudBlipIcon
 
 	private bool mStartViewable;
 
+	private Renderer mRenderer;
+
+	private Renderer mContextButtonRenderer;
+
 	public bool ShouldBeDisabled { get; set; }
 
 	public bool StartViewable
@@ -97,14 +101,14 @@ public class ContextObjectBlip : HudBlipIcon
 		base.UpdateOnScreen();
 		if (base.IsSwitchedOn)
 		{
-			m_ContextButtonCollider.enabled = true;
+			// Each branch sets the collider once: switched on and off again it leaves and enters the physics scene every frame
 			if (OverwatchController.Instance != null && OverwatchController.Instance.Active)
 			{
 				m_ContextButtonCollider.enabled = false;
 			}
 			else if (GameController.Instance.IsFirstPerson)
 			{
-				m_ContextButtonCollider.size = new Vector3(4f, 4f, 0f);
+				SetContextButtonSize(4f);
 				if (!IsInTriggerRange() || ShouldBeDisabled)
 				{
 					m_ContextButtonCollider.enabled = false;
@@ -124,6 +128,7 @@ public class ContextObjectBlip : HudBlipIcon
 				}
 				else
 				{
+					m_ContextButtonCollider.enabled = true;
 					if (mActionIcon.gameObject.transform.localScale.x == 0f)
 					{
 						mActionIcon.gameObject.ScaleTo(new Vector3(1f, 1f, 1f), 0.2f, 0f);
@@ -141,16 +146,38 @@ public class ContextObjectBlip : HudBlipIcon
 			}
 			else
 			{
-				m_ContextButtonCollider.size = new Vector3(1.9f, 1.9f, 0f);
+				m_ContextButtonCollider.enabled = true;
+				SetContextButtonSize(1.9f);
 			}
 		}
 		else
 		{
 			m_ContextButtonCollider.enabled = false;
 		}
-		if (m_ContextButton != null && m_ContextButton.gameObject.GetComponent<Renderer>().enabled != base.GetComponent<Renderer>().enabled)
+		if (m_ContextButton != null)
 		{
-			m_ContextButton.gameObject.GetComponent<Renderer>().enabled = base.GetComponent<Renderer>().enabled;
+			if (mRenderer == null)
+			{
+				mRenderer = base.GetComponent<Renderer>();
+			}
+			if (mContextButtonRenderer == null)
+			{
+				mContextButtonRenderer = m_ContextButton.gameObject.GetComponent<Renderer>();
+			}
+			bool flag = mRenderer.enabled;
+			if (mContextButtonRenderer.enabled != flag)
+			{
+				mContextButtonRenderer.enabled = flag;
+			}
+		}
+	}
+
+	private void SetContextButtonSize(float size)
+	{
+		Vector3 vector = new Vector3(size, size, 0f);
+		if (!m_ContextButtonCollider.size.Equals(vector))
+		{
+			m_ContextButtonCollider.size = vector;
 		}
 	}
 

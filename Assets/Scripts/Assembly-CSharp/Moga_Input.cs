@@ -35,7 +35,8 @@ public class Moga_Input : MonoBehaviour
 
 	private static Dictionary<string, int> buttonStrings = new Dictionary<string, int>();
 
-	private static Dictionary<KeyCode, int> buttonKeyCodes = new Dictionary<KeyCode, int>();
+	// Keyed by the number of the KeyCode: an enum key is boxed at every look-up
+	private static Dictionary<int, int> buttonKeyCodes = new Dictionary<int, int>();
 
 	private static bool mAnyKey;
 
@@ -305,9 +306,9 @@ public class Moga_Input : MonoBehaviour
 
 	public static void RegisterInputKey(KeyCode name, int buttonID)
 	{
-		if (!buttonKeyCodes.ContainsKey(name))
+		if (!buttonKeyCodes.ContainsKey((int)name))
 		{
-			buttonKeyCodes.Add(name, buttonID);
+			buttonKeyCodes.Add((int)name, buttonID);
 			mogaButtons.Add(buttonID, ButtonState.RELEASED);
 		}
 	}
@@ -436,7 +437,7 @@ public class Moga_Input : MonoBehaviour
 	{
 		int value;
 		ButtonState value2;
-		if (buttonKeyCodes.TryGetValue(key, out value) && mogaButtons.TryGetValue(value, out value2))
+		if (buttonKeyCodes.TryGetValue((int)key, out value) && mogaButtons.TryGetValue(value, out value2))
 		{
 			ButtonState buttonState = value2;
 			if (buttonState == ButtonState.PRESSING || buttonState == ButtonState.PRESSED)
@@ -465,7 +466,7 @@ public class Moga_Input : MonoBehaviour
 	public static bool GetKeyDown(KeyCode key)
 	{
 		int value;
-		if (buttonKeyCodes.TryGetValue(key, out value))
+		if (buttonKeyCodes.TryGetValue((int)key, out value))
 		{
 			keypressedHere = true;
 			ButtonState value2;
@@ -500,7 +501,7 @@ public class Moga_Input : MonoBehaviour
 	{
 		int value;
 		ButtonState value2;
-		if (buttonKeyCodes.TryGetValue(key, out value) && mogaButtons.TryGetValue(value, out value2))
+		if (buttonKeyCodes.TryGetValue((int)key, out value) && mogaButtons.TryGetValue(value, out value2))
 		{
 			ButtonState buttonState = value2;
 			if (buttonState == ButtonState.RELEASING)

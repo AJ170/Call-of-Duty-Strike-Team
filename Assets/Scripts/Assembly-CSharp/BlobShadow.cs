@@ -116,26 +116,38 @@ public class BlobShadow : MonoBehaviour
 		return mShadowMaterial;
 	}
 
+	// The colour the material was last given by PositionShadow; the fades change its alpha and clear the flag
+	private Color mAppliedColour;
+
+	private bool mColourApplied;
+
 	private void PositionShadow()
 	{
 		Vector3 position = ShadowCaster.position;
 		position.y = ShadowCasterRoot.position.y + GroundOffset;
-		base.gameObject.transform.position = position;
 		// the fades write their own alpha into the material, so only set the colour when it differs from what is there
-		Material material = ShadowMaterial();
-		if (material.color != ShadowColour)
+		if (!mColourApplied || mAppliedColour != ShadowColour)
 		{
-			material.color = ShadowColour;
+			ShadowMaterial().color = ShadowColour;
+			mAppliedColour = ShadowColour;
+			mColourApplied = true;
 		}
 		RaycastHit hitInfo;
-		if (SnapToGround && Physics.Raycast(base.gameObject.transform.position, -Vector3.up, out hitInfo, 3f, 1))
+		if (SnapToGround && Physics.Raycast(position, -Vector3.up, out hitInfo, 3f, 1))
 		{
-			base.gameObject.transform.position = hitInfo.point + Vector3.up * GroundOffset;
+			position = hitInfo.point + Vector3.up * GroundOffset;
+		}
+		// one move a frame, and none for a soldier who stands still: a moved transform has its bounds computed again
+		Transform shadow = base.transform;
+		if (!shadow.position.Equals(position))
+		{
+			shadow.position = position;
 		}
 	}
 
 	private float UpdateFadeout()
 	{
+		mColourApplied = false;
 		mFadeAlpha -= TimeManager.DeltaTime;
 		if (mFadeAlpha < 0f)
 		{
@@ -149,6 +161,7 @@ public class BlobShadow : MonoBehaviour
 
 	private float UpdateFadeIn()
 	{
+		mColourApplied = false;
 		mFadeAlpha += TimeManager.DeltaTime;
 		if (mFadeAlpha > 1f)
 		{
