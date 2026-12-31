@@ -7,7 +7,7 @@ Material:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: mp5_col
-  m_Shader: {fileID: 4800000, guid: fe36c8481cba2914490e59fdcc192546, type: 3}
+  m_Shader: {fileID: 4800000, guid: d6e5635cfb05b49b82e4fa72053c28e4, type: 3}
   m_ShaderKeywords: []
   m_CustomRenderQueue: -1
   m_SavedProperties:
@@ -26,7 +26,7 @@ Material:
       second: {r: 1, g: 1, b: 1, a: 1}
     - first:
         name: _SpecDir
-      second: {r: -0.5577831, g: 0.71901596, b: -0.41460112, a: 0}
+      second: {r: -0.66, g: 0.333, b: 0.66, a: 1}
     - first:
         name: cAr
       second: {r: 1, g: 1, b: 1, a: 1}
@@ -48,3 +48,9 @@ Material:
     - first:
         name: cC
       second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: _SpcTan1
+      second: {r: 0.7, g: 0, b: 0.7, a: 1}
+    - first:
+        name: _SpcTan2
+      second: {r: 0.333, g: 0.884, b: -0.333, a: 1}

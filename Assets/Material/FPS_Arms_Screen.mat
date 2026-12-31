@@ -2,41 +2,52 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!21 &2100000
 Material:
-  serializedVersion: 6
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: FPS_Arms_Screen
-  m_Shader: {fileID: 4800000, guid: 39adee7280d2e434e85a71053a312ff1, type: 3}
-  m_ShaderKeywords: 
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
+  m_Shader: {fileID: 4800000, guid: 8f20f8aa2a91123dcbca36e1c1873cc3, type: 3}
+  m_ShaderKeywords: []
   m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
   m_SavedProperties:
-    serializedVersion: 3
+    serializedVersion: 2
     m_TexEnvs:
-    - _MainTex:
-        m_Texture: {fileID: 2800000, guid: ce21b25d84e0a014c9a6f4804f6dae10, type: 3}
+    - first:
+        name: _MainTex
+      second:
+        m_Texture: {fileID: 2800000, guid: 5439d1fa0216711bda18cffd0c4282b4, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    - _NoiseTex:
-        m_Texture: {fileID: 2800000, guid: 7284940ca61866947b556a0d643c0fd7, type: 3}
+    - first:
+        name: _SpecMap
+      second:
+        m_Texture: {fileID: 2800000, guid: 09ecc08bd7857cb2bee630aed90d686f, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    - _PhaseLineTex:
-        m_Texture: {fileID: 2800000, guid: d8210ffbac7dbac40b1df7312fba3684, type: 3}
+    - first:
+        name: _NoiseTex
+      second:
+        m_Texture: {fileID: 2800000, guid: 5b3aaa77deb0272f37c7ea88599cad3c, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    - _SpecMap:
-        m_Texture: {fileID: 2800000, guid: 8235bf437809e5648967f41776c62617, type: 3}
+    - first:
+        name: _PhaseLineTex
+      second:
+        m_Texture: {fileID: 2800000, guid: 115dfab0fe6babab93b8f5cedc8daa5e, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Floats:
-    - _BroadSpecular: 0.25
-    - _PhaseLineFrequency: 0.5
-    - _PhaseLineOverscan: 1.2
-    - _Reflectivity: 0.5
-    m_Colors: []
+    - first:
+        name: _Reflectivity
+      second: 0.5
+    - first:
+        name: _BroadSpecular
+      second: 0.25
+    - first:
+        name: _PhaseLineFrequency
+      second: 0.5
+    - first:
+        name: _PhaseLineOverscan
+      second: 1.2
+    m_Colors: {}

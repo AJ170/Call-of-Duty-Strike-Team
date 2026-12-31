@@ -11,14 +11,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e058dbae155341f995a1fc29cfd66c1f, type: 3}
   m_Name: ViewModelData_C4
   m_EditorClassIdentifier:
-  Arms: {fileID: 1678869774208921, guid: 0f0dc2880c72c544b8d2262631a37594, type: 2}
+  Arms: {fileID: 162800, guid: 8153f7acae3286393d6de5be93ef15a3, type: 2}
   Ammo: {fileID: 0}
   AN94: {fileID: 0}
   XPR50: {fileID: 0}
   Ballista: {fileID: 0}
   Beretta: {fileID: 0}
-  C4: {fileID: 1730515240021062, guid: f976e488b15f80b468c38781997b522e, type: 2}
-  C4Remote: {fileID: 1282962488022147, guid: 5f5abc3854c01444baa0a5b39fbf4489, type: 2}
+  C4: {fileID: 107557, guid: 4a2cd8388625788c85448320d3824c1d, type: 2}
+  C4Remote: {fileID: 175794, guid: b8323096868199b0007a9fb087f9c692, type: 2}
   Claymore: {fileID: 0}
   FragGrenade: {fileID: 0}
   HAMR: {fileID: 0}
@@ -562,7 +562,7 @@ MonoBehaviour:
     ReloadEmptyEvents: {fileID: 0}
     ReloadTacticalEvents: {fileID: 0}
   ThemedMaterials:
-  - BaseMaterial: {fileID: 2100000, guid: aa9ef66586144484f9f19536e7111bb2, type: 2}
+  - BaseMaterial: {fileID: 2100000, guid: f2796b9a8844dfa1df4d47afd843ad1a, type: 2}
     ThemedTextures:
     - Theme: Urban
       TextureForTheme: {fileID: 0}
@@ -572,36 +572,36 @@ MonoBehaviour:
       TextureForTheme: {fileID: 0}
     - Theme: Snow
       TextureForTheme: {fileID: 0}
-  - BaseMaterial: {fileID: 2100000, guid: e2fb9bd968c07a84db7588367969eae4, type: 2}
+  - BaseMaterial: {fileID: 2100000, guid: f481095dae49db5cc4b2c399f21ba9f5, type: 2}
     ThemedTextures:
     - Theme: Urban
-      TextureForTheme: {fileID: 2800000, guid: c1002c0fb8e520d4d963fd6b3ec0b366, type: 3}
+      TextureForTheme: {fileID: 2800000, guid: 5439d1fa0216711bda18cffd0c4282b4, type: 3}
     - Theme: Pakistan
-      TextureForTheme: {fileID: 2800000, guid: 036c3d8b3f3df024f85175f8833b095f, type: 3}
+      TextureForTheme: {fileID: 2800000, guid: e88d1427da60a88d69e3ff806d182b49, type: 3}
     - Theme: Afghanistan
-      TextureForTheme: {fileID: 2800000, guid: 036c3d8b3f3df024f85175f8833b095f, type: 3}
+      TextureForTheme: {fileID: 2800000, guid: e88d1427da60a88d69e3ff806d182b49, type: 3}
     - Theme: Snow
-      TextureForTheme: {fileID: 2800000, guid: ce21b25d84e0a014c9a6f4804f6dae10, type: 3}
-  - BaseMaterial: {fileID: 2100000, guid: 5e494f74720c0eb44b9b6fe68a589af1, type: 2}
+      TextureForTheme: {fileID: 2800000, guid: 2825eab884fbd756294b189f390846b6, type: 3}
+  - BaseMaterial: {fileID: 2100000, guid: e8e59fcea6e02c02c93c1bfefa4a7b95, type: 2}
     ThemedTextures:
     - Theme: Urban
-      TextureForTheme: {fileID: 2800000, guid: c1002c0fb8e520d4d963fd6b3ec0b366, type: 3}
+      TextureForTheme: {fileID: 2800000, guid: 5439d1fa0216711bda18cffd0c4282b4, type: 3}
     - Theme: Pakistan
-      TextureForTheme: {fileID: 2800000, guid: 036c3d8b3f3df024f85175f8833b095f, type: 3}
+      TextureForTheme: {fileID: 2800000, guid: e88d1427da60a88d69e3ff806d182b49, type: 3}
     - Theme: Afghanistan
-      TextureForTheme: {fileID: 2800000, guid: 036c3d8b3f3df024f85175f8833b095f, type: 3}
+      TextureForTheme: {fileID: 2800000, guid: e88d1427da60a88d69e3ff806d182b49, type: 3}
     - Theme: Snow
-      TextureForTheme: {fileID: 2800000, guid: ce21b25d84e0a014c9a6f4804f6dae10, type: 3}
-  - BaseMaterial: {fileID: 2100000, guid: d028534c86114c44bb5451917afa4ebf, type: 2}
+      TextureForTheme: {fileID: 2800000, guid: 2825eab884fbd756294b189f390846b6, type: 3}
+  - BaseMaterial: {fileID: 2100000, guid: 96c3bbdc04e0489a999c2a64d5ddf513, type: 2}
     ThemedTextures:
     - Theme: Urban
-      TextureForTheme: {fileID: 2800000, guid: c1002c0fb8e520d4d963fd6b3ec0b366, type: 3}
+      TextureForTheme: {fileID: 2800000, guid: 5439d1fa0216711bda18cffd0c4282b4, type: 3}
     - Theme: Pakistan
-      TextureForTheme: {fileID: 2800000, guid: 036c3d8b3f3df024f85175f8833b095f, type: 3}
+      TextureForTheme: {fileID: 2800000, guid: e88d1427da60a88d69e3ff806d182b49, type: 3}
     - Theme: Afghanistan
-      TextureForTheme: {fileID: 2800000, guid: 036c3d8b3f3df024f85175f8833b095f, type: 3}
+      TextureForTheme: {fileID: 2800000, guid: e88d1427da60a88d69e3ff806d182b49, type: 3}
     - Theme: Snow
-      TextureForTheme: {fileID: 2800000, guid: ce21b25d84e0a014c9a6f4804f6dae10, type: 3}
+      TextureForTheme: {fileID: 2800000, guid: 2825eab884fbd756294b189f390846b6, type: 3}
   XPR50Scope: {fileID: 0}
   BallistaScope: {fileID: 0}
   SVUASScope: {fileID: 0}

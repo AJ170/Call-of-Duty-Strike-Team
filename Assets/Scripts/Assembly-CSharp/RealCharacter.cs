@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class RealCharacter : BaseCharacter, ICharacterDefinition
 {
@@ -812,16 +813,11 @@ public class RealCharacter : BaseCharacter, ICharacterDefinition
 
 	private void UpdateNavMeshAgent()
 	{
-		UnityEngine.AI.NavMeshAgent navAgent = myActor.navAgent;
+		NavMeshAgent navAgent = myActor.navAgent;
 		if ((bool)navAgent)
 		{
-			UnityEngine.AI.NavMeshHit resumeHit = default(UnityEngine.AI.NavMeshHit);
-			bool restorePosition = mNextFrameNavMesh && !navAgent.enabled &&
-				UnityEngine.AI.NavMesh.SamplePosition(base.transform.position - Vector3.up * navAgent.baseOffset,
-					out resumeHit, 0.5f, navAgent.areaMask);
 			navAgent.enabled = mNextFrameNavMesh;
-			if (restorePosition) navAgent.Warp(resumeHit.position);
-			if (navAgent.enabled && navAgent.isOnNavMesh && CharacterTypeHelper.CanMantle(myActor.awareness.ChDefCharacterType) && navAgent.isOnOffMeshLink)
+			if (CharacterTypeHelper.CanMantle(myActor.awareness.ChDefCharacterType) && navAgent.isOnOffMeshLink)
 			{
 				navAgent.CompleteOffMeshLink();
 			}
@@ -1741,8 +1737,8 @@ public class RealCharacter : BaseCharacter, ICharacterDefinition
 			if (bloodPool2 == null && Ragdoll.Bones[0].GetComponent<Rigidbody>() != null && Ragdoll.Bones[0].GetComponent<Rigidbody>().IsSleeping() && !Ragdoll.Kinematic)
 			{
 				RaycastHit hit;
-				UnityEngine.AI.NavMeshHit navHit;
-				if (Physics.Raycast(Ragdoll.Bones[0].transform.position, Vector3.down, out hit, 1f, 1 << LayerMask.NameToLayer("Default")) && UnityEngine.AI.NavMesh.SamplePosition(hit.point, out navHit, 0.2f, myActor.navAgent.walkableMask))
+				NavMeshHit navHit;
+				if (Physics.Raycast(Ragdoll.Bones[0].transform.position, Vector3.down, out hit, 1f, 1 << LayerMask.NameToLayer("Default")) && NavMesh.SamplePosition(hit.point, out navHit, 0.2f, myActor.navAgent.walkableMask))
 				{
 					bloodPool2 = EffectsController.Instance.GetBloodPool(navHit.position - 0.02f * navHit.normal);
 				}

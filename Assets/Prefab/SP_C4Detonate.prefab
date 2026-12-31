@@ -9,19 +9,19 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1065603780820392}
+  m_RootGameObject: {fileID: 140889}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1065603780820392
+--- !u!1 &140889
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4548456724763511}
-  - 114: {fileID: 114343748105663079}
-  - 114: {fileID: 114283177458361064}
+  - 4: {fileID: 434577}
+  - 114: {fileID: 11425390}
+  - 114: {fileID: 11435826}
   m_Layer: 0
   m_Name: SP_C4Detonate
   m_TagString: Untagged
@@ -29,24 +29,24 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4548456724763511
+--- !u!4 &434577
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1065603780820392}
+  m_GameObject: {fileID: 140889}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
-  - {fileID: 4424041097833972}
+  - {fileID: 428427}
   m_Father: {fileID: 0}
---- !u!114 &114343748105663079
+--- !u!114 &11425390
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1065603780820392}
+  m_GameObject: {fileID: 140889}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45f366274e275907ace61dac775805f0, type: 3}
@@ -119,7 +119,7 @@ MonoBehaviour:
           type: 0
       Actions:
       - Type: 1
-        Clip: {fileID: 7400000, guid: eb31bd8caaa9ad14bbac41515d15d0f7, type: 2}
+        Clip: {fileID: 7400000, guid: 3b349e5817453b9ed53bc96603215c4c, type: 2}
         FPSClip: {fileID: 0}
         Actor:
           Name: Actor0
@@ -321,8 +321,8 @@ MonoBehaviour:
         IsLockedToCurrentCharacter: 0
         IsZoomInAvailable: 0
         IsZoomOutAvailable: 0
-        SoundFPBank: {fileID: 114479808764924579, guid: e1f1e1a8ca2754f4e8654a0938a8d1b4, type: 2}
-        SoundBank: {fileID: 114479808764924579, guid: e1f1e1a8ca2754f4e8654a0938a8d1b4, type: 2}
+        SoundFPBank: {fileID: 11464435, guid: c393568d4767a75730e9b3a5ade1768c, type: 2}
+        SoundBank: {fileID: 11464435, guid: c393568d4767a75730e9b3a5ade1768c, type: 2}
         PlayFPFunction: C4DoorFuseClick
         PlayFunction: C4DoorFuseClick
         PlayFP3D: 0
@@ -432,8 +432,8 @@ MonoBehaviour:
         IsLockedToCurrentCharacter: 0
         IsZoomInAvailable: 0
         IsZoomOutAvailable: 0
-        SoundFPBank: {fileID: 114479808764924579, guid: e1f1e1a8ca2754f4e8654a0938a8d1b4, type: 2}
-        SoundBank: {fileID: 114479808764924579, guid: e1f1e1a8ca2754f4e8654a0938a8d1b4, type: 2}
+        SoundFPBank: {fileID: 11464435, guid: c393568d4767a75730e9b3a5ade1768c, type: 2}
+        SoundBank: {fileID: 11464435, guid: c393568d4767a75730e9b3a5ade1768c, type: 2}
         PlayFPFunction: C4DoorFuseBeep
         PlayFunction: C4DoorFuseBeep
         PlayFP3D: 0
@@ -715,8 +715,8 @@ MonoBehaviour:
         AwarenessCanBeLookedAt: 0
       IsTestStatement: 0
       branchTo: -1
-  ReferenceMesh: {fileID: 1514696790789356}
-  WorldReferenceNode: {fileID: 4796914167573432}
+  ReferenceMesh: {fileID: 163006}
+  WorldReferenceNode: {fileID: 436208}
   PausedTime: 0
   TheCamera: {fileID: 0}
   Activated: 0
@@ -752,7 +752,7 @@ MonoBehaviour:
     Type: 3
     Index: 0
     Position: {x: 0, y: 0, z: 0}
-    ObjectTransform: {fileID: 4664800482661246}
+    ObjectTransform: {fileID: 422311}
     linkTransform: {fileID: 0}
     ActorAnimation: {fileID: 0}
     CurrentAnim: {fileID: 0}
@@ -765,7 +765,7 @@ MonoBehaviour:
     Type: 3
     Index: 0
     Position: {x: 0, y: 0, z: 0}
-    ObjectTransform: {fileID: 4796914167573432}
+    ObjectTransform: {fileID: 436208}
     linkTransform: {fileID: 0}
     ActorAnimation: {fileID: 0}
     CurrentAnim: {fileID: 0}
@@ -778,12 +778,12 @@ MonoBehaviour:
   WeaponLighting: []
   m_CallOnCompletion: {fileID: 0}
   CameraCutTimes: []
---- !u!114 &114283177458361064
+--- !u!114 &11435826
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1065603780820392}
+  m_GameObject: {fileID: 140889}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ede75691f5cbe1f312bc4bebde40206e, type: 3}
@@ -791,16 +791,16 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   m_Guid: 042c0933-bc7e-4806-9e8f-cdd2e5581e13
   m_CanBeMoved: 0
---- !u!1 &1514696790789356
+--- !u!1 &163006
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4424041097833972}
-  - 111: {fileID: 111546732210262322}
-  - 114: {fileID: 114228592709267891}
+  - 4: {fileID: 428427}
+  - 111: {fileID: 11175367}
+  - 114: {fileID: 11404308}
   m_Layer: 0
   m_Name: RefMesh_PlaceC4
   m_TagString: Untagged
@@ -808,26 +808,26 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4424041097833972
+--- !u!4 &428427
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1514696790789356}
+  m_GameObject: {fileID: 163006}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
-  - {fileID: 4664800482661246}
-  - {fileID: 4796914167573432}
-  m_Father: {fileID: 4548456724763511}
---- !u!111 &111546732210262322
+  - {fileID: 422311}
+  - {fileID: 436208}
+  m_Father: {fileID: 434577}
+--- !u!111 &11175367
 Animation:
   serializedVersion: 3
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1514696790789356}
+  m_GameObject: {fileID: 163006}
   m_Enabled: 1
   m_Animation: {fileID: 0}
   m_Animations: []
@@ -835,12 +835,12 @@ Animation:
   m_PlayAutomatically: 0
   m_AnimatePhysics: 0
   m_CullingType: 0
---- !u!114 &114228592709267891
+--- !u!114 &11404308
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1514696790789356}
+  m_GameObject: {fileID: 163006}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ede75691f5cbe1f312bc4bebde40206e, type: 3}
@@ -848,55 +848,55 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   m_Guid: 4fc231dd-251b-4584-b4ed-235f0ddec443
   m_CanBeMoved: 0
---- !u!1 &1577814090071950
+--- !u!1 &110440
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4664800482661246}
-  - 33: {fileID: 33933124499770674}
-  - 23: {fileID: 23405155001875833}
-  - 114: {fileID: 114810338645274482}
+  - 4: {fileID: 422311}
+  - 33: {fileID: 3350381}
+  - 23: {fileID: 2315486}
+  - 114: {fileID: 11435180}
   m_Layer: 0
   m_Name: Node_PlaceC4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 4294967295
+  m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4664800482661246
+--- !u!4 &422311
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1577814090071950}
+  m_GameObject: {fileID: 110440}
   m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
   m_LocalPosition: {x: -0.00021314621, y: 0, z: -1}
   m_LocalScale: {x: 0.39396062, y: 0.39396062, z: 0.39396062}
   m_Children: []
-  m_Father: {fileID: 4424041097833972}
---- !u!33 &33933124499770674
+  m_Father: {fileID: 428427}
+--- !u!33 &3350381
 MeshFilter:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1577814090071950}
-  m_Mesh: {fileID: 4300000, guid: 1ededc3202b9cf345b24a43bbaacb731, type: 2}
---- !u!23 &23405155001875833
+  m_GameObject: {fileID: 110440}
+  m_Mesh: {fileID: 4300000, guid: 6a2b26e8461172d06b2494212bfbc616, type: 2}
+--- !u!23 &2315486
 MeshRenderer:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1577814090071950}
+  m_GameObject: {fileID: 110440}
   m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_LightmapIndex: 0
   m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
   m_Materials:
-  - {fileID: 2100000, guid: 399ddbfa5682ab84fb14db349dcaf1e1, type: 2}
+  - {fileID: 2100000, guid: 60656918808554a502320dcaeb57236d, type: 2}
   m_SubsetIndices: []
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -908,12 +908,12 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_SortingLayerID: 0
---- !u!114 &114810338645274482
+--- !u!114 &11435180
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1577814090071950}
+  m_GameObject: {fileID: 110440}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ede75691f5cbe1f312bc4bebde40206e, type: 3}
@@ -921,55 +921,55 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   m_Guid: abf1091c-688d-435e-adcd-8793ded5a3a7
   m_CanBeMoved: 0
---- !u!1 &1755897853621012
+--- !u!1 &189206
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4796914167573432}
-  - 33: {fileID: 33197998161471829}
-  - 23: {fileID: 23406376888472352}
-  - 114: {fileID: 114748041926244290}
+  - 4: {fileID: 436208}
+  - 33: {fileID: 3322606}
+  - 23: {fileID: 2398573}
+  - 114: {fileID: 11492222}
   m_Layer: 0
   m_Name: Node_WallPos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 4294967295
+  m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4796914167573432
+--- !u!4 &436208
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1755897853621012}
+  m_GameObject: {fileID: 189206}
   m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
   m_LocalPosition: {x: 0.00093635917, y: 0, z: 0}
   m_LocalScale: {x: 0.39396062, y: 0.39396062, z: 0.39396062}
   m_Children: []
-  m_Father: {fileID: 4424041097833972}
---- !u!33 &33197998161471829
+  m_Father: {fileID: 428427}
+--- !u!33 &3322606
 MeshFilter:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1755897853621012}
-  m_Mesh: {fileID: 4300000, guid: 1d92d08e7621c154b8f58fa88523daa2, type: 2}
---- !u!23 &23406376888472352
+  m_GameObject: {fileID: 189206}
+  m_Mesh: {fileID: 4300000, guid: 696b72b49b8020f9b63f3c412b918a0f, type: 2}
+--- !u!23 &2398573
 MeshRenderer:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1755897853621012}
+  m_GameObject: {fileID: 189206}
   m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_LightmapIndex: 0
   m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
   m_Materials:
-  - {fileID: 2100000, guid: 399ddbfa5682ab84fb14db349dcaf1e1, type: 2}
+  - {fileID: 2100000, guid: 60656918808554a502320dcaeb57236d, type: 2}
   m_SubsetIndices: []
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -981,12 +981,12 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_SortingLayerID: 0
---- !u!114 &114748041926244290
+--- !u!114 &11492222
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1755897853621012}
+  m_GameObject: {fileID: 189206}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ede75691f5cbe1f312bc4bebde40206e, type: 3}

@@ -7,7 +7,7 @@ Material:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: Puddle
-  m_Shader: {fileID: 4800000, guid: d52612e96e03a12428a6efd31c05f79c, type: 3}
+  m_Shader: {fileID: 4800000, guid: e0ce1d24eab051a909fad56a5585c703, type: 3}
   m_ShaderKeywords: []
   m_CustomRenderQueue: -1
   m_SavedProperties:
@@ -16,19 +16,19 @@ Material:
     - first:
         name: _MainTex
       second:
-        m_Texture: {fileID: 2800000, guid: e37b15d0a158f4d479faaa5e102a7bdc, type: 3}
+        m_Texture: {fileID: 2800000, guid: d751f788df8bc62d4e1153f2fe494ff4, type: 3}
         m_Scale: {x: 0.25, y: 1}
         m_Offset: {x: 0, y: 0}
     - first:
         name: _Splashes
       second:
-        m_Texture: {fileID: 2800000, guid: d7cfc755868d11a4db3fdb05fd05c938, type: 3}
+        m_Texture: {fileID: 2800000, guid: aa40813544ee5f506a600aba3fb9199f, type: 3}
         m_Scale: {x: 0.25, y: 0.25}
         m_Offset: {x: 0, y: 0}
     - first:
         name: _Ripples
       second:
-        m_Texture: {fileID: 2800000, guid: 7cdc544456d8fb04d8d08b9ab8cec0f2, type: 3}
+        m_Texture: {fileID: 2800000, guid: 19e4204827042a88891b273598107a6b, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Floats: {}

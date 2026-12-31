@@ -9,58 +9,58 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1490104722421799}
+  m_RootGameObject: {fileID: 191742}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1490104722421799
+--- !u!1 &191742
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4082904377438849}
-  - 33: {fileID: 33934075966229586}
-  - 23: {fileID: 23070741024519582}
-  - 111: {fileID: 111191222000716217}
+  - 4: {fileID: 485429}
+  - 33: {fileID: 3309055}
+  - 23: {fileID: 2349651}
+  - 111: {fileID: 11146486}
   m_Layer: 0
   m_Name: kow_streetlight02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 4294967295
+  m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4082904377438849
+--- !u!4 &485429
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1490104722421799}
+  m_GameObject: {fileID: 191742}
   m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
   m_LocalPosition: {x: -0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!33 &33934075966229586
+--- !u!33 &3309055
 MeshFilter:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1490104722421799}
-  m_Mesh: {fileID: 4300000, guid: 85732f6f7c444dd4ebffb4106d8401de, type: 2}
---- !u!23 &23070741024519582
+  m_GameObject: {fileID: 191742}
+  m_Mesh: {fileID: 4300000, guid: 0ae94017cdfb3f1aeee7b4592de11c08, type: 2}
+--- !u!23 &2349651
 MeshRenderer:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1490104722421799}
+  m_GameObject: {fileID: 191742}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_LightmapIndex: 255
   m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
   m_Materials:
-  - {fileID: 2100000, guid: 8a4a9b07dda74e5428a16d804356f1cf, type: 2}
+  - {fileID: 2100000, guid: 179cdd6bc49cf4b06aaaed242d82f881, type: 2}
   m_SubsetIndices: []
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -72,13 +72,13 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_SortingLayerID: 0
---- !u!111 &111191222000716217
+--- !u!111 &11146486
 Animation:
   serializedVersion: 3
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1490104722421799}
+  m_GameObject: {fileID: 191742}
   m_Enabled: 1
   m_Animation: {fileID: 0}
   m_Animations: []

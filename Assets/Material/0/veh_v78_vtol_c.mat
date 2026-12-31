@@ -7,7 +7,7 @@ Material:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: veh_v78_vtol_c
-  m_Shader: {fileID: 4800000, guid: ae8aac76bc3223f419b2dcaa39d2de53, type: 3}
+  m_Shader: {fileID: 4800000, guid: 8337aa8c28349d48ffd1fc10082d2ccf, type: 3}
   m_ShaderKeywords: []
   m_CustomRenderQueue: -1
   m_SavedProperties:
@@ -16,22 +16,19 @@ Material:
     - first:
         name: _MainTex
       second:
-        m_Texture: {fileID: 2800000, guid: 009fb0a7968b34e418beb1495b1a80f1, type: 3}
+        m_Texture: {fileID: 2800000, guid: d4fd4684a25e364105291e37ec049681, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - first:
         name: _SpecMap
       second:
-        m_Texture: {fileID: 2800000, guid: 48f647b1d6465ae4c9ab991ec4840620, type: 3}
+        m_Texture: {fileID: 2800000, guid: 7544882cb0b4461b5ece0962b9324f9d, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Floats:
     - first:
         name: _SpecPower
       second: 10
-    - first:
-        name: _Reflectivity
-      second: 0.4
     m_Colors:
     - first:
         name: _Color

@@ -9,19 +9,19 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1804223018264902}
+  m_RootGameObject: {fileID: 140513}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1804223018264902
+--- !u!1 &140513
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4789686362949393}
-  - 114: {fileID: 114377958004412271}
-  - 114: {fileID: 114189375318352171}
+  - 4: {fileID: 451896}
+  - 114: {fileID: 11436875}
+  - 114: {fileID: 11418782}
   m_Layer: 0
   m_Name: Claymore
   m_TagString: Untagged
@@ -29,38 +29,38 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4789686362949393
+--- !u!4 &451896
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1804223018264902}
+  m_GameObject: {fileID: 140513}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -48.68936, y: -2.4144062E-17, z: -46.91281}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
-  - {fileID: 4339496872246812}
+  - {fileID: 435734}
   m_Father: {fileID: 0}
---- !u!114 &114377958004412271
+--- !u!114 &11436875
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1804223018264902}
+  m_GameObject: {fileID: 140513}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5785ec8af4e4df3b632059181c0f1c50, type: 3}
   m_Name:
   m_EditorClassIdentifier:
   ContextMenuParents:
-  - {fileID: 1804223018264902}
+  - {fileID: 140513}
   Radius: 10
---- !u!114 &114189375318352171
+--- !u!114 &11418782
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1804223018264902}
+  m_GameObject: {fileID: 140513}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b92210f7504c19f6520a0bb8270a2a27, type: 3}
@@ -80,16 +80,16 @@ MonoBehaviour:
   ActionLabel: S_CMHack
   CancelLabel: S_CMCancel
   ResumeLabel: S_CMResume
---- !u!1 &1327362666583369
+--- !u!1 &119852
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4339496872246812}
-  - 135: {fileID: 135887085981805787}
-  - 114: {fileID: 114334336609695128}
+  - 4: {fileID: 435734}
+  - 135: {fileID: 13598050}
+  - 114: {fileID: 11439462}
   m_Layer: 12
   m_Name: Collider
   m_TagString: Untagged
@@ -97,35 +97,35 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4339496872246812
+--- !u!4 &435734
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1327362666583369}
+  m_GameObject: {fileID: 119852}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -0, z: 0}
   m_LocalScale: {x: 4, y: 4, z: 4}
   m_Children: []
-  m_Father: {fileID: 4789686362949393}
---- !u!135 &135887085981805787
+  m_Father: {fileID: 451896}
+--- !u!135 &13598050
 SphereCollider:
   serializedVersion: 2
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1327362666583369}
+  m_GameObject: {fileID: 119852}
   m_Material: {fileID: 0}
   m_IsTrigger: 1
   m_Enabled: 1
   m_Radius: 1
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &114334336609695128
+--- !u!114 &11439462
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1327362666583369}
+  m_GameObject: {fileID: 119852}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 468b0012e0a3ad61e2d49bc98d65cd28, type: 3}
@@ -154,22 +154,22 @@ MonoBehaviour:
       ObjectToControl: []
       FuncToCallOnHack: []
       FuncToCallOnTimeOut: []
-  SetPieceEnter: {fileID: 114979665731116151, guid: 938235f01c20b18499f5461a5d7b98d1, type: 2}
-  SetPieceExit: {fileID: 114384102861113993, guid: 183e244b63ecb1f4aba820ee4c9a3c3f, type: 2}
+  SetPieceEnter: {fileID: 11413084, guid: 1d090539432f528aa00bba0a2977f620, type: 2}
+  SetPieceExit: {fileID: 11422726, guid: 6af892fe1deaa4fbe5b9dbcc4a5a5361, type: 2}
   HackLoopAnimation:
-    Clip: {fileID: 7400000, guid: 35b9a3fea077e1a41bb63869c897de46, type: 2}
+    Clip: {fileID: 7400000, guid: efb774d8b9a68485e999d379ee69a3f7, type: 2}
   DuckIntoAnimation:
-    Clip: {fileID: 7400000, guid: d7bdc7732c4c61240ab2375406ebf762, type: 2}
+    Clip: {fileID: 7400000, guid: ac5bba1c65b75901340461e3f6ae244e, type: 2}
   DuckIdleAnimation:
-    Clip: {fileID: 7400000, guid: 08d49ae6348b9084fb80c906ce8c64e2, type: 2}
+    Clip: {fileID: 7400000, guid: bbc25bf5a6df24b1bb8f152008f38d88, type: 2}
   DuckOutOfAnimation:
-    Clip: {fileID: 7400000, guid: 41ffd1352347e424d91beb619116a38f, type: 2}
-  ProgressBlipRef: {fileID: 1511686354622599, guid: 6054a8c327915d1429cecdfa0164d627, type: 2}
+    Clip: {fileID: 7400000, guid: d68af9147d65949e548429a40894cf39, type: 2}
+  ProgressBlipRef: {fileID: 120868, guid: 2b20acbf6d81b4a675725032cff00c31, type: 2}
   LastHacker: {fileID: 0}
   AllowDestroyOnHack: 1
   IsInUse: 0
-  SetPiece: {fileID: 114611675560633209, guid: 4662ee380a856e64f8f7026a15328878, type: 2}
-  SetPiece_FPP: {fileID: 114191836896703757, guid: 6e09a0bd1c7406f43a190b530cba39e1, type: 2}
-  HitBoxRig: {fileID: 11400000, guid: 6fbba753ff3a74e4ab4c6358316b0c14, type: 2}
+  SetPiece: {fileID: 11484914, guid: a2b43e08174c01adf75fc5c2cf1a75e4, type: 2}
+  SetPiece_FPP: {fileID: 11417684, guid: 72eff46f6fd797df7ab811ff2fd0df2c, type: 2}
+  HitBoxRig: {fileID: 11400000, guid: 3498f5d0148e76b33649a29576a1ba2e, type: 2}
   DetonationTime: 0
-  ClaymoreModel: {fileID: 1028536981907701, guid: 3b2ea3f27aa0bba40a9b5d0dd5af999c, type: 2}
+  ClaymoreModel: {fileID: 196594, guid: 1d5d99fa68d92c63c024ab03373212a2, type: 2}

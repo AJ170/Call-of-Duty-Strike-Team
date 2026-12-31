@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1728035853473238}
+  m_RootGameObject: {fileID: 194680}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1728035853473238
+--- !u!1 &194680
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4191198006004636}
-  - 114: {fileID: 114872019424076239}
+  - 4: {fileID: 479458}
+  - 114: {fileID: 11447607}
   m_Layer: 0
   m_Name: FootstepsSFX
   m_TagString: Untagged
@@ -28,23 +28,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4191198006004636
+--- !u!4 &479458
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1728035853473238}
+  m_GameObject: {fileID: 194680}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 26.617924, y: -14.566905, z: 29.28319}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!114 &114872019424076239
+--- !u!114 &11447607
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1728035853473238}
+  m_GameObject: {fileID: 194680}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e6d43fb9d9e916622235a6039da1a98c, type: 3}
@@ -53,7 +53,7 @@ MonoBehaviour:
   FSWalkWood:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: 996bee8c37dcf1a4c90fb663229afe5d, type: 3}
+    - {fileID: 8300000, guid: 05f3ecddff5aabc1aa5c974008958a01, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -77,7 +77,7 @@ MonoBehaviour:
   FSWalkSnow:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: 7ad3f23140891ce4e975cfbb81d00c48, type: 3}
+    - {fileID: 8300000, guid: 4c4b212c6d824bfd1a28eefbd6257e87, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -101,7 +101,7 @@ MonoBehaviour:
   FSRunWood:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: 996bee8c37dcf1a4c90fb663229afe5d, type: 3}
+    - {fileID: 8300000, guid: 05f3ecddff5aabc1aa5c974008958a01, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -125,7 +125,7 @@ MonoBehaviour:
   FSRunSnow:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: 7ad3f23140891ce4e975cfbb81d00c48, type: 3}
+    - {fileID: 8300000, guid: 4c4b212c6d824bfd1a28eefbd6257e87, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -149,7 +149,7 @@ MonoBehaviour:
   FSRunMetal:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: 7acbc232f7cb9484b84be603c6a4d1db, type: 3}
+    - {fileID: 8300000, guid: f56d3c7a7c107a3bf78629605a5cd843, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -173,7 +173,7 @@ MonoBehaviour:
   FSRunMasonry:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: 36b930c1435750d4f9923c66c87d5178, type: 3}
+    - {fileID: 8300000, guid: df16d96036ad62582262fcd80bdd071d, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -197,7 +197,7 @@ MonoBehaviour:
   FSRunIce:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: 36b930c1435750d4f9923c66c87d5178, type: 3}
+    - {fileID: 8300000, guid: df16d96036ad62582262fcd80bdd071d, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -221,7 +221,7 @@ MonoBehaviour:
   FSRunWater:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: 2b07a2e6d08562c46ad8956a086497f6, type: 3}
+    - {fileID: 8300000, guid: 49bd180bd3f20fdd788b1cdd43e18eeb, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -245,7 +245,7 @@ MonoBehaviour:
   FSRunCarpet:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: 815036bf8eaa2964c95c34bd2baff027, type: 3}
+    - {fileID: 8300000, guid: c646e81cd6c00c346d6fdf9f2ae22dea, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -269,7 +269,7 @@ MonoBehaviour:
   FSRunDirt:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: c4f7eff88114ab74a81304d69395a199, type: 3}
+    - {fileID: 8300000, guid: af30e65334be8c69eb5be17b0960e641, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -293,7 +293,7 @@ MonoBehaviour:
   FSRunGlass:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: 36b930c1435750d4f9923c66c87d5178, type: 3}
+    - {fileID: 8300000, guid: df16d96036ad62582262fcd80bdd071d, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -317,7 +317,7 @@ MonoBehaviour:
   FSRunGrass:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: c4f7eff88114ab74a81304d69395a199, type: 3}
+    - {fileID: 8300000, guid: af30e65334be8c69eb5be17b0960e641, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -341,7 +341,7 @@ MonoBehaviour:
   FSRunLeaves:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: c4f7eff88114ab74a81304d69395a199, type: 3}
+    - {fileID: 8300000, guid: af30e65334be8c69eb5be17b0960e641, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -365,7 +365,7 @@ MonoBehaviour:
   FSRunMud:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: 7df1876e6ffd6e64490950ef5ca46b6b, type: 3}
+    - {fileID: 8300000, guid: 44a5a51c638784d9ea4ad6692510a637, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -389,7 +389,7 @@ MonoBehaviour:
   FSRunCement:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: 36b930c1435750d4f9923c66c87d5178, type: 3}
+    - {fileID: 8300000, guid: df16d96036ad62582262fcd80bdd071d, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -413,7 +413,7 @@ MonoBehaviour:
   FSRunSand:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: 3dec0cc99a73baa47bb44bca48b650e4, type: 3}
+    - {fileID: 8300000, guid: 1c020bd413ed894ec2724db427279247, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -437,7 +437,7 @@ MonoBehaviour:
   LandWood:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: b8d2ef1be55d6d949bde8121b08aa104, type: 3}
+    - {fileID: 8300000, guid: d4221b2316dc37447bc158626ad54b90, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -461,7 +461,7 @@ MonoBehaviour:
   LandDirt:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: 34ecbfbfb8a2b7646a56e7e1d910eca9, type: 3}
+    - {fileID: 8300000, guid: 7af65df6f8c403ddc17fa51d24c4afed, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -485,7 +485,7 @@ MonoBehaviour:
   LandMetalSolid:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: 87f9c3bcb49d070498fbc7747a836868, type: 3}
+    - {fileID: 8300000, guid: fe077f3d59260992a88af986ca0b9ef5, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -509,7 +509,7 @@ MonoBehaviour:
   LandStone:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: 34ecbfbfb8a2b7646a56e7e1d910eca9, type: 3}
+    - {fileID: 8300000, guid: 7af65df6f8c403ddc17fa51d24c4afed, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -533,7 +533,7 @@ MonoBehaviour:
   LandSnow:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: 34ecbfbfb8a2b7646a56e7e1d910eca9, type: 3}
+    - {fileID: 8300000, guid: 7af65df6f8c403ddc17fa51d24c4afed, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0

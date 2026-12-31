@@ -73,7 +73,7 @@ public class DepthOfFieldScatter : PostEffectsBase
 
 	public virtual float FocalDistance01(float worldDist)
 	{
-		return GetComponent<Camera>().WorldToViewportPoint((worldDist - GetComponent<Camera>().nearClipPlane) * GetComponent<Camera>().transform.forward + GetComponent<Camera>().transform.position).z / (GetComponent<Camera>().farClipPlane - GetComponent<Camera>().nearClipPlane);
+		return this.GetComponent<Camera>().WorldToViewportPoint((worldDist - this.GetComponent<Camera>().nearClipPlane) * this.GetComponent<Camera>().transform.forward + this.GetComponent<Camera>().transform.position).z / (this.GetComponent<Camera>().farClipPlane - this.GetComponent<Camera>().nearClipPlane);
 	}
 
 	public virtual void OnRenderImage(RenderTexture source, RenderTexture destination)
@@ -95,7 +95,7 @@ public class DepthOfFieldScatter : PostEffectsBase
 			maxBlurSize = 0f;
 		}
 		focalSize = Mathf.Clamp(focalSize, 0f, 0.3f);
-		focalDistance01 = ((!focalTransform) ? FocalDistance01(focalLength) : (GetComponent<Camera>().WorldToViewportPoint(focalTransform.position).z / GetComponent<Camera>().farClipPlane));
+		focalDistance01 = ((!focalTransform) ? FocalDistance01(focalLength) : (this.GetComponent<Camera>().WorldToViewportPoint(focalTransform.position).z / this.GetComponent<Camera>().farClipPlane));
 		bool flag = source.format == RenderTextureFormat.ARGBHalf;
 		RenderTexture renderTexture = ((num3 <= 1) ? null : RenderTexture.GetTemporary(source.width / num3, source.height / num3, 0, source.format));
 		if ((bool)renderTexture)

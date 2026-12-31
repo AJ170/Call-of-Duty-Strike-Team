@@ -6,8 +6,8 @@ Material:
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
-  m_Name: veh_Zodiac_c
-  m_Shader: {fileID: 4800000, guid: ae8aac76bc3223f419b2dcaa39d2de53, type: 3}
+  m_Name: veh_Zodiac_c (Instance)
+  m_Shader: {fileID: 4800000, guid: 8337aa8c28349d48ffd1fc10082d2ccf, type: 3}
   m_ShaderKeywords: []
   m_CustomRenderQueue: -1
   m_SavedProperties:
@@ -16,22 +16,19 @@ Material:
     - first:
         name: _MainTex
       second:
-        m_Texture: {fileID: 2800000, guid: 491cfa27d892de043b3dfc5ab4ea0cb4, type: 3}
+        m_Texture: {fileID: 2800000, guid: a591ceb4760405ade100e5f7208c5574, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - first:
         name: _SpecMap
       second:
-        m_Texture: {fileID: 2800000, guid: 1a6575bfe06e1964699fc3a47d300e17, type: 3}
+        m_Texture: {fileID: 2800000, guid: cd5c6596fc8276652b71ecf80308c9e5, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Floats:
     - first:
         name: _SpecPower
-      second: 6.2686563
-    - first:
-        name: _Reflectivity
-      second: 0.31343284
+      second: 10
     m_Colors:
     - first:
         name: _Color

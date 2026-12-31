@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1982452015695458}
+  m_RootGameObject: {fileID: 105910}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1982452015695458
+--- !u!1 &105910
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4055664478183493}
-  - 114: {fileID: 114249757904303320}
+  - 4: {fileID: 453006}
+  - 114: {fileID: 11480302}
   m_Layer: 0
   m_Name: VOData_Arc_S03
   m_TagString: Untagged
@@ -28,23 +28,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4055664478183493
+--- !u!4 &453006
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1982452015695458}
+  m_GameObject: {fileID: 105910}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -33.246284, y: 14.5860615, z: 342.24097}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!114 &114249757904303320
+--- !u!114 &11480302
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1982452015695458}
+  m_GameObject: {fileID: 105910}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9f7adadbbf9e7a1e6960faeb166ddc67, type: 3}
@@ -54,7 +54,7 @@ MonoBehaviour:
     Dialogue:
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 7c51d45b442e0df4883505825f1180cc, type: 3}
+      - {fileID: 8300000, guid: 696fe72c9b016633600355bcfdbde756, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -68,7 +68,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -77,7 +77,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 73f9c8f62e40bb94391fc309b97d068b, type: 3}
+      - {fileID: 8300000, guid: e3abf5e7bba76b18b79ae632cc778d5a, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -91,7 +91,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -100,7 +100,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 0621c0e9e746b1e4bb6b074c80c41b38, type: 3}
+      - {fileID: 8300000, guid: 3d3bb4191c4ded113cd39fb747fa1ca1, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -114,7 +114,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -123,7 +123,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 65272e1925a102b40823772f1a152395, type: 3}
+      - {fileID: 8300000, guid: dd5636ee94dba10edcbbf555e5d4a4db, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -137,7 +137,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -146,7 +146,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: d5acdc5585297204fb85f814526d4891, type: 3}
+      - {fileID: 8300000, guid: e004eaa85d7c44b5917ab499d0700020, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -160,7 +160,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -169,7 +169,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: b737591fe551a53438af0aa1cddc7e3f, type: 3}
+      - {fileID: 8300000, guid: 353663598873662d9f1ec06ac764d95b, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -183,7 +183,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -192,7 +192,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: bac6fa6106be4744da7b9ed685099502, type: 3}
+      - {fileID: 8300000, guid: eea23b61ec8aae1ba186be04d721c209, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -206,7 +206,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -215,7 +215,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 37278a76fb728eb4483fb8f6850d92a1, type: 3}
+      - {fileID: 8300000, guid: df1fe1c20f73c264a352dc49d59ecec9, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -229,7 +229,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -238,7 +238,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 589d0922321603043b8ebe791cdf6830, type: 3}
+      - {fileID: 8300000, guid: 52f413cf35f3e134a66582f013980cd2, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -252,7 +252,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -261,7 +261,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 4a55f7bdef004434294966140bad24c5, type: 3}
+      - {fileID: 8300000, guid: d43919bb4b8c485a02e98a24ad1b3de5, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -275,7 +275,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -284,7 +284,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: ec75d4dedda26e5499500a4a08bc2b83, type: 3}
+      - {fileID: 8300000, guid: 923347ef6df3a737b87c486c24566a79, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -298,7 +298,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -307,7 +307,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: ad3b353106ffce04da1decdd20b09fc7, type: 3}
+      - {fileID: 8300000, guid: 190a9260a64963c9811c63e6d167727a, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -321,7 +321,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -330,7 +330,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: a07095df5f3d2f842ba40f2c3789b006, type: 3}
+      - {fileID: 8300000, guid: 5ea7f9fd35ebab7d26c1c2d0e0e39001, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -344,7 +344,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -353,7 +353,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: b7817ba2c948b0245a5fd825065fd657, type: 3}
+      - {fileID: 8300000, guid: 1940852fe12ee19ec6f03bff1919ae4a, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -367,7 +367,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -376,7 +376,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 5516da6f815a78248a46eec472d674ea, type: 3}
+      - {fileID: 8300000, guid: 9d8114551fca6f62bcb2f136ec87e69d, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -390,7 +390,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -399,7 +399,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 2fca7e7a779ff9a4a91c5cadb7f7f2ef, type: 3}
+      - {fileID: 8300000, guid: 2112e3ab24634e9c1debf167f2218888, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -413,7 +413,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -422,7 +422,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 166ad5d51c5eef3449b0dd220b33e9fe, type: 3}
+      - {fileID: 8300000, guid: c97ce460302589a50de5327b49c2105f, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -436,7 +436,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -445,7 +445,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: e0069c9917e84d54fb67c4018307af31, type: 3}
+      - {fileID: 8300000, guid: d5896118b7e2d58e24344af18eef91e7, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -459,7 +459,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -468,7 +468,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 08bcf6be9141d64408b1e6ef3db929dd, type: 3}
+      - {fileID: 8300000, guid: d534dd53030e82e145277359153a5a72, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -482,7 +482,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -491,7 +491,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: cac3330094e8239459dc0d82cfd3bb16, type: 3}
+      - {fileID: 8300000, guid: bc0d3dc85cc1cefd0b9c6a8e48408b0b, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -505,7 +505,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -514,7 +514,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: fe0bf938f5e3f434f8089e624430d69e, type: 3}
+      - {fileID: 8300000, guid: 6b41198950c24d7fe8f5c6862a37e586, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -528,7 +528,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -537,7 +537,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 23e51bf935fb7e54f921a1bfb2a72407, type: 3}
+      - {fileID: 8300000, guid: f4d1eeafc90a4044fe5939617c912ea8, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -551,7 +551,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -560,7 +560,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 0aaf49cfa9d1fc447a45aeffebe387ce, type: 3}
+      - {fileID: 8300000, guid: 876aaed9b0073ab6eaf2a97028061c35, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -574,7 +574,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -583,7 +583,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: cb1f718084c064c41a8fac5f44fdd7f6, type: 3}
+      - {fileID: 8300000, guid: 836d02839269952d6e5472d180771fc8, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -597,7 +597,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -606,7 +606,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 68b337853d28e5742afd5cbc4a387dc5, type: 3}
+      - {fileID: 8300000, guid: 250c03c95218eaa32fcb57338c048985, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -620,7 +620,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -629,7 +629,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: a6397ab7bb82ab44dad6b5074f24830d, type: 3}
+      - {fileID: 8300000, guid: acce8900ad6d99175b2207400dde401b, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -643,7 +643,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -652,7 +652,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 9427e86060ef9ab4f8d574633d0db43f, type: 3}
+      - {fileID: 8300000, guid: c32c7ea3948da9bac50bbdd5fd451b17, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -666,7 +666,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -675,7 +675,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 61abb30fa23e0d14dadd7d53c7c93df6, type: 3}
+      - {fileID: 8300000, guid: 5018a00c7fb814e0a684aa17c41edfd4, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -689,7 +689,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -698,7 +698,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 30d33e32e51bcfe4aba45544dfa3ccf5, type: 3}
+      - {fileID: 8300000, guid: e771440769fbc2ff7eae7f3730fef18e, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -712,7 +712,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -721,7 +721,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 9901afcf4e622b047aa76ad960fe50ce, type: 3}
+      - {fileID: 8300000, guid: 4cd181bc79abc438ac65ee32165de75a, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -735,7 +735,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -744,7 +744,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 39eaa01a820303f40a42d5712ffcf8c3, type: 3}
+      - {fileID: 8300000, guid: 1c785b92c4152ebce5cc66d656fa79f8, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -758,7 +758,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -767,7 +767,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 4452596a30c35794a90ffcecc60ea51a, type: 3}
+      - {fileID: 8300000, guid: 21eee01b71a063d4383b26e1422a2336, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -781,7 +781,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -790,7 +790,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 0ae0bb96f8e506f4c8b0c657db14d568, type: 3}
+      - {fileID: 8300000, guid: 8941155f9b3435472da5cc8ad906d7de, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -804,7 +804,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -813,7 +813,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: a676f4274d9694644b839c82db6405a1, type: 3}
+      - {fileID: 8300000, guid: 600cdfdc8bef5ad1725613e083899f9b, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -827,7 +827,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -836,7 +836,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 58de9eb88554ed643acfc1ce004a274b, type: 3}
+      - {fileID: 8300000, guid: 982f5ce0b432f90e91a4810570089713, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -850,7 +850,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -859,7 +859,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: f57ee314770b16247ac8a040b66f98ce, type: 3}
+      - {fileID: 8300000, guid: abc2c74dd27824725065810505c01ae0, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -873,7 +873,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -882,7 +882,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: b1eb57bc6e7b5c04abe80223c628f8f9, type: 3}
+      - {fileID: 8300000, guid: 93a573809b46301d2bd00a9c248eaa4b, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -896,7 +896,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -905,7 +905,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 01f36b357a267264690c9c3c4c1be676, type: 3}
+      - {fileID: 8300000, guid: 5c8e589845c79019da0ce79b441b8b0e, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -919,7 +919,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -928,7 +928,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 518618f0f7c2c04429fd4f3e70a7af40, type: 3}
+      - {fileID: 8300000, guid: fec2b950bba4cdc8e5ffc1bf9a27e892, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -942,7 +942,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -951,7 +951,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: f62ab95acb0438448af9b5e0251ab027, type: 3}
+      - {fileID: 8300000, guid: a7cbb2679937a42ba30233806d11c53c, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -965,7 +965,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -974,7 +974,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 2b844fd2228ca904893fe5200f24ce7f, type: 3}
+      - {fileID: 8300000, guid: 5561aeed8a65372c44e71d4ef91708f8, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -988,7 +988,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -997,7 +997,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 43589f9345dc3b74782375704fad2b10, type: 3}
+      - {fileID: 8300000, guid: e1d4ea5b60f2988684815600e4bdbc37, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1011,7 +1011,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -1020,7 +1020,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 2f9a8c73989edd34e8badde6637fbbfe, type: 3}
+      - {fileID: 8300000, guid: de390deb78523eb49b24b25451be66ec, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1034,7 +1034,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -1043,7 +1043,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 7d791a5dc1e8d6840acccb1b7d87e669, type: 3}
+      - {fileID: 8300000, guid: 2ac08f96780a4d8542667b368e1086d6, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1057,7 +1057,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -1066,7 +1066,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 50cb1d3883d3b0b47ab67362791cb816, type: 3}
+      - {fileID: 8300000, guid: d70152b6c45246b5d8ac5db95e9efe09, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1080,7 +1080,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -1089,7 +1089,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 4c377502dd4e5834c8b43952cfc7ae7f, type: 3}
+      - {fileID: 8300000, guid: b858699aea82002cfe9e38e28898fa61, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1103,7 +1103,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -1112,7 +1112,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 95e399b1a8c7a144b97b2efaef252ec8, type: 3}
+      - {fileID: 8300000, guid: 14b65c70e8eab690eab833b864764492, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1126,7 +1126,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -1135,7 +1135,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: a81c852a33ec9dd47a4dd3f56f686afa, type: 3}
+      - {fileID: 8300000, guid: 980efe23b146f9fc92ca40fcff2ee0d7, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1149,7 +1149,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -1158,7 +1158,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 573644c62a3f26d4994afbfffd51165c, type: 3}
+      - {fileID: 8300000, guid: 641baf01e018e64e29b0eb62ab3aac52, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1172,7 +1172,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -1181,7 +1181,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 49a05eb7580974848be9bfa595f1036e, type: 3}
+      - {fileID: 8300000, guid: 6dc9ae49836a2a5adc4756fcefdb5f0d, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1195,7 +1195,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -1204,7 +1204,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: e016a1815f657f74dbc51e26a61cb01d, type: 3}
+      - {fileID: 8300000, guid: 5bf181797a19eff028a3ef0819a08ada, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1218,7 +1218,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -1227,7 +1227,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 234f3275f0d69d8459db5ec9d9b32d73, type: 3}
+      - {fileID: 8300000, guid: e09b73953e024842026ae5553a287332, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1241,7 +1241,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -1250,7 +1250,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: ab22ea778dbb8ef4c9bb14d527d4b03d, type: 3}
+      - {fileID: 8300000, guid: 90b4420388ac08749804cff12be7bf69, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1264,7 +1264,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -1273,7 +1273,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 53ae607ecd72d8e4fa97cda1a176b1fc, type: 3}
+      - {fileID: 8300000, guid: f0f0bc6db518efda534b0aa6ffc2b89b, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1287,7 +1287,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -1296,7 +1296,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: bb1efea29c01f10469d502dd84c0bff4, type: 3}
+      - {fileID: 8300000, guid: bfc75890b61eea6880f500e4e448d099, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1310,7 +1310,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -1319,7 +1319,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: acd938b0c8ac41e44a5536c3205677aa, type: 3}
+      - {fileID: 8300000, guid: cc7b2ee8e0ddaa5bf8fe0ab1e770dca5, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1333,7 +1333,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -1342,7 +1342,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: e0842be5367669f4581acc6c972962ea, type: 3}
+      - {fileID: 8300000, guid: cb2b555cf398c848c088ef54ce70c043, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1356,7 +1356,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -1365,7 +1365,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 4b47f4fce20034b4da549bcedd21e74c, type: 3}
+      - {fileID: 8300000, guid: 7b4d86bb32b341f1e45d8fd33f8f08cc, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1379,7 +1379,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -1388,7 +1388,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 0a92ce633d5b0fd40b81d1dac027134d, type: 3}
+      - {fileID: 8300000, guid: 4864fc1230ba017532eb595978755407, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1402,7 +1402,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -1411,7 +1411,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 6e0e7d1b0d6fec64484a6c228b51a15b, type: 3}
+      - {fileID: 8300000, guid: 9e515910c12a2d2adbeb001963a5f2e6, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1425,7 +1425,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -1434,7 +1434,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: b5d162ca4f4c1c34c84653d715293ad6, type: 3}
+      - {fileID: 8300000, guid: 39243a6d6c22ed872ee23fb94e0b2cb7, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1448,7 +1448,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -1457,7 +1457,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 6d1000076a4d973469888bdaaaf8de3d, type: 3}
+      - {fileID: 8300000, guid: 47d3e1fb76f2adb4ac4fedf08aaa3d7f, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1471,7 +1471,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -1480,7 +1480,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 751edba470868de409d9cdb848346a32, type: 3}
+      - {fileID: 8300000, guid: e3de811efafa42fbc881e25f6926adc5, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1494,7 +1494,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -1503,7 +1503,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 98d641a7b261af0459bc983f3655671f, type: 3}
+      - {fileID: 8300000, guid: 7aebd0c082d3c434e1d19ae04817c529, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1517,7 +1517,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -1526,7 +1526,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 061fe5afdf75aee489f064d0027067dc, type: 3}
+      - {fileID: 8300000, guid: 97d47ccb9389fe83cb42b93af94465c8, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1540,7 +1540,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -1549,7 +1549,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: dff8406439417cc42b0905932b5b68b0, type: 3}
+      - {fileID: 8300000, guid: e28987930ea59304e9919cb88202206c, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1563,7 +1563,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -1572,7 +1572,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: d926bf3b36ae63e48b4311babcb0ed92, type: 3}
+      - {fileID: 8300000, guid: c1f13a229a8653c89c05d5fcfb4f4642, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1586,7 +1586,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -1595,7 +1595,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 9016708dd760fb14789bc00445f283d7, type: 3}
+      - {fileID: 8300000, guid: e6a37b3458378708203f91563993103d, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1609,7 +1609,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -1618,7 +1618,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: b275a1cf443befa4d92e3bde5637bd9a, type: 3}
+      - {fileID: 8300000, guid: 5d0781a8b148521682651c73c52fd806, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1632,7 +1632,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5
@@ -1641,7 +1641,7 @@ MonoBehaviour:
       m_pan2D: 0
     - m_nextSoundChoice: 0
       m_audioSourceData:
-      - {fileID: 8300000, guid: 30428781d59ea814582257fb81facab0, type: 3}
+      - {fileID: 8300000, guid: 509032b595813a5dc580ef2bcdb0e5c2, type: 3}
       VolGroup: 7
       m_bypassEffects: 0
       m_loop: 0
@@ -1655,7 +1655,7 @@ MonoBehaviour:
       m_maxInstances: 1
       m_timeBetweenDuplicatePlay: 0.1
       m_play3D: 0
-      m_panLevel: 0
+      m_panLevel: 1
       m_spread: 0
       m_dopplerLevel: 0
       m_minDistance: 5

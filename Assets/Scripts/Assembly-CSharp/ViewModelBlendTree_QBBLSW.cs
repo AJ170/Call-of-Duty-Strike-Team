@@ -18,10 +18,10 @@ public class ViewModelBlendTree_QBBLSW : IViewModelWeaponBlendTree
 
 	public ViewModelBlendTree_QBBLSW(GameObject weapon, WeaponCoreAnims coreAnims, QBBLSWAnims specificAnims)
 	{
-		mHipsFire = weapon.GetComponent<Animation>().AddClipSafe(specificAnims.HipsFire, "HipsFire");
-		mSightsFire = weapon.GetComponent<Animation>().AddClipSafe(specificAnims.SightsFire, "SightsFire");
-		mReloadEmpty = weapon.GetComponent<Animation>().AddClipSafe(specificAnims.ReloadEmpty, "ReloadEmpty");
-		mReloadTactical = weapon.GetComponent<Animation>().AddClipSafe(specificAnims.ReloadTactical, "ReloadTactical");
+		mHipsFire = AnimationExtensions.AddClipSafe(weapon.GetComponent<Animation>(), specificAnims.HipsFire, "HipsFire");
+		mSightsFire = AnimationExtensions.AddClipSafe(weapon.GetComponent<Animation>(), specificAnims.SightsFire, "SightsFire");
+		mReloadEmpty = AnimationExtensions.AddClipSafe(weapon.GetComponent<Animation>(), specificAnims.ReloadEmpty, "ReloadEmpty");
+		mReloadTactical = AnimationExtensions.AddClipSafe(weapon.GetComponent<Animation>(), specificAnims.ReloadTactical, "ReloadTactical");
 		mReloadEmpty.wrapMode = WrapMode.Once;
 		ViewModelRig.SetupEventData(out mReloadEventTimes, specificAnims.ReloadEmptyEvents, specificAnims.ReloadTacticalEvents);
 	}

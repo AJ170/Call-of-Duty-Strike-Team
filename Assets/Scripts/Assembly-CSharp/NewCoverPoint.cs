@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.AI;
 
 [ExecuteInEditMode]
 public class NewCoverPoint : MonoBehaviour
@@ -294,8 +295,8 @@ public class NewCoverPoint : MonoBehaviour
 				num = -0.3f;
 			}
 			cpc.gamePos += vector * num;
-			UnityEngine.AI.NavMeshHit hit;
-			if (UnityEngine.AI.NavMesh.SamplePosition(cpc.gamePos, out hit, 0.5f, -1))
+			NavMeshHit hit;
+			if (NavMesh.SamplePosition(cpc.gamePos, out hit, 0.5f, -1))
 			{
 				cpc.gamePos = hit.position;
 			}

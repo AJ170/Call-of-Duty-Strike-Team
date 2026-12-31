@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1666273273986123}
+  m_RootGameObject: {fileID: 128174}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1666273273986123
+--- !u!1 &128174
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4767832695207396}
-  - 114: {fileID: 114560664168008954}
+  - 4: {fileID: 414446}
+  - 114: {fileID: 11443236}
   m_Layer: 0
   m_Name: Default Gesture Prefabs
   m_TagString: Untagged
@@ -28,42 +28,42 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4767832695207396
+--- !u!4 &414446
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1666273273986123}
+  m_GameObject: {fileID: 128174}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 141.00745, y: -213.04199, z: -34.64258}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!114 &114560664168008954
+--- !u!114 &11443236
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1666273273986123}
+  m_GameObject: {fileID: 128174}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 74c3a53d848e13475a919dca8e233cae, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  fingerMotion: {fileID: 114619341822634641, guid: 03a27fa06c4615740a26fc7c74ce8771, type: 2}
-  fingerDrag: {fileID: 114891993637832226, guid: 9de7b51058eff6b4594694580ef8d458, type: 2}
-  fingerTap: {fileID: 114572804917070974, guid: b6bc8864eb23f6f4891d60b6dd1384b4, type: 2}
-  fingerDoubleTap: {fileID: 114048916480896875, guid: 68707e84dabf66742b4824102ca4f63d, type: 2}
-  fingerSwipe: {fileID: 114907751605920773, guid: 0846c6bbcc5e9a445b33a5817c48c091, type: 2}
-  fingerLongPress: {fileID: 114723884006052270, guid: 939b11f08158c264592d1cc6305e72da, type: 2}
-  drag: {fileID: 114891993637832226, guid: 9de7b51058eff6b4594694580ef8d458, type: 2}
-  tap: {fileID: 114572804917070974, guid: b6bc8864eb23f6f4891d60b6dd1384b4, type: 2}
-  doubleTap: {fileID: 114048916480896875, guid: 68707e84dabf66742b4824102ca4f63d, type: 2}
-  swipe: {fileID: 114907751605920773, guid: 0846c6bbcc5e9a445b33a5817c48c091, type: 2}
-  longPress: {fileID: 114723884006052270, guid: 939b11f08158c264592d1cc6305e72da, type: 2}
-  pinch: {fileID: 114276319277948363, guid: 5349f579336297f4785127cfa113d1f6, type: 2}
-  rotation: {fileID: 114564081961728415, guid: ca988403f7983e142b666cb8c07aaaa7, type: 2}
-  twoFingerDrag: {fileID: 114228440248369072, guid: e8a3264c6799ff54da29ef3f4815c74e, type: 2}
-  twoFingerTap: {fileID: 114769538805151348, guid: 96f28c2e1e802ce42962907e4eab425d, type: 2}
-  twoFingerSwipe: {fileID: 114017562276031480, guid: 8303e577972543042912b7cee6145eab, type: 2}
-  twoFingerLongPress: {fileID: 114250972153816992, guid: 7089bb160c1460c469a675fa01d00599, type: 2}
+  fingerMotion: {fileID: 11413510, guid: 1d3802d60752bd7dd43bb39f7d9a0a71, type: 2}
+  fingerDrag: {fileID: 11492603, guid: 54458a56852a68582fd9d11801947fb7, type: 2}
+  fingerTap: {fileID: 11424978, guid: 452e473bbc04a07c078f64fe6e906a8e, type: 2}
+  fingerDoubleTap: {fileID: 11448350, guid: 119a33ae60ce1ae10e865cb98afdccd7, type: 2}
+  fingerSwipe: {fileID: 11438782, guid: 2f248cd0e63b205a06c49ba20a9d98cf, type: 2}
+  fingerLongPress: {fileID: 11441958, guid: bc26030c272d7d81214131d5fe5ca7bf, type: 2}
+  drag: {fileID: 11492603, guid: 54458a56852a68582fd9d11801947fb7, type: 2}
+  tap: {fileID: 11424978, guid: 452e473bbc04a07c078f64fe6e906a8e, type: 2}
+  doubleTap: {fileID: 11448350, guid: 119a33ae60ce1ae10e865cb98afdccd7, type: 2}
+  swipe: {fileID: 11438782, guid: 2f248cd0e63b205a06c49ba20a9d98cf, type: 2}
+  longPress: {fileID: 11441958, guid: bc26030c272d7d81214131d5fe5ca7bf, type: 2}
+  pinch: {fileID: 11447770, guid: 6f84bfb52c41c54fa391b6837f8f9eaf, type: 2}
+  rotation: {fileID: 11424361, guid: b9e45f29a4e774d5ad465ad1f95eac51, type: 2}
+  twoFingerDrag: {fileID: 11469331, guid: bdaad3863a7f222e06d79f80ff436a5f, type: 2}
+  twoFingerTap: {fileID: 11488664, guid: d20c1b7dd70303e6931a09b76f86475d, type: 2}
+  twoFingerSwipe: {fileID: 11434114, guid: 9420e56faa0e03af25e3a2c5968f33a3, type: 2}
+  twoFingerLongPress: {fileID: 11470007, guid: 0fbc7109627756c15d298afae87ce701, type: 2}

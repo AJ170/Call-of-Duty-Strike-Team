@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1908408558414838}
+  m_RootGameObject: {fileID: 184601}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1908408558414838
+--- !u!1 &184601
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4211130367270032}
-  - 114: {fileID: 114599284253505360}
+  - 4: {fileID: 455236}
+  - 114: {fileID: 11443528}
   m_Layer: 0
   m_Name: KowS05CutsceneSFX
   m_TagString: Untagged
@@ -28,23 +28,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4211130367270032
+--- !u!4 &455236
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1908408558414838}
+  m_GameObject: {fileID: 184601}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!114 &114599284253505360
+--- !u!114 &11443528
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1908408558414838}
+  m_GameObject: {fileID: 184601}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1807d7afc8587e2ab31227c296429d3a, type: 3}
@@ -53,7 +53,7 @@ MonoBehaviour:
   S_KOW_DIALOGUE_S05_STRING01:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: f07b959c9a8c6774f91f17d60995a45b, type: 3}
+    - {fileID: 8300000, guid: 03f1b3c5e80378b252e475652e8566fd, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -77,7 +77,7 @@ MonoBehaviour:
   S_KOW_DIALOGUE_S05_STRING02:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: ce65a50ad4edaf14887d81033226bd9d, type: 3}
+    - {fileID: 8300000, guid: 13815b1a4dfab3295dd194e5e9c581d3, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -101,7 +101,7 @@ MonoBehaviour:
   S_KOW_DIALOGUE_S05_STRING02a:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: be70b9f1a2d8af74fafa812eac52b6e9, type: 3}
+    - {fileID: 8300000, guid: e68ffac82c4903839dcb6307b8a41671, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -125,7 +125,7 @@ MonoBehaviour:
   S_KOW_DIALOGUE_S05_STRING02b:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 1f578a906d2b1244e80e09b8d461545f, type: 3}
+    - {fileID: 8300000, guid: 35d4621e695cacb0cc508ccc7ad6e49e, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -149,7 +149,7 @@ MonoBehaviour:
   S_KOW_DIALOGUE_S05_STRING02c:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 651926643936fd64f9aa2f45562ace95, type: 3}
+    - {fileID: 8300000, guid: 7e23cbd6eeadfc34434008e23fac00d3, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -173,7 +173,7 @@ MonoBehaviour:
   S_KOW_DIALOGUE_S05_STRING02d:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 604fc3b9c955eff4995cf7cd35877a01, type: 3}
+    - {fileID: 8300000, guid: b58d5a6d99232e347cac5ca5a6bdef21, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -197,7 +197,7 @@ MonoBehaviour:
   S_PICKUP_KOW_DIALOGUE_S05_STRING_30:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 36360a294d6e7594e9484fcdb53a38a6, type: 3}
+    - {fileID: 8300000, guid: b34c0ec6fb51ffe9ecc1533563927535, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -221,7 +221,7 @@ MonoBehaviour:
   S_PICKUP_KOW_DIALOGUE_S05_STRING_31:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 1866036d6ac817c40924a2310c791885, type: 3}
+    - {fileID: 8300000, guid: 447e6de235d9775cc5329827c8cdba31, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -245,7 +245,7 @@ MonoBehaviour:
   S_PICKUP_KOW_DIALOGUE_S05_STRING_32:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 6c167805b2437ca4ba9638986211d8a0, type: 3}
+    - {fileID: 8300000, guid: 6755a4d44b67e3be05a0966d2fe1f08d, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0

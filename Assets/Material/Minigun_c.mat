@@ -7,7 +7,7 @@ Material:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: Minigun_c
-  m_Shader: {fileID: 4800000, guid: 54d4b1466033e244aae599703f7ff4c6, type: 3}
+  m_Shader: {fileID: 4800000, guid: a59ff9e103edeb0ddf4afccd68c132b4, type: 3}
   m_ShaderKeywords: []
   m_CustomRenderQueue: -1
   m_SavedProperties:
@@ -16,20 +16,53 @@ Material:
     - first:
         name: _MainTex
       second:
-        m_Texture: {fileID: 2800000, guid: fab523e2987bd044abe2815d380208cd, type: 3}
+        m_Texture: {fileID: 2800000, guid: 65abe1bd1b4c5fe7440f6a1ccd6bef9b, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - first:
+        name: _BumpMap
+      second:
+        m_Texture: {fileID: 2800000, guid: ed4c2b120ab4aa9925d73a48c64944a1, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - first:
         name: _SpecMap
       second:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: abe3940bd1d45d6bd987b7f1d42b3dfb, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Floats:
     - first:
         name: _SpecPower
-      second: 10
+      second: 35
+    - first:
+        name: _Reflectivity
+      second: 0.7
     m_Colors:
     - first:
         name: _Color
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: _SpecDir
+      second: {r: -0.66, g: 0.333, b: 0.66, a: 1}
+    - first:
+        name: cAr
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: cAg
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: cAb
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: cBr
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: cBg
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: cBb
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: cC
       second: {r: 1, g: 1, b: 1, a: 1}

@@ -19,7 +19,7 @@ public class PickObject : MonoBehaviour
 
 	public virtual void FingerGestures_OnFingerDown(int fingerIndex, Vector2 fingerPos)
 	{
-		GameObject gameObject = PickObjectMember(fingerPos);
+		GameObject gameObject = PickObject(fingerPos);
 		if ((bool)gameObject)
 		{
 			DisplayText("You pressed " + gameObject.name);
@@ -48,7 +48,7 @@ public class PickObject : MonoBehaviour
 		}
 	}
 
-	public virtual GameObject PickObjectMember(Vector2 screenPos)
+	public virtual GameObject PickObject(Vector2 screenPos)
 	{
 		Ray ray = Camera.main.ScreenPointToRay(screenPos);
 		RaycastHit hitInfo = default(RaycastHit);

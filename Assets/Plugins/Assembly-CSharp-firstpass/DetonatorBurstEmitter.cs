@@ -2,11 +2,11 @@ using UnityEngine;
 
 public class DetonatorBurstEmitter : DetonatorComponent
 {
-	private LegacyParticleEmitter _particleEmitter;
+	private ParticleEmitter _particleEmitter;
 
-	private LegacyParticleRenderer _particleRenderer;
+	private ParticleRenderer _particleRenderer;
 
-	private LegacyParticleAnimator _particleAnimator;
+	private ParticleAnimator _particleAnimator;
 
 	private float _baseDamping = 0.1300004f;
 
@@ -44,7 +44,7 @@ public class DetonatorBurstEmitter : DetonatorComponent
 
 	public bool randomRotation = true;
 
-	public LegacyParticleRenderMode renderMode;
+	public ParticleRenderMode renderMode;
 
 	public bool useExplicitColorAnimation;
 
@@ -95,9 +95,9 @@ public class DetonatorBurstEmitter : DetonatorComponent
 
 	public void Awake()
 	{
-		_particleEmitter = base.gameObject.AddComponent<LegacyParticleEmitter>() as LegacyParticleEmitter;
-		_particleRenderer = base.gameObject.AddComponent<LegacyParticleRenderer>() as LegacyParticleRenderer;
-		_particleAnimator = base.gameObject.AddComponent<LegacyParticleAnimator>() as LegacyParticleAnimator;
+		_particleEmitter = base.gameObject.AddComponent("EllipsoidParticleEmitter") as ParticleEmitter;
+		_particleRenderer = base.gameObject.AddComponent<ParticleRenderer>() as ParticleRenderer;
+		_particleAnimator = base.gameObject.AddComponent<ParticleAnimator>() as ParticleAnimator;
 		_particleEmitter.hideFlags = HideFlags.HideAndDontSave;
 		_particleRenderer.hideFlags = HideFlags.HideAndDontSave;
 		_particleAnimator.hideFlags = HideFlags.HideAndDontSave;

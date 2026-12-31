@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1409397140829906}
+  m_RootGameObject: {fileID: 129604}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1409397140829906
+--- !u!1 &129604
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4878173476531876}
-  - 114: {fileID: 114252531260324310}
+  - 4: {fileID: 467621}
+  - 114: {fileID: 11459867}
   m_Layer: 0
   m_Name: AfghanS02CutsceneSFX
   m_TagString: Untagged
@@ -28,23 +28,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4878173476531876
+--- !u!4 &467621
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1409397140829906}
+  m_GameObject: {fileID: 129604}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!114 &114252531260324310
+--- !u!114 &11459867
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1409397140829906}
+  m_GameObject: {fileID: 129604}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 663e4570e33872c8422b006b5d25909a, type: 3}
@@ -53,7 +53,7 @@ MonoBehaviour:
   S_AFG_DIALOGUE_S02_STRING39:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 196827f8a9f6cfc428f1127be21188d3, type: 3}
+    - {fileID: 8300000, guid: 3ee441722707c55013336b226d29d502, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -77,7 +77,7 @@ MonoBehaviour:
   S_AFG_DIALOGUE_S02_STRING40:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 9faa8eee552faf14b956728db94c3a5c, type: 3}
+    - {fileID: 8300000, guid: 63fca8f84f4d0a7c7d07f39b34ab6d10, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -101,7 +101,7 @@ MonoBehaviour:
   S_AFG_DIALOGUE_S02_STRING41:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 7475c3e1acf0a3542a826723ef5695c5, type: 3}
+    - {fileID: 8300000, guid: adba607c7c9c63ff4c30a23a9736ba84, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -125,7 +125,7 @@ MonoBehaviour:
   S_AFG_DIALOGUE_S02_STRING42:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: e7d8559e34d27fe4295f3647aa509d0f, type: 3}
+    - {fileID: 8300000, guid: 0d2fd1a374031b65cc83dab0853d2d47, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -149,7 +149,7 @@ MonoBehaviour:
   S_AFG_DIALOGUE_S02_STRING45:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 448948688f7ff8440bfd8a4844404b64, type: 3}
+    - {fileID: 8300000, guid: cf171a4962bdf3d7f361fb31e2ae9a88, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -173,7 +173,7 @@ MonoBehaviour:
   S_AFG_DIALOGUE_S02_INTRO02:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: f4647bc424a8dcb449ba1c55b8a67307, type: 3}
+    - {fileID: 8300000, guid: b4ac44330626b8720b8ad1c92cba4328, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -197,7 +197,7 @@ MonoBehaviour:
   S_AFG_DIALOGUE_S02_INTRO03:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 1aa1f836449ff414c82a6f821b66ce32, type: 3}
+    - {fileID: 8300000, guid: 8d6bcce1cbb6de335d30a616c71cc5eb, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -221,7 +221,7 @@ MonoBehaviour:
   S_AFG_DIALOGUE_S02_INTRO03a:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: b580b670e45ff8d48aa75c4391561d76, type: 3}
+    - {fileID: 8300000, guid: 99332613f80a94897e7f4dce09535fb1, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -245,7 +245,7 @@ MonoBehaviour:
   S_AFG_DIALOGUE_S02_INTRO03b:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 904ca99f1e8faff4694d73ed871ecebc, type: 3}
+    - {fileID: 8300000, guid: 489766b2d7ea16fc5618a2a868ce4dd8, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -269,7 +269,7 @@ MonoBehaviour:
   S_AFG_DIALOGUE_S02_INTRO03c:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 6f9ca8860b66b8a47a67d82c42c7a40e, type: 3}
+    - {fileID: 8300000, guid: 9ae5ea01b17d3c2b4a85c16b4262425e, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -293,7 +293,7 @@ MonoBehaviour:
   S_AFG_DIALOGUE_S02_INTRO03d:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 6d5047321d3eab5449ca8e9a766a7e20, type: 3}
+    - {fileID: 8300000, guid: 3838a915e9a9ca1328ddb0ea8160f7a1, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -317,7 +317,7 @@ MonoBehaviour:
   S_AFG_DIALOGUE_S02_INTRO04:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 3aa081dce1cf3da42b70dd001a5e0735, type: 3}
+    - {fileID: 8300000, guid: 5534b1582e9a7692c95ecfd0acc42b6a, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -341,7 +341,7 @@ MonoBehaviour:
   S_AFG_DIALOGUE_S02_INTRO05:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: d2324f1410ea0c24081638e92ce7c83d, type: 3}
+    - {fileID: 8300000, guid: b59dfa150dfcec80cdce93eb98cae4d9, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -365,7 +365,7 @@ MonoBehaviour:
   S_AFG_DIALOGUE_S02_INTRO05a:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: e2adaf4dd3a3c4f4bb2c6e90a89f4ec0, type: 3}
+    - {fileID: 8300000, guid: 45414326ef1a0454fa8b4d3e4bbf611f, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -389,7 +389,7 @@ MonoBehaviour:
   S_AFG_DIALOGUE_S02_INTRO06:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 9cf0f20d8a9ee3f40a0c65d0954779a5, type: 3}
+    - {fileID: 8300000, guid: 7f6a598fb51dde64eeff0fcf79ce913d, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -413,7 +413,7 @@ MonoBehaviour:
   S_AFG_DIALOGUE_S02_INTRO07:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 742891b58beefa4488d7aa13c0e20309, type: 3}
+    - {fileID: 8300000, guid: 0e18e664c47e21168d77b13ca8cb1866, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -437,7 +437,7 @@ MonoBehaviour:
   S_AFG_DIALOGUE_S02_INTRO08:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: f404d6b5c98f2a5448fa2329ecc6205c, type: 3}
+    - {fileID: 8300000, guid: a2bfeb6c1c65a108a388821449645890, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -461,7 +461,7 @@ MonoBehaviour:
   S_AFG_DIALOGUE_S02_STRING39a:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 3bb179f6956c6124eaae5c05b0a36d8a, type: 3}
+    - {fileID: 8300000, guid: 9e0c4cbff604de2a9936bdd344ef181c, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -485,7 +485,7 @@ MonoBehaviour:
   S_AFG_DIALOGUE_S02_STRING39b:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 340d83504b625de4d84ad4688f209aaa, type: 3}
+    - {fileID: 8300000, guid: 2c4fe2ad9f43db1d9d4fa86d4bb8e518, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -509,7 +509,7 @@ MonoBehaviour:
   S_AFG_DIALOGUE_S02_STRING39c:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 1458f553ee0bea84593d8bad7fa38ea1, type: 3}
+    - {fileID: 8300000, guid: 814fb1bc1cebc692c008a071e656db84, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -533,7 +533,7 @@ MonoBehaviour:
   S_AFG_DIALOGUE_S02_STRING40d:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: e7ce6f518c6faa24db01b066ba7c5187, type: 3}
+    - {fileID: 8300000, guid: 1b4a713352084b89f54b7f4771f27d91, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0

@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1843279056510858}
+  m_RootGameObject: {fileID: 170435}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1843279056510858
+--- !u!1 &170435
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4966911225959762}
-  - 114: {fileID: 114860473218666491}
+  - 4: {fileID: 489213}
+  - 114: {fileID: 11489223}
   m_Layer: 0
   m_Name: RiotShieldNPCAnimLibrary
   m_TagString: Untagged
@@ -28,23 +28,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4966911225959762
+--- !u!4 &489213
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1843279056510858}
+  m_GameObject: {fileID: 170435}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -9.978442, y: -26.25283, z: -1.2947077}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!114 &114860473218666491
+--- !u!114 &11489223
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1843279056510858}
+  m_GameObject: {fileID: 170435}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5cfbc50e2c9c1dad6163134215099969, type: 3}
@@ -63,7 +63,7 @@ MonoBehaviour:
         Anim:
           Anims:
           - RefIndex: 0
-            AnimClip: {fileID: 7400000, guid: 8530de3a005a9fd48b95b1d15fb65638, type: 2}
+            AnimClip: {fileID: 7400000, guid: 4d55d62ae9d735cc49232c4143ede552, type: 2}
             Looping: 1
             Clamp: 0
             ForceAdditive: 0
@@ -91,7 +91,7 @@ MonoBehaviour:
         Anim:
           Anims:
           - RefIndex: 0
-            AnimClip: {fileID: 7400000, guid: c3ce0707c14d6a54084ae3562fa54e03, type: 2}
+            AnimClip: {fileID: 7400000, guid: c1fd6f4b0c65e7c7cd8fc26940e4152f, type: 2}
             Looping: 1
             Clamp: 0
             ForceAdditive: 0
@@ -119,7 +119,7 @@ MonoBehaviour:
         Anim:
           Anims:
           - RefIndex: 0
-            AnimClip: {fileID: 7400000, guid: 51bb880b2d24eb343b493d89d90561b4, type: 2}
+            AnimClip: {fileID: 7400000, guid: fc206719c0f006357b953f7633b192ff, type: 2}
             Looping: 1
             Clamp: 0
             ForceAdditive: 0
@@ -147,7 +147,7 @@ MonoBehaviour:
         Anim:
           Anims:
           - RefIndex: 0
-            AnimClip: {fileID: 7400000, guid: aabe5a82e60744c42b598725a768419a, type: 2}
+            AnimClip: {fileID: 7400000, guid: d7b7c93b95ef07105f3ffa06db64bf64, type: 2}
             Looping: 0
             Clamp: 0
             ForceAdditive: 0
@@ -175,7 +175,7 @@ MonoBehaviour:
         Anim:
           Anims:
           - RefIndex: 0
-            AnimClip: {fileID: 7400000, guid: 9c45b13dc92659847ad3821d764c26ae, type: 2}
+            AnimClip: {fileID: 7400000, guid: 677e6bfda8f8479327c090d2a87f1597, type: 2}
             Looping: 0
             Clamp: 0
             ForceAdditive: 0
@@ -203,7 +203,7 @@ MonoBehaviour:
         Anim:
           Anims:
           - RefIndex: 0
-            AnimClip: {fileID: 7400000, guid: f753f64b39c6816448c619a963ea9cd7, type: 2}
+            AnimClip: {fileID: 7400000, guid: cf41a51d43f00d048416c225b0621bd4, type: 2}
             Looping: 0
             Clamp: 0
             ForceAdditive: 0
@@ -231,7 +231,7 @@ MonoBehaviour:
         Anim:
           Anims:
           - RefIndex: 0
-            AnimClip: {fileID: 7400000, guid: 76253911a8e9fff459094df7dfe58a94, type: 2}
+            AnimClip: {fileID: 7400000, guid: 2f90c66d2bf5ada8b3fbae1556bf7909, type: 2}
             Looping: 0
             Clamp: 0
             ForceAdditive: 0
@@ -259,7 +259,7 @@ MonoBehaviour:
         Anim:
           Anims:
           - RefIndex: 0
-            AnimClip: {fileID: 7400000, guid: 04352e6541f367a42b4b54075a58b91c, type: 2}
+            AnimClip: {fileID: 7400000, guid: d928b70d98d3578af7f4977c3aba32a6, type: 2}
             Looping: 0
             Clamp: 0
             ForceAdditive: 0
@@ -287,7 +287,7 @@ MonoBehaviour:
         Anim:
           Anims:
           - RefIndex: 0
-            AnimClip: {fileID: 7400000, guid: 27cd985cb6c85cd46ae46e9cafbdbe76, type: 2}
+            AnimClip: {fileID: 7400000, guid: 09cfd4400b6c6c499794222e8e856b0a, type: 2}
             Looping: 0
             Clamp: 0
             ForceAdditive: 0
@@ -315,7 +315,7 @@ MonoBehaviour:
         Anim:
           Anims:
           - RefIndex: 0
-            AnimClip: {fileID: 7400000, guid: db7c26f8a2966a748ad42abb563d434e, type: 2}
+            AnimClip: {fileID: 7400000, guid: 0aca747056f8552f5a2acbf467af03c7, type: 2}
             Looping: 0
             Clamp: 0
             ForceAdditive: 0
@@ -343,7 +343,7 @@ MonoBehaviour:
         Anim:
           Anims:
           - RefIndex: 0
-            AnimClip: {fileID: 7400000, guid: 1e4a3937e70b4944e88299caf3a881e9, type: 2}
+            AnimClip: {fileID: 7400000, guid: fbda4c2d12160bbfa4b7da8b254e7ae1, type: 2}
             Looping: 0
             Clamp: 0
             ForceAdditive: 0
@@ -443,7 +443,7 @@ MonoBehaviour:
       FromBone:
       Multibone: 0
       Actions: []
-  yRotAnim: {fileID: 7400000, guid: e1862421cb197fc4e84781e11904d44b, type: 2}
+  yRotAnim: {fileID: 7400000, guid: dce9cfa2b778f87c5ead0cf824020c11, type: 2}
   segueStartAnim: {fileID: 0}
   segueEndAnim: {fileID: 0}
   segueModel: {fileID: 0}
@@ -456,7 +456,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: 3225575c24edc8447b2fd1215dd014c2, type: 2}
+              AnimClip: {fileID: 7400000, guid: df991912dafe67490c326809802cc1ca, type: 2}
               Looping: 1
               Clamp: 0
               ForceAdditive: 0
@@ -485,7 +485,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: 8530de3a005a9fd48b95b1d15fb65638, type: 2}
+              AnimClip: {fileID: 7400000, guid: 4d55d62ae9d735cc49232c4143ede552, type: 2}
               Looping: 1
               Clamp: 0
               ForceAdditive: 0
@@ -543,7 +543,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: c3ce0707c14d6a54084ae3562fa54e03, type: 2}
+              AnimClip: {fileID: 7400000, guid: c1fd6f4b0c65e7c7cd8fc26940e4152f, type: 2}
               Looping: 1
               Clamp: 0
               ForceAdditive: 0
@@ -601,7 +601,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: 51bb880b2d24eb343b493d89d90561b4, type: 2}
+              AnimClip: {fileID: 7400000, guid: fc206719c0f006357b953f7633b192ff, type: 2}
               Looping: 1
               Clamp: 0
               ForceAdditive: 0
@@ -659,7 +659,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: aabe5a82e60744c42b598725a768419a, type: 2}
+              AnimClip: {fileID: 7400000, guid: d7b7c93b95ef07105f3ffa06db64bf64, type: 2}
               Looping: 0
               Clamp: 0
               ForceAdditive: 0
@@ -717,7 +717,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: 9c45b13dc92659847ad3821d764c26ae, type: 2}
+              AnimClip: {fileID: 7400000, guid: 677e6bfda8f8479327c090d2a87f1597, type: 2}
               Looping: 1
               Clamp: 0
               ForceAdditive: 0
@@ -775,7 +775,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: f753f64b39c6816448c619a963ea9cd7, type: 2}
+              AnimClip: {fileID: 7400000, guid: cf41a51d43f00d048416c225b0621bd4, type: 2}
               Looping: 1
               Clamp: 0
               ForceAdditive: 0
@@ -833,7 +833,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: 76253911a8e9fff459094df7dfe58a94, type: 2}
+              AnimClip: {fileID: 7400000, guid: 2f90c66d2bf5ada8b3fbae1556bf7909, type: 2}
               Looping: 0
               Clamp: 0
               ForceAdditive: 0
@@ -891,7 +891,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: 04352e6541f367a42b4b54075a58b91c, type: 2}
+              AnimClip: {fileID: 7400000, guid: d928b70d98d3578af7f4977c3aba32a6, type: 2}
               Looping: 0
               Clamp: 0
               ForceAdditive: 0
@@ -949,7 +949,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: 27cd985cb6c85cd46ae46e9cafbdbe76, type: 2}
+              AnimClip: {fileID: 7400000, guid: 09cfd4400b6c6c499794222e8e856b0a, type: 2}
               Looping: 0
               Clamp: 0
               ForceAdditive: 0
@@ -1007,7 +1007,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: db7c26f8a2966a748ad42abb563d434e, type: 2}
+              AnimClip: {fileID: 7400000, guid: 0aca747056f8552f5a2acbf467af03c7, type: 2}
               Looping: 0
               Clamp: 0
               ForceAdditive: 0
@@ -1065,7 +1065,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: 1e4a3937e70b4944e88299caf3a881e9, type: 2}
+              AnimClip: {fileID: 7400000, guid: fbda4c2d12160bbfa4b7da8b254e7ae1, type: 2}
               Looping: 0
               Clamp: 0
               ForceAdditive: 0
@@ -1099,7 +1099,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: 8530de3a005a9fd48b95b1d15fb65638, type: 2}
+              AnimClip: {fileID: 7400000, guid: 4d55d62ae9d735cc49232c4143ede552, type: 2}
               Looping: 1
               Clamp: 0
               ForceAdditive: 0
@@ -1127,7 +1127,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: c3ce0707c14d6a54084ae3562fa54e03, type: 2}
+              AnimClip: {fileID: 7400000, guid: c1fd6f4b0c65e7c7cd8fc26940e4152f, type: 2}
               Looping: 1
               Clamp: 0
               ForceAdditive: 0
@@ -1155,7 +1155,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: 51bb880b2d24eb343b493d89d90561b4, type: 2}
+              AnimClip: {fileID: 7400000, guid: fc206719c0f006357b953f7633b192ff, type: 2}
               Looping: 1
               Clamp: 0
               ForceAdditive: 0
@@ -1183,7 +1183,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: aabe5a82e60744c42b598725a768419a, type: 2}
+              AnimClip: {fileID: 7400000, guid: d7b7c93b95ef07105f3ffa06db64bf64, type: 2}
               Looping: 0
               Clamp: 0
               ForceAdditive: 0
@@ -1211,7 +1211,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: 9c45b13dc92659847ad3821d764c26ae, type: 2}
+              AnimClip: {fileID: 7400000, guid: 677e6bfda8f8479327c090d2a87f1597, type: 2}
               Looping: 1
               Clamp: 0
               ForceAdditive: 0
@@ -1239,7 +1239,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: f753f64b39c6816448c619a963ea9cd7, type: 2}
+              AnimClip: {fileID: 7400000, guid: cf41a51d43f00d048416c225b0621bd4, type: 2}
               Looping: 1
               Clamp: 0
               ForceAdditive: 0
@@ -1267,7 +1267,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: 76253911a8e9fff459094df7dfe58a94, type: 2}
+              AnimClip: {fileID: 7400000, guid: 2f90c66d2bf5ada8b3fbae1556bf7909, type: 2}
               Looping: 0
               Clamp: 0
               ForceAdditive: 0
@@ -1295,7 +1295,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: 04352e6541f367a42b4b54075a58b91c, type: 2}
+              AnimClip: {fileID: 7400000, guid: d928b70d98d3578af7f4977c3aba32a6, type: 2}
               Looping: 0
               Clamp: 0
               ForceAdditive: 0
@@ -1323,7 +1323,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: 27cd985cb6c85cd46ae46e9cafbdbe76, type: 2}
+              AnimClip: {fileID: 7400000, guid: 09cfd4400b6c6c499794222e8e856b0a, type: 2}
               Looping: 0
               Clamp: 0
               ForceAdditive: 0
@@ -1351,7 +1351,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: db7c26f8a2966a748ad42abb563d434e, type: 2}
+              AnimClip: {fileID: 7400000, guid: 0aca747056f8552f5a2acbf467af03c7, type: 2}
               Looping: 0
               Clamp: 0
               ForceAdditive: 0
@@ -1379,7 +1379,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: 1e4a3937e70b4944e88299caf3a881e9, type: 2}
+              AnimClip: {fileID: 7400000, guid: fbda4c2d12160bbfa4b7da8b254e7ae1, type: 2}
               Looping: 0
               Clamp: 0
               ForceAdditive: 0
@@ -1413,7 +1413,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: 2b59c9771dd61dc439bdf2b63a947fc2, type: 2}
+              AnimClip: {fileID: 7400000, guid: f65d1b08fc554b30603c63b45fdeaefc, type: 2}
               Looping: 1
               Clamp: 0
               ForceAdditive: 0
@@ -1442,7 +1442,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: 8530de3a005a9fd48b95b1d15fb65638, type: 2}
+              AnimClip: {fileID: 7400000, guid: 4d55d62ae9d735cc49232c4143ede552, type: 2}
               Looping: 1
               Clamp: 0
               ForceAdditive: 0
@@ -1500,7 +1500,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: c3ce0707c14d6a54084ae3562fa54e03, type: 2}
+              AnimClip: {fileID: 7400000, guid: c1fd6f4b0c65e7c7cd8fc26940e4152f, type: 2}
               Looping: 1
               Clamp: 0
               ForceAdditive: 0
@@ -1558,7 +1558,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: 51bb880b2d24eb343b493d89d90561b4, type: 2}
+              AnimClip: {fileID: 7400000, guid: fc206719c0f006357b953f7633b192ff, type: 2}
               Looping: 1
               Clamp: 0
               ForceAdditive: 0
@@ -1616,7 +1616,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: dbfab21368585194d9c18d5f44b33045, type: 2}
+              AnimClip: {fileID: 7400000, guid: 8b6296c139277cb503c257edda817eb9, type: 2}
               Looping: 0
               Clamp: 0
               ForceAdditive: 0
@@ -1674,7 +1674,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: 9c45b13dc92659847ad3821d764c26ae, type: 2}
+              AnimClip: {fileID: 7400000, guid: 677e6bfda8f8479327c090d2a87f1597, type: 2}
               Looping: 1
               Clamp: 0
               ForceAdditive: 0
@@ -1732,7 +1732,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: 27d213ac4c7eac449b60843eff6f9fa1, type: 2}
+              AnimClip: {fileID: 7400000, guid: ff3b998b9831f00733febc34c1138cdb, type: 2}
               Looping: 1
               Clamp: 0
               ForceAdditive: 0
@@ -1790,7 +1790,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: 76253911a8e9fff459094df7dfe58a94, type: 2}
+              AnimClip: {fileID: 7400000, guid: 2f90c66d2bf5ada8b3fbae1556bf7909, type: 2}
               Looping: 0
               Clamp: 0
               ForceAdditive: 0
@@ -2056,7 +2056,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: 8530de3a005a9fd48b95b1d15fb65638, type: 2}
+              AnimClip: {fileID: 7400000, guid: 4d55d62ae9d735cc49232c4143ede552, type: 2}
               Looping: 1
               Clamp: 0
               ForceAdditive: 0
@@ -2084,7 +2084,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: c3ce0707c14d6a54084ae3562fa54e03, type: 2}
+              AnimClip: {fileID: 7400000, guid: c1fd6f4b0c65e7c7cd8fc26940e4152f, type: 2}
               Looping: 1
               Clamp: 0
               ForceAdditive: 0
@@ -2112,7 +2112,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: 51bb880b2d24eb343b493d89d90561b4, type: 2}
+              AnimClip: {fileID: 7400000, guid: fc206719c0f006357b953f7633b192ff, type: 2}
               Looping: 1
               Clamp: 0
               ForceAdditive: 0
@@ -2140,7 +2140,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: dbfab21368585194d9c18d5f44b33045, type: 2}
+              AnimClip: {fileID: 7400000, guid: 8b6296c139277cb503c257edda817eb9, type: 2}
               Looping: 0
               Clamp: 0
               ForceAdditive: 0
@@ -2168,7 +2168,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: 9c45b13dc92659847ad3821d764c26ae, type: 2}
+              AnimClip: {fileID: 7400000, guid: 677e6bfda8f8479327c090d2a87f1597, type: 2}
               Looping: 1
               Clamp: 0
               ForceAdditive: 0
@@ -2196,7 +2196,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: 27d213ac4c7eac449b60843eff6f9fa1, type: 2}
+              AnimClip: {fileID: 7400000, guid: ff3b998b9831f00733febc34c1138cdb, type: 2}
               Looping: 1
               Clamp: 0
               ForceAdditive: 0
@@ -2224,7 +2224,7 @@ MonoBehaviour:
           Anim:
             Anims:
             - RefIndex: 0
-              AnimClip: {fileID: 7400000, guid: 76253911a8e9fff459094df7dfe58a94, type: 2}
+              AnimClip: {fileID: 7400000, guid: 2f90c66d2bf5ada8b3fbae1556bf7909, type: 2}
               Looping: 0
               Clamp: 0
               ForceAdditive: 0

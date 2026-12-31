@@ -35,9 +35,9 @@ public class SmoothLookAt : MonoBehaviour
 
 	public virtual void Start()
 	{
-		if ((bool)GetComponent<Rigidbody>())
+		if ((bool)this.GetComponent<Rigidbody>())
 		{
-			GetComponent<Rigidbody>().freezeRotation = true;
+			this.GetComponent<Rigidbody>().freezeRotation = true;
 		}
 	}
 

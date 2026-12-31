@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class AmmoDropManager : SingletonMonoBehaviour, iSwrveUpdatable
 {
@@ -126,8 +127,8 @@ public class AmmoDropManager : SingletonMonoBehaviour, iSwrveUpdatable
 				wait = 3f;
 			}
 			Vector3 pos = base.transform.position + Vector3.up;
-			UnityEngine.AI.NavMeshHit hit;
-			if (UnityEngine.AI.NavMesh.SamplePosition(actorNavPos, out hit, 10f, 1))
+			NavMeshHit hit;
+			if (NavMesh.SamplePosition(actorNavPos, out hit, 10f, 1))
 			{
 				pos = hit.position;
 			}

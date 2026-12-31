@@ -9,19 +9,19 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1272536362714746}
+  m_RootGameObject: {fileID: 117718}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1272536362714746
+--- !u!1 &117718
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4000648313559954}
-  - 111: {fileID: 111300492128377483}
-  - 205: {fileID: 205274539978648462}
+  - 4: {fileID: 429759}
+  - 111: {fileID: 11133818}
+  - 205: {fileID: 20573870}
   m_Layer: 0
   m_Name: arc_Spetz_02
   m_TagString: Untagged
@@ -29,27 +29,27 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4000648313559954
+--- !u!4 &429759
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1272536362714746}
+  m_GameObject: {fileID: 117718}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
-  - {fileID: 4260590431961202}
-  - {fileID: 4791631299684583}
-  - {fileID: 4213201783777981}
+  - {fileID: 444824}
+  - {fileID: 425201}
+  - {fileID: 457878}
   m_Father: {fileID: 0}
---- !u!111 &111300492128377483
+--- !u!111 &11133818
 Animation:
   serializedVersion: 3
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1272536362714746}
+  m_GameObject: {fileID: 117718}
   m_Enabled: 1
   m_Animation: {fileID: 0}
   m_Animations: []
@@ -57,31 +57,31 @@ Animation:
   m_PlayAutomatically: 1
   m_AnimatePhysics: 0
   m_CullingType: 1
---- !u!205 &205274539978648462
+--- !u!205 &20573870
 LODGroup:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1272536362714746}
+  m_GameObject: {fileID: 117718}
   m_LocalReferencePoint: {x: -1.1920929E-07, y: 0.90675724, z: 0.044840574}
   m_Size: 1.9467268
   m_ScreenRelativeTransitionHeight: 0
   m_LODs:
   - screenRelativeHeight: 0.25
     renderers:
-    - renderer: {fileID: 137768830160264004}
+    - renderer: {fileID: 13702334}
   - screenRelativeHeight: 0.01
     renderers:
-    - renderer: {fileID: 137765129325007505}
+    - renderer: {fileID: 13733138}
   m_Enabled: 1
---- !u!1 &1469648565976487
+--- !u!1 &147460
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4260590431961202}
+  - 4: {fileID: 444824}
   m_Layer: 0
   m_Name: Bip002
   m_TagString: Untagged
@@ -89,27 +89,27 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4260590431961202
+--- !u!4 &444824
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1469648565976487}
+  m_GameObject: {fileID: 147460}
   m_LocalRotation: {x: -0.5, y: 0.5, z: 0.5, w: 0.5}
   m_LocalPosition: {x: 0.00018, y: 0.979687, z: 0.005183}
   m_LocalScale: {x: 0.99999994, y: 0.99999994, z: 1}
   m_Children:
-  - {fileID: 4020257660341790}
-  - {fileID: 4535938340249075}
-  m_Father: {fileID: 4000648313559954}
---- !u!1 &1961147153263329
+  - {fileID: 465959}
+  - {fileID: 403247}
+  m_Father: {fileID: 429759}
+--- !u!1 &121084
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4020257660341790}
+  - 4: {fileID: 465959}
   m_Layer: 0
   m_Name: Bip002 Footsteps
   m_TagString: Untagged
@@ -117,25 +117,25 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4020257660341790
+--- !u!4 &465959
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1961147153263329}
+  m_GameObject: {fileID: 121084}
   m_LocalRotation: {x: 0, y: 0, z: -0.70710635, w: 0.7071073}
   m_LocalPosition: {x: -0, y: 0, z: -0.97918254}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 4260590431961202}
---- !u!1 &1277464481666418
+  m_Father: {fileID: 444824}
+--- !u!1 &141629
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4535938340249075}
+  - 4: {fileID: 403247}
   m_Layer: 0
   m_Name: Bip002 Pelvis
   m_TagString: Untagged
@@ -143,26 +143,26 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4535938340249075
+--- !u!4 &403247
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1277464481666418}
+  m_GameObject: {fileID: 141629}
   m_LocalRotation: {x: -0.49999964, y: 0.50000036, z: 0.49999964, w: 0.50000036}
   m_LocalPosition: {x: -0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 0.99999994, z: 0.99999994}
   m_Children:
-  - {fileID: 4092903864000803}
-  m_Father: {fileID: 4260590431961202}
---- !u!1 &1188825310553851
+  - {fileID: 480833}
+  m_Father: {fileID: 444824}
+--- !u!1 &159958
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4092903864000803}
+  - 4: {fileID: 480833}
   m_Layer: 0
   m_Name: Bip002 Spine
   m_TagString: Untagged
@@ -170,28 +170,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4092903864000803
+--- !u!4 &480833
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1188825310553851}
+  m_GameObject: {fileID: 159958}
   m_LocalRotation: {x: -2.0616014E-06, y: 6.7526344E-07, z: 0.02582247, w: 0.9996666}
   m_LocalPosition: {x: -0.10147798, y: -7.955497E-05, z: 1.4084799E-07}
   m_LocalScale: {x: 1, y: 0.99999994, z: 0.99999994}
   m_Children:
-  - {fileID: 4442227020001489}
-  - {fileID: 4306508121173090}
-  - {fileID: 4734215970286930}
-  m_Father: {fileID: 4535938340249075}
---- !u!1 &1346236131234288
+  - {fileID: 444260}
+  - {fileID: 454523}
+  - {fileID: 402785}
+  m_Father: {fileID: 403247}
+--- !u!1 &148066
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4442227020001489}
+  - 4: {fileID: 444260}
   m_Layer: 0
   m_Name: Bip002 L Thigh
   m_TagString: Untagged
@@ -199,26 +199,26 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4442227020001489
+--- !u!4 &444260
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1346236131234288}
+  m_GameObject: {fileID: 148066}
   m_LocalRotation: {x: 0.026635047, y: 0.9984889, z: 0.043157194, w: 0.021166323}
   m_LocalPosition: {x: 0.10134679, y: -0.0051598325, z: 0.08824598}
   m_LocalScale: {x: 1.0000001, y: 1, z: 1}
   m_Children:
-  - {fileID: 4308698415850346}
-  m_Father: {fileID: 4092903864000803}
---- !u!1 &1261712983590062
+  - {fileID: 421638}
+  m_Father: {fileID: 480833}
+--- !u!1 &106683
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4308698415850346}
+  - 4: {fileID: 421638}
   m_Layer: 0
   m_Name: Bip002 L Calf
   m_TagString: Untagged
@@ -226,26 +226,26 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4308698415850346
+--- !u!4 &421638
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1261712983590062}
+  m_GameObject: {fileID: 106683}
   m_LocalRotation: {x: -1.3336816E-09, y: -3.841273E-09, z: 0.07815441, w: 0.99694127}
   m_LocalPosition: {x: -0.44122785, y: 0, z: 1.4901161E-08}
   m_LocalScale: {x: 0.9999999, y: 0.9999999, z: 0.99999994}
   m_Children:
-  - {fileID: 4069843046652198}
-  m_Father: {fileID: 4442227020001489}
---- !u!1 &1737240160912318
+  - {fileID: 443483}
+  m_Father: {fileID: 444260}
+--- !u!1 &144741
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4069843046652198}
+  - 4: {fileID: 443483}
   m_Layer: 0
   m_Name: Bip002 L Foot
   m_TagString: Untagged
@@ -253,26 +253,26 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4069843046652198
+--- !u!4 &443483
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1737240160912318}
+  m_GameObject: {fileID: 144741}
   m_LocalRotation: {x: 0.014389462, y: 0.018994894, z: -0.078355946, w: 0.9966406}
   m_LocalPosition: {x: -0.4318541, y: 0, z: 0}
   m_LocalScale: {x: 1.0000001, y: 1.0000001, z: 1}
   m_Children:
-  - {fileID: 4540108946384034}
-  m_Father: {fileID: 4308698415850346}
---- !u!1 &1544194224123080
+  - {fileID: 412895}
+  m_Father: {fileID: 421638}
+--- !u!1 &105093
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4540108946384034}
+  - 4: {fileID: 412895}
   m_Layer: 0
   m_Name: Bip002 L Toe0
   m_TagString: Untagged
@@ -280,25 +280,25 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4540108946384034
+--- !u!4 &412895
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1544194224123080}
+  m_GameObject: {fileID: 105093}
   m_LocalRotation: {x: -8.933881E-08, y: -1.6354224E-07, z: -0.70710695, w: 0.7071067}
   m_LocalPosition: {x: -0.112069994, y: 0.130603, z: -7.450581E-09}
   m_LocalScale: {x: 1.0000001, y: 1, z: 1.0000001}
   m_Children: []
-  m_Father: {fileID: 4069843046652198}
---- !u!1 &1903240994369787
+  m_Father: {fileID: 443483}
+--- !u!1 &148047
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4306508121173090}
+  - 4: {fileID: 454523}
   m_Layer: 0
   m_Name: Bip002 R Thigh
   m_TagString: Untagged
@@ -306,26 +306,26 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4306508121173090
+--- !u!4 &454523
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1903240994369787}
+  m_GameObject: {fileID: 148047}
   m_LocalRotation: {x: 0.02663717, y: 0.99848896, z: -0.04315443, w: -0.021166667}
   m_LocalPosition: {x: 0.10134679, y: -0.005159341, z: -0.08824601}
   m_LocalScale: {x: 0.99999994, y: 1, z: 1}
   m_Children:
-  - {fileID: 4775791801909923}
-  m_Father: {fileID: 4092903864000803}
---- !u!1 &1766502199080031
+  - {fileID: 498171}
+  m_Father: {fileID: 480833}
+--- !u!1 &120286
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4775791801909923}
+  - 4: {fileID: 498171}
   m_Layer: 0
   m_Name: Bip002 R Calf
   m_TagString: Untagged
@@ -333,26 +333,26 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4775791801909923
+--- !u!4 &498171
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1766502199080031}
+  m_GameObject: {fileID: 120286}
   m_LocalRotation: {x: -4.7013877E-09, y: 3.3681737E-09, z: 0.078150965, w: 0.99694157}
   m_LocalPosition: {x: -0.44122797, y: 0, z: -1.4901161E-08}
   m_LocalScale: {x: 1.0000001, y: 1, z: 1}
   m_Children:
-  - {fileID: 4890411124621923}
-  m_Father: {fileID: 4306508121173090}
---- !u!1 &1424142485878044
+  - {fileID: 403663}
+  m_Father: {fileID: 454523}
+--- !u!1 &146263
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4890411124621923}
+  - 4: {fileID: 403663}
   m_Layer: 0
   m_Name: Bip002 R Foot
   m_TagString: Untagged
@@ -360,26 +360,26 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4890411124621923
+--- !u!4 &403663
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1424142485878044}
+  m_GameObject: {fileID: 146263}
   m_LocalRotation: {x: -0.014391364, y: -0.01899516, z: -0.078355014, w: 0.9966407}
   m_LocalPosition: {x: -0.43185407, y: 0, z: 0}
   m_LocalScale: {x: 0.99999994, y: 0.9999999, z: 0.99999976}
   m_Children:
-  - {fileID: 4460131754127400}
-  m_Father: {fileID: 4775791801909923}
---- !u!1 &1617478636057780
+  - {fileID: 448923}
+  m_Father: {fileID: 498171}
+--- !u!1 &183861
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4460131754127400}
+  - 4: {fileID: 448923}
   m_Layer: 0
   m_Name: Bip002 R Toe0
   m_TagString: Untagged
@@ -387,25 +387,25 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4460131754127400
+--- !u!4 &448923
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1617478636057780}
+  m_GameObject: {fileID: 183861}
   m_LocalRotation: {x: 0.31963822, y: 0.28978375, z: -0.6370059, w: 0.6388116}
   m_LocalPosition: {x: -0.11207001, y: 0.130603, z: -1.4901161E-08}
   m_LocalScale: {x: 1.0000001, y: 1.0000001, z: 1}
   m_Children: []
-  m_Father: {fileID: 4890411124621923}
---- !u!1 &1816022732849010
+  m_Father: {fileID: 403663}
+--- !u!1 &110765
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4734215970286930}
+  - 4: {fileID: 402785}
   m_Layer: 0
   m_Name: Bip002 Spine1
   m_TagString: Untagged
@@ -413,27 +413,27 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4734215970286930
+--- !u!4 &402785
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1816022732849010}
+  m_GameObject: {fileID: 110765}
   m_LocalRotation: {x: 5.6434478E-14, y: 5.2179697E-08, z: -0.018812984, w: 0.99982303}
   m_LocalPosition: {x: -0.100108504, y: -0.00012171641, z: -3.4924597E-10}
   m_LocalScale: {x: 1, y: 1, z: 0.99999994}
   m_Children:
-  - {fileID: 4382658038461511}
-  - {fileID: 4011187477752970}
-  m_Father: {fileID: 4092903864000803}
---- !u!1 &1855167528147444
+  - {fileID: 441547}
+  - {fileID: 432379}
+  m_Father: {fileID: 480833}
+--- !u!1 &112301
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4382658038461511}
+  - 4: {fileID: 441547}
   m_Layer: 0
   m_Name: Bip002 Spine2
   m_TagString: Untagged
@@ -441,26 +441,26 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4382658038461511
+--- !u!4 &441547
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1855167528147444}
+  m_GameObject: {fileID: 112301}
   m_LocalRotation: {x: -8.519661E-15, y: 5.2179686E-08, z: -0.01881298, w: 0.99982303}
   m_LocalPosition: {x: -0.15296364, y: -0.00012523495, z: -3.6379788E-10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
-  - {fileID: 4119209028552742}
-  m_Father: {fileID: 4734215970286930}
---- !u!1 &1811747803909227
+  - {fileID: 486808}
+  m_Father: {fileID: 402785}
+--- !u!1 &181009
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4119209028552742}
+  - 4: {fileID: 486808}
   m_Layer: 0
   m_Name: Bip002 Neck
   m_TagString: Untagged
@@ -468,28 +468,28 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4119209028552742
+--- !u!4 &486808
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1811747803909227}
+  m_GameObject: {fileID: 181009}
   m_LocalRotation: {x: 1.11868726E-13, y: 3.0807172E-07, z: -0.11107285, w: 0.99381226}
   m_LocalPosition: {x: -0.15459204, y: -0.024665326, z: -6.840855E-08}
   m_LocalScale: {x: 1.0000001, y: 1.0000001, z: 0.99999994}
   m_Children:
-  - {fileID: 4103661232147049}
-  - {fileID: 4866634514000105}
-  - {fileID: 4812364595117620}
-  m_Father: {fileID: 4382658038461511}
---- !u!1 &1913701238904510
+  - {fileID: 424816}
+  - {fileID: 483360}
+  - {fileID: 436282}
+  m_Father: {fileID: 441547}
+--- !u!1 &167641
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4103661232147049}
+  - 4: {fileID: 424816}
   m_Layer: 0
   m_Name: Bip002 Head
   m_TagString: Untagged
@@ -497,25 +497,25 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4103661232147049
+--- !u!4 &424816
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1913701238904510}
+  m_GameObject: {fileID: 167641}
   m_LocalRotation: {x: -1.6877821E-13, y: -1.5631723E-07, z: 0.056359656, w: 0.9984105}
   m_LocalPosition: {x: -0.080963135, y: -0.006160289, z: -1.7083948E-08}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 4119209028552742}
---- !u!1 &1489221754152669
+  m_Father: {fileID: 486808}
+--- !u!1 &183227
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4866634514000105}
+  - 4: {fileID: 483360}
   m_Layer: 0
   m_Name: Bip002 L Clavicle
   m_TagString: Untagged
@@ -523,26 +523,26 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4866634514000105
+--- !u!4 &483360
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1489221754152669}
+  m_GameObject: {fileID: 183227}
   m_LocalRotation: {x: -0.5355863, y: -0.24620552, z: 0.80679417, w: 0.040165987}
   m_LocalPosition: {x: -0.008170605, y: 0.023439735, z: 0.05685406}
   m_LocalScale: {x: 1.0000001, y: 1, z: 1.0000001}
   m_Children:
-  - {fileID: 4082001133009624}
-  m_Father: {fileID: 4119209028552742}
---- !u!1 &1219175610620207
+  - {fileID: 404165}
+  m_Father: {fileID: 486808}
+--- !u!1 &176074
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4082001133009624}
+  - 4: {fileID: 404165}
   m_Layer: 0
   m_Name: Bip002 L UpperArm
   m_TagString: Untagged
@@ -550,26 +550,26 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4082001133009624
+--- !u!4 &404165
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1219175610620207}
+  m_GameObject: {fileID: 176074}
   m_LocalRotation: {x: 0.12025155, y: -0.19664694, z: 0.2659783, w: 0.93601555}
   m_LocalPosition: {x: -0.114719, y: 3.7252903E-09, z: -1.1920929E-07}
   m_LocalScale: {x: 1.0000001, y: 1.0000001, z: 1}
   m_Children:
-  - {fileID: 4524265533257734}
-  m_Father: {fileID: 4866634514000105}
---- !u!1 &1783009522718837
+  - {fileID: 436584}
+  m_Father: {fileID: 483360}
+--- !u!1 &157067
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4524265533257734}
+  - 4: {fileID: 436584}
   m_Layer: 0
   m_Name: Bip002 L Forearm
   m_TagString: Untagged
@@ -577,26 +577,26 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4524265533257734
+--- !u!4 &436584
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1783009522718837}
+  m_GameObject: {fileID: 157067}
   m_LocalRotation: {x: -2.6777798E-08, y: -1.3081585E-08, z: 0.43894517, w: 0.89851385}
   m_LocalPosition: {x: -0.2953871, y: -3.7252903E-09, z: -1.1920929E-07}
   m_LocalScale: {x: 1.0000001, y: 1, z: 1.0000001}
   m_Children:
-  - {fileID: 4390138158928495}
-  m_Father: {fileID: 4082001133009624}
---- !u!1 &1977628188472138
+  - {fileID: 449153}
+  m_Father: {fileID: 404165}
+--- !u!1 &113974
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4390138158928495}
+  - 4: {fileID: 449153}
   m_Layer: 0
   m_Name: Bip002 L Hand
   m_TagString: Untagged
@@ -604,25 +604,25 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4390138158928495
+--- !u!4 &449153
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1977628188472138}
+  m_GameObject: {fileID: 113974}
   m_LocalRotation: {x: -0.5457726, y: -0.22206518, z: -0.18010375, w: 0.7876434}
   m_LocalPosition: {x: -0.27569893, y: -2.9802322E-08, z: 0}
   m_LocalScale: {x: 0.9999999, y: 1, z: 1.0000001}
   m_Children: []
-  m_Father: {fileID: 4524265533257734}
---- !u!1 &1343976199329821
+  m_Father: {fileID: 436584}
+--- !u!1 &130563
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4812364595117620}
+  - 4: {fileID: 436282}
   m_Layer: 0
   m_Name: Bip002 R Clavicle
   m_TagString: Untagged
@@ -630,26 +630,26 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4812364595117620
+--- !u!4 &436282
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1343976199329821}
+  m_GameObject: {fileID: 130563}
   m_LocalRotation: {x: 0.5355864, y: 0.2462033, z: 0.8067949, w: 0.04016448}
   m_LocalPosition: {x: -0.008170605, y: 0.023440033, z: -0.056853943}
   m_LocalScale: {x: 1, y: 1, z: 1.0000001}
   m_Children:
-  - {fileID: 4904915808129601}
-  m_Father: {fileID: 4119209028552742}
---- !u!1 &1213133369112027
+  - {fileID: 431721}
+  m_Father: {fileID: 486808}
+--- !u!1 &120352
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4904915808129601}
+  - 4: {fileID: 431721}
   m_Layer: 0
   m_Name: Bip002 R UpperArm
   m_TagString: Untagged
@@ -657,26 +657,26 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4904915808129601
+--- !u!4 &431721
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1213133369112027}
+  m_GameObject: {fileID: 120352}
   m_LocalRotation: {x: -0.12025153, y: 0.19664696, z: 0.26597843, w: 0.93601555}
   m_LocalPosition: {x: -0.114719, y: 3.7252903E-09, z: 0}
   m_LocalScale: {x: 1, y: 1.0000001, z: 1}
   m_Children:
-  - {fileID: 4813356705209589}
-  m_Father: {fileID: 4812364595117620}
---- !u!1 &1477080326748320
+  - {fileID: 424840}
+  m_Father: {fileID: 436282}
+--- !u!1 &158472
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4813356705209589}
+  - 4: {fileID: 424840}
   m_Layer: 0
   m_Name: Bip002 R Forearm
   m_TagString: Untagged
@@ -684,26 +684,26 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4813356705209589
+--- !u!4 &424840
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1477080326748320}
+  m_GameObject: {fileID: 158472}
   m_LocalRotation: {x: 5.35556E-08, y: 2.6163173E-08, z: 0.43894517, w: 0.89851385}
   m_LocalPosition: {x: -0.29538703, y: -1.1175871E-08, z: 0}
   m_LocalScale: {x: 1.0000001, y: 1, z: 1}
   m_Children:
-  - {fileID: 4381270109999053}
-  m_Father: {fileID: 4904915808129601}
---- !u!1 &1930967944722441
+  - {fileID: 421087}
+  m_Father: {fileID: 431721}
+--- !u!1 &129081
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4381270109999053}
+  - 4: {fileID: 421087}
   m_Layer: 0
   m_Name: Bip002 R Hand
   m_TagString: Untagged
@@ -711,26 +711,26 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4381270109999053
+--- !u!4 &421087
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1930967944722441}
+  m_GameObject: {fileID: 129081}
   m_LocalRotation: {x: 0.54577255, y: 0.22206517, z: -0.18010367, w: 0.7876434}
   m_LocalPosition: {x: -0.27569896, y: 5.9604645E-08, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
-  - {fileID: 4493099145504207}
-  m_Father: {fileID: 4813356705209589}
---- !u!1 &1172558999538998
+  - {fileID: 417529}
+  m_Father: {fileID: 424840}
+--- !u!1 &188222
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4493099145504207}
+  - 4: {fileID: 417529}
   m_Layer: 0
   m_Name: Weapon
   m_TagString: Untagged
@@ -738,26 +738,26 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4493099145504207
+--- !u!4 &417529
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1172558999538998}
+  m_GameObject: {fileID: 188222}
   m_LocalRotation: {x: 0.74977905, y: 0.079492815, z: 0.15266144, w: 0.6389107}
   m_LocalPosition: {x: -0.028688729, y: -0.011232138, z: 0.011768252}
   m_LocalScale: {x: 0.9999997, y: 1.0000007, z: 0.9999996}
   m_Children:
-  - {fileID: 4007269244646034}
-  m_Father: {fileID: 4381270109999053}
---- !u!1 &1915071045875289
+  - {fileID: 479901}
+  m_Father: {fileID: 421087}
+--- !u!1 &136533
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4007269244646034}
+  - 4: {fileID: 479901}
   m_Layer: 0
   m_Name: Bone027
   m_TagString: Untagged
@@ -765,25 +765,25 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4007269244646034
+--- !u!4 &479901
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1915071045875289}
+  m_GameObject: {fileID: 136533}
   m_LocalRotation: {x: 1.4901159E-08, y: 1.4901159E-08, z: -2.2204455E-16, w: 1}
   m_LocalPosition: {x: -0.22135684, y: -1.0579824E-06, z: -1.1920929E-07}
   m_LocalScale: {x: 1.0000001, y: 1.0000001, z: 1}
   m_Children: []
-  m_Father: {fileID: 4493099145504207}
---- !u!1 &1033866844222060
+  m_Father: {fileID: 417529}
+--- !u!1 &181884
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4011187477752970}
+  - 4: {fileID: 432379}
   m_Layer: 0
   m_Name: SpareWeapon
   m_TagString: Untagged
@@ -791,26 +791,26 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4011187477752970
+--- !u!4 &432379
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1033866844222060}
+  m_GameObject: {fileID: 181884}
   m_LocalRotation: {x: -0.036678404, y: 0.99921846, z: 0.014647269, w: -0.0016189484}
   m_LocalPosition: {x: -0.09556615, y: -0.15960915, z: -0.12844098}
   m_LocalScale: {x: 1.0000004, y: 1.000001, z: 1.0000011}
   m_Children:
-  - {fileID: 4879753998583817}
-  m_Father: {fileID: 4734215970286930}
---- !u!1 &1108175417710070
+  - {fileID: 483323}
+  m_Father: {fileID: 402785}
+--- !u!1 &135783
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4879753998583817}
+  - 4: {fileID: 483323}
   m_Layer: 0
   m_Name: Bone029
   m_TagString: Untagged
@@ -818,58 +818,58 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4879753998583817
+--- !u!4 &483323
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1108175417710070}
+  m_GameObject: {fileID: 135783}
   m_LocalRotation: {x: 9.458745E-10, y: -3.5236575E-18, z: -3.7252907E-09, w: 1}
   m_LocalPosition: {x: -0.17155743, y: 0, z: -1.4901161E-08}
   m_LocalScale: {x: 0.99999994, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 4011187477752970}
---- !u!1 &1357306790015554
+  m_Father: {fileID: 432379}
+--- !u!1 &173873
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4791631299684583}
-  - 137: {fileID: 137768830160264004}
+  - 4: {fileID: 425201}
+  - 137: {fileID: 13702334}
   m_Layer: 0
   m_Name: Spetz02_LOD0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 4294967295
+  m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4791631299684583
+--- !u!4 &425201
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1357306790015554}
+  m_GameObject: {fileID: 173873}
   m_LocalRotation: {x: -0.7071068, y: -6.1817246E-08, z: -6.1817246E-08, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 4000648313559954}
---- !u!137 &137768830160264004
+  m_Father: {fileID: 429759}
+--- !u!137 &13702334
 SkinnedMeshRenderer:
   serializedVersion: 2
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1357306790015554}
+  m_GameObject: {fileID: 173873}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_LightmapIndex: 255
   m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
   m_Materials:
-  - {fileID: 2100000, guid: d6c3a4de3c8870c4fb46adf065f67db9, type: 2}
+  - {fileID: 2100000, guid: 12ccc3015ae5ebb80031111546451d8e, type: 2}
   m_SubsetIndices: []
   m_StaticBatchRoot: {fileID: 0}
   m_UseLightProbes: 0
@@ -880,76 +880,76 @@ SkinnedMeshRenderer:
   m_SortingLayerID: 0
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
-  m_Mesh: {fileID: 4300000, guid: 1b313dec8a3caae4da36732af6e68aa1, type: 2}
+  m_Mesh: {fileID: 4300000, guid: ffbd22ef45bc373fa08d9a158a19a8a4, type: 2}
   m_Bones:
-  - {fileID: 4119209028552742}
-  - {fileID: 4866634514000105}
-  - {fileID: 4103661232147049}
-  - {fileID: 4734215970286930}
-  - {fileID: 4382658038461511}
-  - {fileID: 4082001133009624}
-  - {fileID: 4442227020001489}
-  - {fileID: 4092903864000803}
-  - {fileID: 4390138158928495}
-  - {fileID: 4524265533257734}
-  - {fileID: 4308698415850346}
-  - {fileID: 4069843046652198}
-  - {fileID: 4775791801909923}
-  - {fileID: 4812364595117620}
-  - {fileID: 4904915808129601}
-  - {fileID: 4306508121173090}
-  - {fileID: 4381270109999053}
-  - {fileID: 4813356705209589}
-  - {fileID: 4890411124621923}
-  - {fileID: 4535938340249075}
-  - {fileID: 4493099145504207}
+  - {fileID: 486808}
+  - {fileID: 483360}
+  - {fileID: 424816}
+  - {fileID: 402785}
+  - {fileID: 441547}
+  - {fileID: 404165}
+  - {fileID: 444260}
+  - {fileID: 480833}
+  - {fileID: 449153}
+  - {fileID: 436584}
+  - {fileID: 421638}
+  - {fileID: 443483}
+  - {fileID: 498171}
+  - {fileID: 436282}
+  - {fileID: 431721}
+  - {fileID: 454523}
+  - {fileID: 421087}
+  - {fileID: 424840}
+  - {fileID: 403663}
+  - {fileID: 403247}
+  - {fileID: 417529}
   m_BlendShapeWeights: []
-  m_RootBone: {fileID: 4535938340249075}
+  m_RootBone: {fileID: 403247}
   m_AABB:
     m_Center: {x: 0.052746207, y: 0.08300915, z: 0.00018000603}
     m_Extent: {x: 0.92620933, y: 0.33416423, z: 0.57727814}
   m_DirtyAABB: 0
---- !u!1 &1645886005774679
+--- !u!1 &180705
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4213201783777981}
-  - 137: {fileID: 137765129325007505}
+  - 4: {fileID: 457878}
+  - 137: {fileID: 13733138}
   m_Layer: 0
   m_Name: Spetz02_LOD1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 4294967295
+  m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4213201783777981
+--- !u!4 &457878
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1645886005774679}
+  m_GameObject: {fileID: 180705}
   m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 4000648313559954}
---- !u!137 &137765129325007505
+  m_Father: {fileID: 429759}
+--- !u!137 &13733138
 SkinnedMeshRenderer:
   serializedVersion: 2
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1645886005774679}
+  m_GameObject: {fileID: 180705}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_LightmapIndex: 255
   m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
   m_Materials:
-  - {fileID: 2100000, guid: d6c3a4de3c8870c4fb46adf065f67db9, type: 2}
+  - {fileID: 2100000, guid: 12ccc3015ae5ebb80031111546451d8e, type: 2}
   m_SubsetIndices: []
   m_StaticBatchRoot: {fileID: 0}
   m_UseLightProbes: 0
@@ -960,29 +960,29 @@ SkinnedMeshRenderer:
   m_SortingLayerID: 0
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
-  m_Mesh: {fileID: 4300000, guid: 48fda3dd5d51fe041a0073c3f5aa086b, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 184b27d16489b162b7df2db55ac7258f, type: 2}
   m_Bones:
-  - {fileID: 4069843046652198}
-  - {fileID: 4308698415850346}
-  - {fileID: 4103661232147049}
-  - {fileID: 4382658038461511}
-  - {fileID: 4812364595117620}
-  - {fileID: 4866634514000105}
-  - {fileID: 4734215970286930}
-  - {fileID: 4082001133009624}
-  - {fileID: 4442227020001489}
-  - {fileID: 4092903864000803}
-  - {fileID: 4524265533257734}
-  - {fileID: 4390138158928495}
-  - {fileID: 4775791801909923}
-  - {fileID: 4904915808129601}
-  - {fileID: 4306508121173090}
-  - {fileID: 4813356705209589}
-  - {fileID: 4381270109999053}
-  - {fileID: 4890411124621923}
-  - {fileID: 4493099145504207}
+  - {fileID: 443483}
+  - {fileID: 421638}
+  - {fileID: 424816}
+  - {fileID: 441547}
+  - {fileID: 436282}
+  - {fileID: 483360}
+  - {fileID: 402785}
+  - {fileID: 404165}
+  - {fileID: 444260}
+  - {fileID: 480833}
+  - {fileID: 436584}
+  - {fileID: 449153}
+  - {fileID: 498171}
+  - {fileID: 431721}
+  - {fileID: 454523}
+  - {fileID: 424840}
+  - {fileID: 421087}
+  - {fileID: 403663}
+  - {fileID: 417529}
   m_BlendShapeWeights: []
-  m_RootBone: {fileID: 4092903864000803}
+  m_RootBone: {fileID: 480833}
   m_AABB:
     m_Center: {x: 0.17622662, y: 0.030679882, z: 0.00018036366}
     m_Extent: {x: 0.9550023, y: 0.3802948, z: 0.5740547}

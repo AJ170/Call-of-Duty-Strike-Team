@@ -3,41 +3,6 @@ using UnityEngine;
 
 public class ProbeUtils
 {
-	// The original game consumes raw, RGB-interleaved Unity 4 SH coefficients.
-	// Native Unity 2017 probes store channel-major, basis-weighted coefficients.
-	private static readonly double[] NativeBasisFactors =
-	{
-		0.28209479177387814,
-		-0.32573500793527993, 0.32573500793527993, -0.32573500793527993,
-		0.2731371076480198, -0.2731371076480198, 0.07884789131313001,
-		-0.2731371076480198, 0.1365685538240099
-	};
-
-	public static void GetInterpolatedProbe(Vector3 position, Renderer renderer, float[] coefficients)
-	{
-		if (coefficients == null || coefficients.Length < 27)
-		{
-			throw new ArgumentException("A legacy light-probe sample needs 27 coefficients.", "coefficients");
-		}
-		LightProbes probes = LightmapSettings.lightProbes;
-		if (probes == null || probes.count == 0)
-		{
-			Array.Clear(coefficients, 0, 27);
-			return;
-		}
-		UnityEngine.Rendering.SphericalHarmonicsL2 sample;
-		Renderer probeHint = renderer != null && renderer.lightProbeUsage != UnityEngine.Rendering.LightProbeUsage.Off
-			? renderer : null;
-		LightProbes.GetInterpolatedProbe(position, probeHint, out sample);
-		for (int channel = 0; channel < 3; channel++)
-		{
-			for (int coefficient = 0; coefficient < 9; coefficient++)
-			{
-				coefficients[coefficient * 3 + channel] = (float)(sample[channel, coefficient] / NativeBasisFactors[coefficient]);
-			}
-		}
-	}
-
 	private static MaterialPropertyBlock smPropertyBlock;
 
 	private static int smPropertyAr;
@@ -108,15 +73,15 @@ public class ProbeUtils
 		smMaterialCoefficients[6].w = 1f;
 		smMaterialCoefficients[7] = num * new Vector4(coefficients[0], coefficients[1], coefficients[2], 0f);
 		smPropertyBlock.Clear();
-		smPropertyBlock.SetVector(smPropertyAr, smMaterialCoefficients[0]);
-		smPropertyBlock.SetVector(smPropertyAg, smMaterialCoefficients[1]);
-		smPropertyBlock.SetVector(smPropertyAb, smMaterialCoefficients[2]);
-		smPropertyBlock.SetVector(smPropertyBr, smMaterialCoefficients[3]);
-		smPropertyBlock.SetVector(smPropertyBg, smMaterialCoefficients[4]);
-		smPropertyBlock.SetVector(smPropertyBb, smMaterialCoefficients[5]);
-		smPropertyBlock.SetVector(smPropertyC, smMaterialCoefficients[6]);
-		smPropertyBlock.SetVector(smProperty0, smMaterialCoefficients[7]);
-		smPropertyBlock.SetVector(smPropertySpecDir, SpecularSource.specdir);
+		smPropertyBlock.AddVector(smPropertyAr, smMaterialCoefficients[0]);
+		smPropertyBlock.AddVector(smPropertyAg, smMaterialCoefficients[1]);
+		smPropertyBlock.AddVector(smPropertyAb, smMaterialCoefficients[2]);
+		smPropertyBlock.AddVector(smPropertyBr, smMaterialCoefficients[3]);
+		smPropertyBlock.AddVector(smPropertyBg, smMaterialCoefficients[4]);
+		smPropertyBlock.AddVector(smPropertyBb, smMaterialCoefficients[5]);
+		smPropertyBlock.AddVector(smPropertyC, smMaterialCoefficients[6]);
+		smPropertyBlock.AddVector(smProperty0, smMaterialCoefficients[7]);
+		smPropertyBlock.AddVector(smPropertySpecDir, SpecularSource.specdir);
 		foreach (Renderer renderer in renderers)
 		{
 			if (renderer != null)

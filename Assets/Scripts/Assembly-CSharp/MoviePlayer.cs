@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.Video;
 
 public class MoviePlayer : MonoBehaviour
 {
@@ -29,11 +28,8 @@ public class MoviePlayer : MonoBehaviour
 
 	private SrtLoader mSubtitles;
 
-	private float mPlayTime;
+	private float mPlayTime = float.MinValue;
 
-	public VideoPlayer player;
-
-	bool isPlaying;
 	public void Start()
 	{
 		if (Wait)
@@ -48,23 +44,11 @@ public class MoviePlayer : MonoBehaviour
 
 	private void PlayMovie()
 	{
-		//PlayHandheld();
-		player.Play();
-
-        if (!string.IsNullOrEmpty(SubtitlesFile))
-        {
-            mSubtitles = new SrtLoader(SubtitlesFile);
-        }
-    }
+		PlayHandheld();
+	}
 
 	private void Update()
 	{
-		if (!isPlaying)
-		{
-			if (player.isPlaying) isPlaying = true;
-			return;
-		}
-
 		if (mLoadNextSection)
 		{
 			if (SoundManager.Instance != null)
@@ -81,17 +65,12 @@ public class MoviePlayer : MonoBehaviour
 			}
 			return;
 		}
-		mPlayTime = (float)player.time;
+		mPlayTime += Time.deltaTime;
 		if (SubtitleText != null && mSubtitles != null)
 		{
 			SubtitleText.Text = mSubtitles.GetTextForTime(mPlayTime);
 		}
-
-		if (!player.isPlaying) mLoadNextSection = true;
-
-		if (Input.GetMouseButton(0)) mLoadNextSection = true;
-
-        for (int i = 0; i < Input.touchCount; i++)
+		for (int i = 0; i < Input.touchCount; i++)
 		{
 			if (mLoadNextSection)
 			{
@@ -107,8 +86,7 @@ public class MoviePlayer : MonoBehaviour
 
 	private void Stop()
 	{
-		player.Pause();
-		/*if (mVideoTexture != null)
+		if (mVideoTexture != null)
 		{
 			mVideoTexture.stop();
 		}
@@ -119,7 +97,7 @@ public class MoviePlayer : MonoBehaviour
 				mVideoCamera.GetComponent<Renderer>().enabled = false;
 			}
 			UnityEngine.Object.Destroy(mVideoCamera);
-		}*/
+		}
 	}
 
 	private IEnumerator WaitRoutine()
@@ -211,7 +189,7 @@ public class MoviePlayer : MonoBehaviour
 		}
 		if (!flag)
 		{
-			//Handheld.PlayFullScreenMovie(MovieName + ".mp4", Color.black, FullScreenMovieControlMode.CancelOnInput, FullScreenMovieScalingMode.AspectFit);
+			Handheld.PlayFullScreenMovie(MovieName + ".mp4", Color.black, FullScreenMovieControlMode.CancelOnInput, FullScreenMovieScalingMode.AspectFit);
 			mLoadNextSection = true;
 		}
 	}

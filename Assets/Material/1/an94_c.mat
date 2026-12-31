@@ -7,7 +7,7 @@ Material:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: an94_c
-  m_Shader: {fileID: 4800000, guid: fe36c8481cba2914490e59fdcc192546, type: 3}
+  m_Shader: {fileID: 4800000, guid: 5a2918711e3bb838637b0c8dc98108c5, type: 3}
   m_ShaderKeywords: []
   m_CustomRenderQueue: -1
   m_SavedProperties:
@@ -16,11 +16,50 @@ Material:
     - first:
         name: _MainTex
       second:
-        m_Texture: {fileID: 2800000, guid: b0ffe52d7e22172468f7b9035d89ced8, type: 3}
+        m_Texture: {fileID: 2800000, guid: d7ee2f77f2dba0f8da3adcc9b663e016, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    m_Floats: {}
+    - first:
+        name: _BumpMap
+      second:
+        m_Texture: {fileID: 2800000, guid: 5de29c9098b41527e82ccc90ea8d88b6, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - first:
+        name: _SpecMap
+      second:
+        m_Texture: {fileID: 2800000, guid: b2ab0725f5f8e880d3cd605ec1ac7b6c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Floats:
+    - first:
+        name: _SpecPower
+      second: 10
     m_Colors:
     - first:
         name: _Color
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: _SpecDir
+      second: {r: -0.66, g: 0.333, b: 0.66, a: 1}
+    - first:
+        name: cAr
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: cAg
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: cAb
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: cBr
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: cBg
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: cBb
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: cC
       second: {r: 1, g: 1, b: 1, a: 1}

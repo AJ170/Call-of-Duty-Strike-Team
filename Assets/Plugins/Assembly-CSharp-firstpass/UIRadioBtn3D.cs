@@ -436,16 +436,4 @@ public class UIRadioBtn3D : ControlBase, IRadioButton
 		gameObject.transform.rotation = rotation;
 		return (UIRadioBtn3D)gameObject.AddComponent(typeof(UIRadioBtn3D));
 	}
-
-    string IRadioButton.name
-    {
-        get
-        {
-            return base.name;
-        }
-		set
-		{
-			base.name = value;
-		}
-    }
 }

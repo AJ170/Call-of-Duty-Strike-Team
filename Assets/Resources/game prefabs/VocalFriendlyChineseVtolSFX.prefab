@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1145987489123482}
+  m_RootGameObject: {fileID: 129232}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1145987489123482
+--- !u!1 &129232
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4178438128426746}
-  - 114: {fileID: 114483638580434893}
+  - 4: {fileID: 405160}
+  - 114: {fileID: 11407959}
   m_Layer: 0
   m_Name: VocalFriendlyChineseVtolSFX
   m_TagString: Untagged
@@ -28,23 +28,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4178438128426746
+--- !u!4 &405160
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1145987489123482}
+  m_GameObject: {fileID: 129232}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!114 &114483638580434893
+--- !u!114 &11407959
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1145987489123482}
+  m_GameObject: {fileID: 129232}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 680ed60adc77713c1917237b542032b7, type: 3}
@@ -53,11 +53,11 @@ MonoBehaviour:
   PainCry:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: 0fb5cf69c7418e84ca59f98191b7134c, type: 3}
-    - {fileID: 8300000, guid: 77a98c8dce95a3841a0823f38139ca78, type: 3}
-    - {fileID: 8300000, guid: 6d464a914ff26634fb93510f4261fa30, type: 3}
-    - {fileID: 8300000, guid: 9dcd5d080c0422245a9e412cbad06fb5, type: 3}
-    - {fileID: 8300000, guid: 9ec1f8d7690674b4a9053faebc8fa7b9, type: 3}
+    - {fileID: 8300000, guid: 5d2138c732cd515246b327be3fef8db6, type: 3}
+    - {fileID: 8300000, guid: 0bd26853b18f7a7af1f5d37219e793b5, type: 3}
+    - {fileID: 8300000, guid: 61305c6cc0d0c0549235b490caca6d42, type: 3}
+    - {fileID: 8300000, guid: 87cd7b8086f430ae2c6780c6d0b72d5f, type: 3}
+    - {fileID: 8300000, guid: a1b814c448f345a4856b4b4ef03e2eb1, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -81,11 +81,11 @@ MonoBehaviour:
   DeathCry:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: 1b1f13994dc5d0d4d828872de7ad030d, type: 3}
-    - {fileID: 8300000, guid: 2aacd6feb714b2c46a05602be63bab30, type: 3}
-    - {fileID: 8300000, guid: 7ef8514c2e70c3e4199b2c723dd41809, type: 3}
-    - {fileID: 8300000, guid: 3cd3dad3e6df25b48b495288bce589e6, type: 3}
-    - {fileID: 8300000, guid: dc6cd30b0e6a97f4a860481140d0604f, type: 3}
+    - {fileID: 8300000, guid: c254434edf1772df14387fafab6f5dda, type: 3}
+    - {fileID: 8300000, guid: a4530bce928ad91a21e959495a8bed68, type: 3}
+    - {fileID: 8300000, guid: 153224f1bcd5d2ba8f4fe6572b5a90fd, type: 3}
+    - {fileID: 8300000, guid: 0e3c925abec059ade095078f7315cbad, type: 3}
+    - {fileID: 8300000, guid: b645afeb551c19d29e197fa187f608c2, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -132,11 +132,11 @@ MonoBehaviour:
   GrenadeThrown:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: 3d99e53bab9baad4f95e36dcbab38867, type: 3}
-    - {fileID: 8300000, guid: e69e132dd0c9a184daf9db5bae791eb7, type: 3}
-    - {fileID: 8300000, guid: 2cb9a034cfcb6cd4394a83c62b6fba75, type: 3}
-    - {fileID: 8300000, guid: 386441597376f704a94cd282e439fd10, type: 3}
-    - {fileID: 8300000, guid: a41d240d1d84e8f4eb09376bad82b8e6, type: 3}
+    - {fileID: 8300000, guid: 2a913bb09254eb51b924730d26904e6a, type: 3}
+    - {fileID: 8300000, guid: f30de7ac43f851be0cf51b05ea725761, type: 3}
+    - {fileID: 8300000, guid: 08bc63e0e772cf1bbec57b99564cd7ad, type: 3}
+    - {fileID: 8300000, guid: eaa015eac40b4646b0bcccc6aa92555b, type: 3}
+    - {fileID: 8300000, guid: 456d54c4cf4dc8ab7430259ac127fbb1, type: 3}
     VolGroup: 7
     m_bypassEffects: 0
     m_loop: 0
@@ -160,11 +160,11 @@ MonoBehaviour:
   ManDown:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: d8705ebc46e25624387a2e06f587947b, type: 3}
-    - {fileID: 8300000, guid: a89d965babb32a14db3e1ae23b6eb1b3, type: 3}
-    - {fileID: 8300000, guid: deb23bae9c38b964292930b995e379b2, type: 3}
-    - {fileID: 8300000, guid: ffa4a7cd927d40a46a0e0afe6590b40c, type: 3}
-    - {fileID: 8300000, guid: c6674288a63a51c4abdb4d5e9f7961fc, type: 3}
+    - {fileID: 8300000, guid: e41bdd0372140f8708a549b4eba50ae8, type: 3}
+    - {fileID: 8300000, guid: 6ccfa25379ef9dde13ebbc97660a9f5b, type: 3}
+    - {fileID: 8300000, guid: dcbad1554a2fa45d5e43cf050924fa02, type: 3}
+    - {fileID: 8300000, guid: 252470abeb5f8c38d9d8a506cf7dd45e, type: 3}
+    - {fileID: 8300000, guid: 0bc19abfd17e6dac534187e926af94f6, type: 3}
     VolGroup: 7
     m_bypassEffects: 0
     m_loop: 0
@@ -234,16 +234,16 @@ MonoBehaviour:
   OrderReceived:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: 0fe84ec6c9dbe4d45836c31cbcd59188, type: 3}
-    - {fileID: 8300000, guid: c8bc3feeb664b1d488a34b183cc67fea, type: 3}
-    - {fileID: 8300000, guid: c3778501f02d96a42a68e7bd32c59caa, type: 3}
-    - {fileID: 8300000, guid: d734c9d4dbb72df43ab59821d6877749, type: 3}
-    - {fileID: 8300000, guid: 795d3d0c41a66124497277753e09a984, type: 3}
-    - {fileID: 8300000, guid: ae31c82b47d139c4b9393a65f34e5059, type: 3}
-    - {fileID: 8300000, guid: 662cce5801ebdf443bb5a70ad95c0fa0, type: 3}
-    - {fileID: 8300000, guid: dfa039c24b65a2844a6f83cf1df960bf, type: 3}
-    - {fileID: 8300000, guid: e1a7bb68e4fd7b24fa9ca39f83ac7434, type: 3}
-    - {fileID: 8300000, guid: 2793e51af332bf74a999e1eee6278cc3, type: 3}
+    - {fileID: 8300000, guid: 601bac410adcff890497b55984c48d7b, type: 3}
+    - {fileID: 8300000, guid: 90067f25fa72f668887ab1c4359b8608, type: 3}
+    - {fileID: 8300000, guid: 165900c16463a3a2f7413a75eba1e417, type: 3}
+    - {fileID: 8300000, guid: d0a4a7e60db53bd00130190dfb841b1b, type: 3}
+    - {fileID: 8300000, guid: 34d40a29394f2054be3706d9a2025ded, type: 3}
+    - {fileID: 8300000, guid: 88bbd3a82dc0548864549552ef470a8e, type: 3}
+    - {fileID: 8300000, guid: 987037b1de234be82191396db6538494, type: 3}
+    - {fileID: 8300000, guid: 79841778b116f0b9c59b3aa0c9aa53db, type: 3}
+    - {fileID: 8300000, guid: f46b1e540bd8cc18c53ef9ccb0d7fb9a, type: 3}
+    - {fileID: 8300000, guid: 6b2a12893335bbc791dac63be194602d, type: 3}
     VolGroup: 7
     m_bypassEffects: 0
     m_loop: 0

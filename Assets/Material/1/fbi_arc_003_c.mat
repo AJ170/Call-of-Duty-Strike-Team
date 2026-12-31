@@ -7,7 +7,7 @@ Material:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: fbi_arc_003_c
-  m_Shader: {fileID: 4800000, guid: 54d4b1466033e244aae599703f7ff4c6, type: 3}
+  m_Shader: {fileID: 4800000, guid: bd65e7e49a62e0005bc2a0ec48dcc7a8, type: 3}
   m_ShaderKeywords: []
   m_CustomRenderQueue: -1
   m_SavedProperties:
@@ -16,47 +16,11 @@ Material:
     - first:
         name: _MainTex
       second:
-        m_Texture: {fileID: 2800000, guid: 776954a7a61fa3243ba8d4586f35eab5, type: 3}
+        m_Texture: {fileID: 2800000, guid: e39bbb1b90fb8971989cb1ebb1b0eba3, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    - first:
-        name: _SpecMap
-      second:
-        m_Texture: {fileID: 2800000, guid: 106f9eb3776652f44bc2fd9671a1db4c, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Floats:
-    - first:
-        name: _SpecPower
-      second: 10
-    - first:
-        name: _Reflectivity
-      second: 0.2
+    m_Floats: {}
     m_Colors:
     - first:
         name: _Color
-      second: {r: 1, g: 1, b: 1, a: 1}
-    - first:
-        name: _SpecDir
-      second: {r: -0.66, g: 0.333, b: 0.66, a: 1}
-    - first:
-        name: cAr
-      second: {r: 1, g: 1, b: 1, a: 1}
-    - first:
-        name: cAg
-      second: {r: 1, g: 1, b: 1, a: 1}
-    - first:
-        name: cAb
-      second: {r: 1, g: 1, b: 1, a: 1}
-    - first:
-        name: cBr
-      second: {r: 1, g: 1, b: 1, a: 1}
-    - first:
-        name: cBg
-      second: {r: 1, g: 1, b: 1, a: 1}
-    - first:
-        name: cBb
-      second: {r: 1, g: 1, b: 1, a: 1}
-    - first:
-        name: cC
       second: {r: 1, g: 1, b: 1, a: 1}

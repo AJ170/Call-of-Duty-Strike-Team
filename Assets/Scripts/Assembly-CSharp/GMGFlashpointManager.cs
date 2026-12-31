@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class GMGFlashpointManager : MonoBehaviour
 {
@@ -599,8 +600,8 @@ public class GMGFlashpointManager : MonoBehaviour
 		for (int i = 0; i < list.Count; i++)
 		{
 			float num = float.MaxValue;
-			UnityEngine.AI.NavMeshPath navMeshPath = new UnityEngine.AI.NavMeshPath();
-			if (UnityEngine.AI.NavMesh.CalculatePath(pathOrigin, Targets[list[i]].transform.position, -1, navMeshPath) && navMeshPath.status == UnityEngine.AI.NavMeshPathStatus.PathComplete)
+			NavMeshPath navMeshPath = new NavMeshPath();
+			if (NavMesh.CalculatePath(pathOrigin, Targets[list[i]].transform.position, -1, navMeshPath) && navMeshPath.status == NavMeshPathStatus.PathComplete)
 			{
 				num = 0f;
 				for (int j = 0; j < navMeshPath.corners.Length - 1; j++)

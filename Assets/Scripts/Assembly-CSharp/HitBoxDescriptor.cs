@@ -59,17 +59,17 @@ public class HitBoxDescriptor : ScriptableObject
 
 		public Vector3 SecondaryAxis = Vector3.up;
 
-		public SoftJointLimitSpring LowerAngularXLimit;
+		public SoftJointLimit LowerAngularXLimit;
 
-		public SoftJointLimitSpring UpperAngularXLimit;
+		public SoftJointLimit UpperAngularXLimit;
 
-		public SoftJointLimitSpring AngularYLimit;
+		public SoftJointLimit AngularYLimit;
 
-		public SoftJointLimitSpring AngularZLimit;
+		public SoftJointLimit AngularZLimit;
 	}
 
 	[Serializable]
-	public class SoftJointLimitSpring
+	public class SoftJointLimit
 	{
 		public float Limit;
 

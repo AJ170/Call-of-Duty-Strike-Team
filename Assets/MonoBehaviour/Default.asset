@@ -8,22 +8,156 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7fae7c051ac5b18ba9db6a8edd97eb88, type: 3}
+  m_Script: {fileID: 11500000, guid: 8a782379ac935614847d193352f97ce0, type: 3}
   m_Name: Default
   m_EditorClassIdentifier:
-  SpinUpAcceleration: 1.6
-  SpinDownAcceleration: 0.5
-  DamageRanges:
-  - Damage: 500
-    Range: 999999
-  DamageRangesNPC:
-  - Damage: 500
-    Range: 999999
-  TimeBetweenShots: 0.02
-  HeatUpSpeed: 0.133
-  CoolDownSpeed: 0.45
-  ShakeIntensity: 0.12
-  Spread: 3.5
-  ImpactForce: 140
-  NoBulletCasings: 0
-  AccuracyStatAdjustment: 0.1
+  AlwaysIncludedShaders:
+  - {fileID: 10752, guid: 0000000000000000f000000000000000, type: 0}
+  SoldierPathShader: {fileID: 4800000, guid: 45a6c4443cfaa3496dc004119a4504b2, type: 3}
+  SoldierPathTexture: {fileID: 2800000, guid: 90ff12f32f590e7338c7fa5ae0866015, type: 3}
+  SoldierPathMaterial: {fileID: 2100000, guid: b73aa9344cf9ebeea8b91cda9620924f, type: 2}
+  BloodyScreenRamp:
+    serializedVersion: 2
+    m_Curve:
+    - time: 0
+      value: 0
+      inSlope: 71.29596
+      outSlope: 71.29596
+      tangentMode: 0
+    - time: 0.009540532
+      value: 0.68020135
+      inSlope: 1.9247751
+      outSlope: 1.9247751
+      tangentMode: 0
+    - time: 0.5496933
+      value: 0.934741
+      inSlope: 0.34774092
+      outSlope: 0.34774092
+      tangentMode: 0
+    - time: 0.79999995
+      value: 1
+      inSlope: 0.2607161
+      outSlope: 0.2607161
+      tangentMode: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+  BloodPool: {fileID: 193503, guid: 9af07fda606e14f86b4ba51b2550d09e, type: 2}
+  BloodSpray: {fileID: 155901, guid: 8777afd7dc3598bedf1366cb9a2bccdc, type: 2}
+  BulletEject: {fileID: 194786, guid: d2cb1264f2c81faaefddbf843386a99c, type: 2}
+  LaserSight: {fileID: 174150, guid: d2936b8c784ea325e9df2cd648f7f431, type: 2}
+  MasonrySpray: {fileID: 140821, guid: 21652512edf61919f0b978270ea6faed, type: 2}
+  MetalSpray: {fileID: 116693, guid: b9b087aba0c0b5e2b0475401f1144ec7, type: 2}
+  WoodSpray: {fileID: 121231, guid: e87862896adc54e3d1184ed135463883, type: 2}
+  MuzzleFlash: {fileID: 186689, guid: d32353b9c605b79bb1c32444d15f8dc4, type: 2}
+  TracerFire: {fileID: 146033, guid: 2e11c6c3a3e43f7e256c92ade10af2fd, type: 2}
+  FriendlyTracer: {fileID: 2100000, guid: e45257fb81fc75efb544f0c94b1a27c1, type: 2}
+  EnemyTracer: {fileID: 2100000, guid: 0bb2fb80968f265ac58dc6ee99f64a5a, type: 2}
+  MinigunTracer: {fileID: 2100000, guid: d8a8a807a2cc6e8ef621a67e7e763a73, type: 2}
+  RangeRingProjector: {fileID: 119463, guid: 7e2fd1700d8c9bf314da23434cdab4b2, type: 2}
+  BlobShadow: {fileID: 140769, guid: 3364b8c919f1a0fd7d9682f9e9873e17, type: 2}
+  HaloModel: {fileID: 180213, guid: f49b5241f9679d1f88919b22302ba211, type: 2}
+  SentryGunMuzzleFlash: {fileID: 180439, guid: 91373844824900844c6b756c9d02a7c8, type: 2}
+  SentryGunCasingEject: {fileID: 128555, guid: 0c7a155acafc11d03002de0cfbd170b9, type: 2}
+  MinigunMuzzleFlash: {fileID: 180439, guid: 91373844824900844c6b756c9d02a7c8, type: 2}
+  MinigunCasingEject: {fileID: 128555, guid: 0c7a155acafc11d03002de0cfbd170b9, type: 2}
+  AN94MuzzleFlash: {fileID: 110666, guid: 6bb196843ea4a711b5027af19aa28cba, type: 2}
+  AN94CasingEject: {fileID: 105393, guid: 617a60ba9dd9360b7e2ebe5c8c3d6780, type: 2}
+  M8A1MuzzleFlash: {fileID: 149598, guid: 28ff20b186b5dea1b05b079b8a8a0eb4, type: 2}
+  M8A1CasingEject: {fileID: 180603, guid: a055045e5d564f4d16a8b68b3faa12b4, type: 2}
+  Type25MuzzleFlash: {fileID: 110666, guid: 6bb196843ea4a711b5027af19aa28cba, type: 2}
+  Type25CasingEject: {fileID: 185951, guid: 4ddb37bd348ce08c4175660d809ee669, type: 2}
+  KS23MuzzleFlash: {fileID: 193807, guid: 5d2ce80b3368b2a1bf1583beccae00a1, type: 2}
+  KS23CasingEject: {fileID: 166459, guid: 728f5fd780591b468a49d445036d84ea, type: 2}
+  KSGMuzzleFlash: {fileID: 193807, guid: 5d2ce80b3368b2a1bf1583beccae00a1, type: 2}
+  KSGCasingEject: {fileID: 151045, guid: 466f16e39acf042cb5d7bc5241cee010, type: 2}
+  M1216MuzzleFlash: {fileID: 193807, guid: 5d2ce80b3368b2a1bf1583beccae00a1, type: 2}
+  M1216CasingEject: {fileID: 0}
+  HAMRMuzzleFlash: {fileID: 144021, guid: ee8fd056e12a68d4ba962c1bac71876d, type: 2}
+  HAMRCasingEject: {fileID: 102514, guid: 84e4472b0c455d6a4ff77bde59420e72, type: 2}
+  LSATMuzzleFlash: {fileID: 144021, guid: ee8fd056e12a68d4ba962c1bac71876d, type: 2}
+  LSATCasingEject: {fileID: 102839, guid: de5b59e4a1f4eccc77db69bd5685e59e, type: 2}
+  QBBLSWMuzzleFlash: {fileID: 144021, guid: ee8fd056e12a68d4ba962c1bac71876d, type: 2}
+  QBBLSWCasingEject: {fileID: 146029, guid: cfdc2d399b98b196f45008056aade812, type: 2}
+  BallistaMuzzleFlash: {fileID: 174332, guid: 42775a36c1502944ec2ac9934ae0a885, type: 2}
+  BallistaCasingEject: {fileID: 185263, guid: 954b2547f93ab40320ef6611548d63b0, type: 2}
+  AS50MuzzleFlash: {fileID: 174332, guid: 42775a36c1502944ec2ac9934ae0a885, type: 2}
+  AS50CasingEject: {fileID: 111888, guid: 577cdb99a6860b9ce53ec099e120d1e3, type: 2}
+  SVUASMuzzleFlash: {fileID: 174332, guid: 42775a36c1502944ec2ac9934ae0a885, type: 2}
+  SVUASCasingEject: {fileID: 114998, guid: 58cf49d28498119cac6d6416e2dc3cbe, type: 2}
+  BerettaMuzzleFlash: {fileID: 137449, guid: 48cfb958f71994260596a6005cc8513b, type: 2}
+  BerettaCasingEject: {fileID: 185527, guid: 128c617c0ee3e6f300352d8bdbfb3083, type: 2}
+  PDW57MuzzleFlash: {fileID: 192644, guid: f0808ac99b1cd6e46f62ace60e7ad305, type: 2}
+  PDW57CasingEject: {fileID: 158924, guid: 6b956011e80b08f64db1f2bafa2ecf17, type: 2}
+  SkorpionEVOMuzzleFlash: {fileID: 129042, guid: adf80503303dd5461613939e88b3e6f2, type: 2}
+  SkorpionEVOCasingEject: {fileID: 158924, guid: 6b956011e80b08f64db1f2bafa2ecf17, type: 2}
+  VektorK10MuzzleFlash: {fileID: 192644, guid: f0808ac99b1cd6e46f62ace60e7ad305, type: 2}
+  VektorK10CasingEject: {fileID: 158924, guid: 6b956011e80b08f64db1f2bafa2ecf17, type: 2}
+  LaserScanLineShader: {fileID: 4800000, guid: 37ace536fe673a26ba5df6910d4c04a0, type: 3}
+  LaserScanLineTexture: {fileID: 2800000, guid: f63cdd23bca8c90fe88cf513947ee025, type: 3}
+  SniperBeamMaterial: {fileID: 2100000, guid: 0cf8fed319e5480a8b7cb7f35406648b, type: 2}
+  MysteryBoxIcon: {fileID: 176983, guid: 81b7f347aa3dd4af847c25ee4f8d0599, type: 2}
+  BloodEffect: {fileID: 2100000, guid: c81383e1268037cc0e6395d4aae05727, type: 2}
+  InvulnerabilityEffect: {fileID: 2100000, guid: e48d25ad888d2a8aefd42ceaba83e226, type: 2}
+  CameraTransitionRamp:
+    serializedVersion: 2
+    m_Curve:
+    - time: -0.5
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+    - time: -0.102147244
+      value: 0.092731684
+      inSlope: 0.37973082
+      outSlope: 0
+      tangentMode: 0
+    - time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+    - time: 0.010000002
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+    - time: 0.46137315
+      value: 0.41176718
+      inSlope: -1.861915
+      outSlope: -1.4752383
+      tangentMode: 0
+    - time: 0.75235915
+      value: 0.05586347
+      inSlope: -0.14325662
+      outSlope: -0.14325662
+      tangentMode: 0
+    - time: 1.25
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+  FadingShaders:
+  - OpaqueShader: {fileID: 4800000, guid: bd65e7e49a62e0005bc2a0ec48dcc7a8, type: 3}
+    TransparentShader: {fileID: 4800000, guid: f275cc1279d20d630cd00a3957afdc55, type: 3}
+  - OpaqueShader: {fileID: 4800000, guid: 5a2918711e3bb838637b0c8dc98108c5, type: 3}
+    TransparentShader: {fileID: 4800000, guid: 39fd6083808cfabea1d03c6c75bbca76, type: 3}
+  - OpaqueShader: {fileID: 4800000, guid: 943c3fef5f62b58b099268c5437b3cc6, type: 3}
+    TransparentShader: {fileID: 4800000, guid: e64df608a812e2901993d75026930f46, type: 3}
+  - OpaqueShader: {fileID: 4800000, guid: a59ff9e103edeb0ddf4afccd68c132b4, type: 3}
+    TransparentShader: {fileID: 4800000, guid: fbabfa9604d3055e7b0f8e6b2d7ea732, type: 3}
+  - OpaqueShader: {fileID: 4800000, guid: 0551e3db19e6ca5bb52be969fd0ddef6, type: 3}
+    TransparentShader: {fileID: 4800000, guid: 7a44fecb68baddd85383d1155ce0962f, type: 3}
+  - OpaqueShader: {fileID: 4800000, guid: 0c83b932f33b2a1792b1f8e74e837404, type: 3}
+    TransparentShader: {fileID: 4800000, guid: 28081cc284c41fd910c328059fc72553, type: 3}
+  - OpaqueShader: {fileID: 4800000, guid: 4df2840500cdefee4a12b59ac19c6c36, type: 3}
+    TransparentShader: {fileID: 4800000, guid: 3a6bedebf537dc30e716639a99b8fd45, type: 3}
+  - OpaqueShader: {fileID: 4800000, guid: d475d20b85fc82a9ece5d52412939097, type: 3}
+    TransparentShader: {fileID: 4800000, guid: 5ca5c52573d0b0c092ad7b5fa2694c10, type: 3}
+  - OpaqueShader: {fileID: 4800000, guid: e9e75d5019bfdbbac62341e0134c7606, type: 3}
+    TransparentShader: {fileID: 4800000, guid: 02686bf775194d1f7b5ed671ca755bcc, type: 3}
+  - OpaqueShader: {fileID: 4800000, guid: 8337aa8c28349d48ffd1fc10082d2ccf, type: 3}
+    TransparentShader: {fileID: 4800000, guid: 21e41d320b36e2f3c58da632a9f3c613, type: 3}
+  - OpaqueShader: {fileID: 4800000, guid: f3157fedf3ba97c7ac397fc0fd3f4511, type: 3}
+    TransparentShader: {fileID: 4800000, guid: 5f6ffaaef01f3c7e73e0d40aa2a9339e, type: 3}

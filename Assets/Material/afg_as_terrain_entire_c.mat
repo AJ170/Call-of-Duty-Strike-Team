@@ -2,31 +2,34 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!21 &2100000
 Material:
-  serializedVersion: 6
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: afg_as_terrain_entire_c
-  m_Shader: {fileID: 4800000, guid: 07aaf604de428f44d93320db2ecdd0f8, type: 3}
-  m_ShaderKeywords: 
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
+  m_Shader: {fileID: 4800000, guid: 8190dd7fe884ae7fd6f8409ff1dfce17, type: 3}
+  m_ShaderKeywords: []
   m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
   m_SavedProperties:
-    serializedVersion: 3
+    serializedVersion: 2
     m_TexEnvs:
-    - _DetailTex:
-        m_Texture: {fileID: 2800000, guid: b47e960b0fdc94b4893ce92de00ccba3, type: 3}
+    - first:
+        name: _MainTex
+      second:
+        m_Texture: {fileID: 2800000, guid: 1257395a9e204420533ecc8ef6c6d6a0, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    - _MainTex:
-        m_Texture: {fileID: 2800000, guid: 3122289b613318540a05644ad81d4f37, type: 3}
+    - first:
+        name: _DetailTex
+      second:
+        m_Texture: {fileID: 2800000, guid: b902c180de835eff11d58068aa34538a, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Floats:
-    - _DetailPower: 1.36
+    - first:
+        name: _DetailPower
+      second: 1.36
     m_Colors:
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: _Color
+      second: {r: 1, g: 1, b: 1, a: 1}

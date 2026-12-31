@@ -7,7 +7,7 @@ Material:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: fbi_urb_001_c
-  m_Shader: {fileID: 4800000, guid: 54d4b1466033e244aae599703f7ff4c6, type: 3}
+  m_Shader: {fileID: 4800000, guid: bd65e7e49a62e0005bc2a0ec48dcc7a8, type: 3}
   m_ShaderKeywords: []
   m_CustomRenderQueue: -1
   m_SavedProperties:
@@ -16,19 +16,10 @@ Material:
     - first:
         name: _MainTex
       second:
-        m_Texture: {fileID: 2800000, guid: 71243ba054ee4574c93107c2c7c81ddb, type: 3}
+        m_Texture: {fileID: 2800000, guid: ebbc6acaffea909120cb26eef5a51761, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    - first:
-        name: _SpecMap
-      second:
-        m_Texture: {fileID: 2800000, guid: 106f9eb3776652f44bc2fd9671a1db4c, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Floats:
-    - first:
-        name: _SpecPower
-      second: 10
+    m_Floats: {}
     m_Colors:
     - first:
         name: _Color

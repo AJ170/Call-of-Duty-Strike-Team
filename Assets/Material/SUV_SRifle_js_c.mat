@@ -7,7 +7,7 @@ Material:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: SUV_SRifle_js_c
-  m_Shader: {fileID: 4800000, guid: 7de6f6903d4925345b0baf6b1f911f09, type: 3}
+  m_Shader: {fileID: 4800000, guid: f18e656c3256aa5a0a403725044bb458, type: 3}
   m_ShaderKeywords: []
   m_CustomRenderQueue: -1
   m_SavedProperties:
@@ -16,28 +16,28 @@ Material:
     - first:
         name: _MainTex
       second:
-        m_Texture: {fileID: 2800000, guid: d6f3d24cc22f9274eaf0debd82530e18, type: 3}
+        m_Texture: {fileID: 2800000, guid: b3211cb545196685c87a1aa3226d564b, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - first:
         name: _BumpMap
       second:
-        m_Texture: {fileID: 2800000, guid: 845ebd937f638bb408453709c0c4853e, type: 3}
+        m_Texture: {fileID: 2800000, guid: 97f873428d2e0148d2dce98fae0c4a34, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - first:
         name: _SpecMap
       second:
-        m_Texture: {fileID: 2800000, guid: e686175c2c59f4c4993a4a0aa33164be, type: 3}
+        m_Texture: {fileID: 2800000, guid: e1f6f809fcf41cc8cc947a315f9ba991, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Floats:
     - first:
         name: _SpecPower
-      second: 29.104479
+      second: 47
     - first:
         name: _Reflectivity
-      second: 0.7164179
+      second: 0.8
     m_Colors:
     - first:
         name: _Color

@@ -1259,28 +1259,4 @@ public abstract class AutoSpriteControlBase : AutoSpriteBase, IEZDragDrop, ICont
 			}
 		}
 	}
-
-    GameObject IUIObject.gameObject
-    {
-        get
-        {
-            return base.gameObject;
-        }
-    }
-
-    Transform IUIObject.transform
-    {
-        get
-        {
-            return base.transform;
-        }
-    }
-
-    string IUIObject.name
-    {
-        get
-        {
-            return base.name;
-        }
-    }
 }

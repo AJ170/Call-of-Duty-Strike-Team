@@ -1,6 +1,6 @@
 fileFormatVersion: 2
-guid: 7af67bf77a9a37c498223772e813696a
-timeCreated: 1739360830
+guid: 459f5c2cd021a3921ef786e54571137e
+timeCreated: 1483228800
 licenseType: Free
 TextureImporter:
   serializedVersion: 2
@@ -16,14 +16,14 @@ TextureImporter:
     mipMapFadeDistanceEnd: 3
   bumpmap:
     convertToNormalMap: 0
-    externalNormalMap: 0
+    externalNormalMap: 1
     heightScale: 0.25
     normalMapFilter: 0
   isReadable: 0
   grayScaleToAlpha: 0
-  generateCubemap: 6
+  generateCubemap: 0
   seamlessCubemap: 0
-  textureFormat: 34
+  textureFormat: -1
   maxTextureSize: 2048
   textureSettings:
     filterMode: 1
@@ -33,18 +33,18 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 0
   spriteExtrude: 1
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
-  alphaIsTransparency: 1
+  alphaIsTransparency: 0
   textureType: 1
   buildTargetSettings:
-  - buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
-    textureFormat: -1
+  - buildTarget: PSP2
+    maxTextureSize: 256
+    textureFormat: 12
     compressionQuality: 50
   spriteSheet:
     sprites: []

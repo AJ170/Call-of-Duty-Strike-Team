@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1065638341924267}
+  m_RootGameObject: {fileID: 109966}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1065638341924267
+--- !u!1 &109966
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4964503248280917}
-  - 111: {fileID: 111544423019659298}
+  - 4: {fileID: 454896}
+  - 111: {fileID: 11163937}
   m_Layer: 0
   m_Name: Scorpion_world
   m_TagString: Untagged
@@ -28,26 +28,26 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4964503248280917
+--- !u!4 &454896
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1065638341924267}
+  m_GameObject: {fileID: 109966}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
-  - {fileID: 4139825670089756}
-  - {fileID: 4522918486143753}
+  - {fileID: 406747}
+  - {fileID: 465517}
   m_Father: {fileID: 0}
---- !u!111 &111544423019659298
+--- !u!111 &11163937
 Animation:
   serializedVersion: 3
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1065638341924267}
+  m_GameObject: {fileID: 109966}
   m_Enabled: 1
   m_Animation: {fileID: 0}
   m_Animations: []
@@ -55,55 +55,55 @@ Animation:
   m_PlayAutomatically: 1
   m_AnimatePhysics: 0
   m_CullingType: 0
---- !u!1 &1852972958985425
+--- !u!1 &124388
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4139825670089756}
-  - 33: {fileID: 33296887551286283}
-  - 23: {fileID: 23904825154214365}
+  - 4: {fileID: 406747}
+  - 33: {fileID: 3361859}
+  - 23: {fileID: 2371717}
   m_Layer: 0
   m_Name: Scorpion_LOD00
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 4294967295
+  m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4139825670089756
+--- !u!4 &406747
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1852972958985425}
+  m_GameObject: {fileID: 124388}
   m_LocalRotation: {x: -0.5, y: -0.5, z: -0.5, w: 0.5}
   m_LocalPosition: {x: -0, y: -7.450581E-09, z: -2.9802322E-08}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
-  - {fileID: 4529327421385802}
-  m_Father: {fileID: 4964503248280917}
---- !u!33 &33296887551286283
+  - {fileID: 497608}
+  m_Father: {fileID: 454896}
+--- !u!33 &3361859
 MeshFilter:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1852972958985425}
-  m_Mesh: {fileID: 4300000, guid: 2fe29a3c9450e2c4ea10ecc3f6fac517, type: 2}
---- !u!23 &23904825154214365
+  m_GameObject: {fileID: 124388}
+  m_Mesh: {fileID: 4300000, guid: 4307d1726d7cc4fae706f77f4904f17a, type: 2}
+--- !u!23 &2371717
 MeshRenderer:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1852972958985425}
+  m_GameObject: {fileID: 124388}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_LightmapIndex: 255
   m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
   m_Materials:
-  - {fileID: 2100000, guid: 276dd27a00d40644994766b781aeaa27, type: 2}
+  - {fileID: 2100000, guid: 09c9b2f7301714e525733436877da473, type: 2}
   m_SubsetIndices: []
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -115,14 +115,14 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_SortingLayerID: 0
---- !u!1 &1353111827121929
+--- !u!1 &142551
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4529327421385802}
+  - 4: {fileID: 497608}
   m_Layer: 0
   m_Name: muzzle_flash
   m_TagString: Untagged
@@ -130,25 +130,25 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4529327421385802
+--- !u!4 &497608
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1353111827121929}
+  m_GameObject: {fileID: 142551}
   m_LocalRotation: {x: 0.7071068, y: 0, z: -0, w: 0.7071068}
   m_LocalPosition: {x: -0.008489305, y: -0.420183, z: 0.07424362}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 4139825670089756}
---- !u!1 &1959315987715473
+  m_Father: {fileID: 406747}
+--- !u!1 &122665
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4522918486143753}
+  - 4: {fileID: 465517}
   m_Layer: 0
   m_Name: Scorpion_LOD01
   m_TagString: Untagged
@@ -156,14 +156,14 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4522918486143753
+--- !u!4 &465517
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1959315987715473}
+  m_GameObject: {fileID: 122665}
   m_LocalRotation: {x: -0.5, y: -0.5, z: -0.5, w: 0.5}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 4964503248280917}
+  m_Father: {fileID: 454896}

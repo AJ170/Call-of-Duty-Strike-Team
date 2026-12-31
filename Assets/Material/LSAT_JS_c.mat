@@ -7,7 +7,7 @@ Material:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: LSAT_JS_c
-  m_Shader: {fileID: 4800000, guid: ae8aac76bc3223f419b2dcaa39d2de53, type: 3}
+  m_Shader: {fileID: 4800000, guid: f18e656c3256aa5a0a403725044bb458, type: 3}
   m_ShaderKeywords: []
   m_CustomRenderQueue: -1
   m_SavedProperties:
@@ -16,13 +16,19 @@ Material:
     - first:
         name: _MainTex
       second:
-        m_Texture: {fileID: 2800000, guid: 0bbabfc07bf14fa47b3d000f8d73dac5, type: 3}
+        m_Texture: {fileID: 2800000, guid: 1338f703b3722870a092ab38151da9af, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - first:
+        name: _BumpMap
+      second:
+        m_Texture: {fileID: 2800000, guid: e5391c2543730df3fa88ffeaf86b5a59, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - first:
         name: _SpecMap
       second:
-        m_Texture: {fileID: 2800000, guid: 1391938443f05b14fa743c1e29cc1a5e, type: 3}
+        m_Texture: {fileID: 2800000, guid: 7b6cdf6d4d6b15accda8fec7e0b387bc, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Floats:

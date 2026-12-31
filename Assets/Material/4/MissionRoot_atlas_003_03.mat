@@ -7,7 +7,7 @@ Material:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: MissionRoot_atlas_003_03
-  m_Shader: {fileID: 4800000, guid: fe95b0368b8d1cf45b9ba7da2044067b, type: 3}
+  m_Shader: {fileID: 4800000, guid: 9f64cb11c7b36137e981a3488b0552d8, type: 3}
   m_ShaderKeywords: []
   m_CustomRenderQueue: -1
   m_SavedProperties:
@@ -16,34 +16,16 @@ Material:
     - first:
         name: _MainTex
       second:
-        m_Texture: {fileID: 2800000, guid: 2ba9901c2dfee4b409ad06ef75f03441, type: 3}
+        m_Texture: {fileID: 2800000, guid: 4f4487677918c6ccdd12314c6f4ad352, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    m_Floats:
     - first:
-        name: _WindAmount
-      second: 1
-    - first:
-        name: _NormalDirectionScale
-      second: 0
-    - first:
-        name: _WindDirectionScale
-      second: 1
-    - first:
-        name: _SpatialScale
-      second: 0.5
-    - first:
-        name: _Snap
-      second: 0
-    - first:
-        name: _HighFrequencyAmount
-      second: 0
-    - first:
-        name: _WindSpeed0Scale
-      second: 0
-    - first:
-        name: _WindSpeed1Scale
-      second: 1
+        name: _EmissiveTex
+      second:
+        m_Texture: {fileID: 2800000, guid: 8a4ab17ef72da6be4a9d2d2570c25be5, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Floats: {}
     m_Colors:
     - first:
         name: _Color

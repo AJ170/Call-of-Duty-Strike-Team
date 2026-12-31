@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1817693274994880}
+  m_RootGameObject: {fileID: 140865}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1817693274994880
+--- !u!1 &140865
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4889071460008420}
-  - 111: {fileID: 111382516831152019}
+  - 4: {fileID: 457615}
+  - 111: {fileID: 11114212}
   m_Layer: 0
   m_Name: SentryGun@Move_Turret
   m_TagString: Untagged
@@ -28,26 +28,26 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4889071460008420
+--- !u!4 &457615
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1817693274994880}
+  m_GameObject: {fileID: 140865}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
-  - {fileID: 4178993337711965}
-  - {fileID: 4642180780583534}
+  - {fileID: 451433}
+  - {fileID: 465630}
   m_Father: {fileID: 0}
---- !u!111 &111382516831152019
+--- !u!111 &11114212
 Animation:
   serializedVersion: 3
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1817693274994880}
+  m_GameObject: {fileID: 140865}
   m_Enabled: 1
   m_Animation: {fileID: 0}
   m_Animations: []
@@ -55,14 +55,14 @@ Animation:
   m_PlayAutomatically: 0
   m_AnimatePhysics: 0
   m_CullingType: 1
---- !u!1 &1758038605255100
+--- !u!1 &107543
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4178993337711965}
+  - 4: {fileID: 451433}
   m_Layer: 0
   m_Name: Sentry_Main
   m_TagString: Untagged
@@ -70,26 +70,26 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4178993337711965
+--- !u!4 &451433
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1758038605255100}
+  m_GameObject: {fileID: 107543}
   m_LocalRotation: {x: -0.5, y: -0.5, z: -0.5, w: 0.5}
   m_LocalPosition: {x: 0.00019563735, y: 1.0032976, z: -0.0037707947}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
-  - {fileID: 4926007160332185}
-  m_Father: {fileID: 4889071460008420}
---- !u!1 &1850730483634395
+  - {fileID: 444539}
+  m_Father: {fileID: 457615}
+--- !u!1 &192297
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4926007160332185}
+  - 4: {fileID: 444539}
   m_Layer: 0
   m_Name: Sentry_Gun
   m_TagString: Untagged
@@ -97,29 +97,29 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4926007160332185
+--- !u!4 &444539
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1850730483634395}
+  m_GameObject: {fileID: 192297}
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 7.450581E-09, y: -0.036359288, z: 0.08917189}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
-  - {fileID: 4660585820877481}
-  - {fileID: 4021842344384841}
-  - {fileID: 4919426691955803}
-  - {fileID: 4354284771601601}
-  m_Father: {fileID: 4178993337711965}
---- !u!1 &1675671791413647
+  - {fileID: 426566}
+  - {fileID: 447436}
+  - {fileID: 464832}
+  - {fileID: 437774}
+  m_Father: {fileID: 451433}
+--- !u!1 &124917
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4660585820877481}
+  - 4: {fileID: 426566}
   m_Layer: 0
   m_Name: halo000
   m_TagString: Untagged
@@ -127,25 +127,25 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4660585820877481
+--- !u!4 &426566
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1675671791413647}
+  m_GameObject: {fileID: 124917}
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0.0010149847, y: 0.18836609, z: 0.15785992}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 4926007160332185}
---- !u!1 &1583997164232271
+  m_Father: {fileID: 444539}
+--- !u!1 &134609
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4021842344384841}
+  - 4: {fileID: 447436}
   m_Layer: 0
   m_Name: Muzzle_Flash
   m_TagString: Untagged
@@ -153,25 +153,25 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4021842344384841
+--- !u!4 &447436
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1583997164232271}
+  m_GameObject: {fileID: 134609}
   m_LocalRotation: {x: 0.7071068, y: 0, z: -0, w: 0.7071068}
   m_LocalPosition: {x: 9.556138E-05, y: -0.7494555, z: 0.02358222}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 4926007160332185}
---- !u!1 &1658319028553659
+  m_Father: {fileID: 444539}
+--- !u!1 &127628
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4919426691955803}
+  - 4: {fileID: 464832}
   m_Layer: 0
   m_Name: Sentry_Barrell
   m_TagString: Untagged
@@ -179,25 +179,25 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4919426691955803
+--- !u!4 &464832
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1658319028553659}
+  m_GameObject: {fileID: 127628}
   m_LocalRotation: {x: 0.50000006, y: 0.5000001, z: 0.49999994, w: 0.49999985}
   m_LocalPosition: {x: 2.2351742E-08, y: -0.5064512, z: -0.0011212826}
   m_LocalScale: {x: 3.1999998, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 4926007160332185}
---- !u!1 &1311694271437282
+  m_Father: {fileID: 444539}
+--- !u!1 &158138
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4354284771601601}
+  - 4: {fileID: 437774}
   m_Layer: 0
   m_Name: Sentry_BulletBelt
   m_TagString: Untagged
@@ -205,59 +205,59 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4354284771601601
+--- !u!4 &437774
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1311694271437282}
+  m_GameObject: {fileID: 158138}
   m_LocalRotation: {x: 0.069733724, y: -0.01763179, z: 0.05230793, w: 0.99603724}
   m_LocalPosition: {x: -0.28596497, y: 0.0053839944, z: 0.096517086}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 4926007160332185}
---- !u!1 &1834588801356686
+  m_Father: {fileID: 444539}
+--- !u!1 &135791
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4642180780583534}
-  - 137: {fileID: 137973296586863768}
+  - 4: {fileID: 465630}
+  - 137: {fileID: 13760663}
   m_Layer: 0
   m_Name: Sentrygunbracket_LOD00
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 4294967295
+  m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4642180780583534
+--- !u!4 &465630
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1834588801356686}
+  m_GameObject: {fileID: 135791}
   m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
   m_LocalPosition: {x: 0.015557423, y: 0.76062614, z: 0.049160812}
   m_LocalScale: {x: 0.99999994, y: 0.9999999, z: 0.9999999}
   m_Children:
-  - {fileID: 4276552106461457}
-  m_Father: {fileID: 4889071460008420}
---- !u!137 &137973296586863768
+  - {fileID: 490487}
+  m_Father: {fileID: 457615}
+--- !u!137 &13760663
 SkinnedMeshRenderer:
   serializedVersion: 2
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1834588801356686}
+  m_GameObject: {fileID: 135791}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_LightmapIndex: 255
   m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
   m_Materials:
-  - {fileID: 2100000, guid: 4f47d9bd93bb7a04fa4b7f4d91d74cf0, type: 2}
+  - {fileID: 2100000, guid: d23b9b06fc6c8c3116bf745994417c5b, type: 2}
   m_SubsetIndices: []
   m_StaticBatchRoot: {fileID: 0}
   m_UseLightProbes: 0
@@ -268,57 +268,57 @@ SkinnedMeshRenderer:
   m_SortingLayerID: 0
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
-  m_Mesh: {fileID: 4300000, guid: 2ab244baad35f6048a8d722bb38b85d1, type: 2}
+  m_Mesh: {fileID: 4300000, guid: ac03616da645601e6d9e46e555d35b8e, type: 2}
   m_Bones:
-  - {fileID: 4178993337711965}
+  - {fileID: 451433}
   m_BlendShapeWeights: []
-  m_RootBone: {fileID: 4178993337711965}
+  m_RootBone: {fileID: 451433}
   m_AABB:
     m_Center: {x: -0.0030378401, y: 0.0010460541, z: -0.07886711}
     m_Extent: {x: 0.21005782, y: 0.0823768, z: 0.22123632}
   m_DirtyAABB: 0
---- !u!1 &1659416851504643
+--- !u!1 &175980
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4276552106461457}
-  - 137: {fileID: 137750821121095476}
+  - 4: {fileID: 490487}
+  - 137: {fileID: 13706661}
   m_Layer: 0
   m_Name: Sentry_Main 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 4294967295
+  m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4276552106461457
+--- !u!4 &490487
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1659416851504643}
+  m_GameObject: {fileID: 175980}
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.0008549243, y: -0.002055373, z: 0.32784528}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
-  - {fileID: 4432178397643642}
-  m_Father: {fileID: 4642180780583534}
---- !u!137 &137750821121095476
+  - {fileID: 411433}
+  m_Father: {fileID: 465630}
+--- !u!137 &13706661
 SkinnedMeshRenderer:
   serializedVersion: 2
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1659416851504643}
+  m_GameObject: {fileID: 175980}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_LightmapIndex: 255
   m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
   m_Materials:
-  - {fileID: 2100000, guid: 4f47d9bd93bb7a04fa4b7f4d91d74cf0, type: 2}
+  - {fileID: 2100000, guid: d23b9b06fc6c8c3116bf745994417c5b, type: 2}
   m_SubsetIndices: []
   m_StaticBatchRoot: {fileID: 0}
   m_UseLightProbes: 0
@@ -329,59 +329,59 @@ SkinnedMeshRenderer:
   m_SortingLayerID: 0
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
-  m_Mesh: {fileID: 4300000, guid: 459232c5e6e8cca45b146069dad8ae6f, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 65c241548fee678b1ff43747b14fbad0, type: 2}
   m_Bones:
-  - {fileID: 4926007160332185}
-  - {fileID: 4178993337711965}
-  - {fileID: 4021842344384841}
-  - {fileID: 4354284771601601}
+  - {fileID: 444539}
+  - {fileID: 451433}
+  - {fileID: 447436}
+  - {fileID: 437774}
   m_BlendShapeWeights: []
-  m_RootBone: {fileID: 4178993337711965}
+  m_RootBone: {fileID: 451433}
   m_AABB:
     m_Center: {x: 0.018952668, y: 0.01572518, z: -0.02660951}
     m_Extent: {x: 0.40733564, y: 0.3232646, z: 0.29697058}
   m_DirtyAABB: 0
---- !u!1 &1639658263549776
+--- !u!1 &178584
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4432178397643642}
-  - 137: {fileID: 137920975504117003}
+  - 4: {fileID: 411433}
+  - 137: {fileID: 13760299}
   m_Layer: 0
   m_Name: Sentrygunbarrel_LOD00
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 4294967295
+  m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4432178397643642
+--- !u!4 &411433
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1639658263549776}
+  m_GameObject: {fileID: 178584}
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0.00337864, y: 0.0034590475, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 4276552106461457}
---- !u!137 &137920975504117003
+  m_Father: {fileID: 490487}
+--- !u!137 &13760299
 SkinnedMeshRenderer:
   serializedVersion: 2
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1639658263549776}
+  m_GameObject: {fileID: 178584}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_LightmapIndex: 255
   m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
   m_Materials:
-  - {fileID: 2100000, guid: 4f47d9bd93bb7a04fa4b7f4d91d74cf0, type: 2}
+  - {fileID: 2100000, guid: d23b9b06fc6c8c3116bf745994417c5b, type: 2}
   m_SubsetIndices: []
   m_StaticBatchRoot: {fileID: 0}
   m_UseLightProbes: 0
@@ -392,11 +392,11 @@ SkinnedMeshRenderer:
   m_SortingLayerID: 0
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
-  m_Mesh: {fileID: 4300000, guid: d107dd9fbd4fe6c469dc822f4b148c68, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 27341b7c0b99410e5b4f901c3503a784, type: 2}
   m_Bones:
-  - {fileID: 4919426691955803}
+  - {fileID: 464832}
   m_BlendShapeWeights: []
-  m_RootBone: {fileID: 4919426691955803}
+  m_RootBone: {fileID: 464832}
   m_AABB:
     m_Center: {x: -0.0023411363, y: -0.0040311366, z: -0.0028222352}
     m_Extent: {x: 0.23191817, y: 0.07098141, z: 0.07119377}

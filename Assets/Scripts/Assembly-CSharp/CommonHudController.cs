@@ -218,8 +218,6 @@ public class CommonHudController : MonoBehaviour
 
 	private bool mTriggerPressedBuffer;
 
-	private bool mMeleePressedBuffer;
-
 	private bool mCrouchPressedBuffer;
 
 	private bool mFollowMeBuffer;
@@ -263,8 +261,6 @@ public class CommonHudController : MonoBehaviour
 	private Vector2 mMoveAmountInternalTouch;
 
 	private Vector2 mMoveAmountInternalPad;
-
-	private Vector2 mMoveAmountInternalKeyboard;
 
 	private Vector2 mMoveAmountExternal;
 
@@ -353,8 +349,6 @@ public class CommonHudController : MonoBehaviour
 	private SampleWindow mRightSamples = new SampleWindow(4);
 
 	private int mSnapToTargetFingerMask;
-
-	private int mMouseSnapSide;
 
 	public bool mMovingTrigger;
 
@@ -642,11 +636,6 @@ public class CommonHudController : MonoBehaviour
 
 	private void CheckTapZone(Vector2 position)
 	{
-		if (!Application.isMobilePlatform)
-		{
-			mActiveTapZones = 0;
-			return;
-		}
 		int b = mTapZones.Length;
 		for (int i = 0; i < mActiveTapZones; i++)
 		{
@@ -749,7 +738,7 @@ public class CommonHudController : MonoBehaviour
 		}
 		if (GameController.Instance != null)
 		{
-			//SetZoomButtonFrame(GameController.Instance.IsFirstPerson);
+			SetZoomButtonFrame(GameController.Instance.IsFirstPerson);
 		}
 		MoveRightSnapToTargetForKindleFire();
 		FollowMeOrderFrame = 0;
@@ -791,7 +780,6 @@ public class CommonHudController : MonoBehaviour
 
 	public void OnDisable()
 	{
-		mMouseSnapSide = 0;
 		ResetLookAmount();
 		ResetMoveAmount();
 	}
@@ -819,11 +807,9 @@ public class CommonHudController : MonoBehaviour
 		Actor actor = ((!GameController.Instance) ? null : GameController.Instance.mFirstPersonActor);
 		UpdateZoomInTimer();
 		UpdateOnScreenContextMenu();
-		UpdateDesktopActions();
 		UpdateKeyboardInput();
 		UpdatePadInput();
 		UpdateGestures();
-		UpdateMouseTargetSnap();
 		UpdateXPFeedback();
 		UpdateSnapToTargetUI();
 		UpdateWeaponBar();
@@ -873,54 +859,8 @@ public class CommonHudController : MonoBehaviour
 		RemoveExpiredTapZones();
 	}
 
-	private void UpdateDesktopActions()
-	{
-#if UNITY_STANDALONE || UNITY_EDITOR
-		if (!GameCursor.CanUseMouse || TutorialToggles.IsRespotting)
-		{
-			return;
-		}
-		if (Input.GetKeyDown(KeyCode.R))
-		{
-			ReloadButtonClick();
-		}
-		if (Input.GetKeyDown(KeyCode.C) && !FPPCrouchLocked)
-		{
-			ToggleCrouch();
-		}
-		if (Input.GetKeyDown(KeyCode.E) && !ContextInteractionLocked && GameController.Instance.AllowContextActionsInFirstPerson)
-		{
-			CallContextInteraction();
-		}
-		if (Input.GetKeyDown(KeyCode.V) && (!TriggerLocked || !FPPStealthKillLocked))
-		{
-			mMeleePressedBuffer = true;
-		}
-		float scroll = Input.mouseScrollDelta.y;
-		if (scroll > 0f)
-		{
-			SwitchWeaponLeft();
-		}
-		else if (scroll < 0f)
-		{
-			SwitchWeaponRight();
-		}
-#endif
-	}
-
 	private void UpdateKeyboardInput()
 	{
-		mMoveAmountInternalKeyboard = Vector2.zero;
-#if UNITY_STANDALONE || UNITY_EDITOR
-		GameController game = GameController.Instance;
-		if (game == null || !game.IsFirstPerson || game.IsPaused || !game.AllowMovementInFirstPerson || TutorialToggles.LockFPPMovement || TutorialToggles.IsRespotting)
-		{
-			return;
-		}
-		float x = (Input.GetKey(KeyCode.D) ? 1f : 0f) - (Input.GetKey(KeyCode.A) ? 1f : 0f);
-		float y = (Input.GetKey(KeyCode.W) ? 1f : 0f) - (Input.GetKey(KeyCode.S) ? 1f : 0f);
-		mMoveAmountInternalKeyboard = Vector2.ClampMagnitude(new Vector2(x, y), 1f);
-#endif
 	}
 
 	private void UpdatePadInput()
@@ -1017,8 +957,7 @@ public class CommonHudController : MonoBehaviour
 			return;
 		}
 		Actor mFirstPersonActor = GameController.Instance.mFirstPersonActor;
-		if (!FPPADSLocked && mFirstPersonActor != null && mFirstPersonActor.realCharacter != null &&
-			(controllerState.leftTrigger.down || controllerState.leftTrigger.pressed || controllerState.leftTrigger.up))
+		if (!FPPADSLocked && mFirstPersonActor != null && mFirstPersonActor.realCharacter != null)
 		{
 			if (controllerState.leftTrigger.down && !mFirstPersonActor.realCharacter.IsAimingDownSights)
 			{
@@ -1108,9 +1047,7 @@ public class CommonHudController : MonoBehaviour
 			return;
 		}
 		Actor mFirstPersonActor = GameController.Instance.mFirstPersonActor;
-		if (!FPPADSLocked && mFirstPersonActor != null && mFirstPersonActor.realCharacter != null &&
-			(controllerState.leftTrigger.down || controllerState.leftTrigger.pressed || controllerState.leftTrigger.up ||
-			(!isMogaPro && (controllerState.leftShoulder.down || controllerState.leftShoulder.pressed || controllerState.leftShoulder.up))))
+		if (!FPPADSLocked && mFirstPersonActor != null && mFirstPersonActor.realCharacter != null)
 		{
 			if ((controllerState.leftTrigger.down || (!isMogaPro && controllerState.leftShoulder.down)) && !mFirstPersonActor.realCharacter.IsAimingDownSights)
 			{
@@ -1226,42 +1163,6 @@ public class CommonHudController : MonoBehaviour
 				ZoomInButtonSuggest.SetColor(new Color(0f, 0f, 0f, 0f));
 				ZoomInButtonSuggest.Hide(true);
 				mFlashZoomInButtonTimer = -1f;
-			}
-		}
-	}
-
-	private void UpdateMouseTargetSnap()
-	{
-#if UNITY_STANDALONE || UNITY_EDITOR
-		GameController game = GameController.Instance;
-		if (Input.touchCount != 0 || game == null || !game.IsFirstPerson || game.IsPaused || TutorialToggles.IsRespotting || !AllowSnapToTarget() || (MessageBoxController.Instance != null && MessageBoxController.Instance.IsAnyMessageActive))
-		{
-			mMouseSnapSide = 0;
-			return;
-		}
-		HandleMouseTargetSnap(Input.mousePosition, Input.GetMouseButtonDown(0), Input.GetMouseButtonUp(0));
-#endif
-	}
-
-	private void HandleMouseTargetSnap(Vector2 position, bool pressed, bool released)
-	{
-		bool left = InLeftSnapZone(position) && SnapToTargetLeft != null && SnapToTargetLeft.gameObject.activeInHierarchy;
-		bool right = InRightSnapZone(position) && SnapToTargetRight != null && SnapToTargetRight.gameObject.activeInHierarchy;
-		if (pressed)
-		{
-			mMouseSnapSide = left ? -1 : (right ? 1 : 0);
-		}
-		if (released)
-		{
-			int side = mMouseSnapSide;
-			mMouseSnapSide = 0;
-			if (side == -1 && left)
-			{
-				SnapEnemyLeftButtonClick();
-			}
-			else if (side == 1 && right)
-			{
-				SnapEnemyRightButtonClick();
 			}
 		}
 	}
@@ -1539,7 +1440,6 @@ public class CommonHudController : MonoBehaviour
 	private void ResetMoveAmount()
 	{
 		mMoveAmountInternalTouch = Vector2.zero;
-		mMoveAmountInternalKeyboard = Vector2.zero;
 		mMoveAmountExternal = Vector2.zero;
 	}
 
@@ -2038,14 +1938,6 @@ public class CommonHudController : MonoBehaviour
 		}
 	}
 
-	public void OnContextInteractionButtonClick()
-	{
-		if (Application.isMobilePlatform)
-		{
-			CallContextInteraction();
-		}
-	}
-
 	public void CallContextInteraction()
 	{
 		if (IsContextActionInProgress || !(ContextInteractionButton != null) || !ContextInteractionButton.gameObject.activeInHierarchy)
@@ -2478,13 +2370,8 @@ public class CommonHudController : MonoBehaviour
 	private void UpdateMoveAmount()
 	{
 		mMoveAmountExternal = ((!(mMoveAmountInternalTouch.sqrMagnitude > mMoveAmountInternalPad.sqrMagnitude)) ? mMoveAmountInternalPad : mMoveAmountInternalTouch);
-		if (mMoveAmountInternalKeyboard.sqrMagnitude > mMoveAmountExternal.sqrMagnitude)
-		{
-			mMoveAmountExternal = mMoveAmountInternalKeyboard;
-		}
 		mMoveAmountInternalTouch = Vector2.zero;
 		mMoveAmountInternalPad = Vector2.zero;
-		mMoveAmountInternalKeyboard = Vector2.zero;
 	}
 
 	public void AnimateAddedAmmo()
@@ -2545,15 +2432,7 @@ public class CommonHudController : MonoBehaviour
 	private void UpdateTrigger(Actor firstPersonActor)
 	{
 		bool flag = AllowTrigger(firstPersonActor);
-#if UNITY_STANDALONE || UNITY_EDITOR
-		if (GameCursor.CanUseMouse && !TriggerLocked && Input.GetMouseButton(0))
-		{
-			mTriggerPressedBuffer = true;
-		}
-#endif
 		MeleePressed = false;
-		bool separateMelee = !Application.isMobilePlatform;
-		bool meleeInput = separateMelee ? mMeleePressedBuffer : mTriggerPressedBuffer;
 		if (flag && firstPersonActor != null && firstPersonActor.realCharacter != null)
 		{
 			if ((bool)firstPersonActor.realCharacter.Carried)
@@ -2562,9 +2441,9 @@ public class CommonHudController : MonoBehaviour
 				SetTriggerPressed(false);
 				return;
 			}
-			if ((!separateMelee || meleeInput) && !FPPStealthKillLocked && CloseEnoughToStealthKill())
+			if (CloseEnoughToStealthKill())
 			{
-				StealthKillPressed = meleeInput;
+				StealthKillPressed = mTriggerPressedBuffer;
 				SetTriggerPressed(false);
 				if (StealthKillPressed)
 				{
@@ -2572,9 +2451,9 @@ public class CommonHudController : MonoBehaviour
 				}
 				return;
 			}
-			if (separateMelee ? meleeInput && !TriggerLocked : CloseEnoughToMelee())
+			if (CloseEnoughToMelee())
 			{
-				MeleePressed = meleeInput;
+				MeleePressed = mTriggerPressedBuffer;
 				SetTriggerPressed(false);
 				return;
 			}
@@ -2605,7 +2484,6 @@ public class CommonHudController : MonoBehaviour
 	{
 		mCrouchPressedBuffer = false;
 		mTriggerPressedBuffer = false;
-		mMeleePressedBuffer = false;
 		mFollowMeBuffer = false;
 	}
 
@@ -2942,12 +2820,6 @@ public class CommonHudController : MonoBehaviour
 
 	public void OnMoveInput(ref POINTER_INFO ptr)
 	{
-#if UNITY_STANDALONE || UNITY_EDITOR
-		if (ptr.type == POINTER_INFO.POINTER_TYPE.MOUSE && Cursor.lockState == CursorLockMode.Locked)
-		{
-			return;
-		}
-#endif
 		if (ptr.evt == POINTER_INFO.INPUT_EVENT.RELEASE || ptr.evt == POINTER_INFO.INPUT_EVENT.TAP)
 		{
 			CheckTapZone(ptr.devicePos.xy());

@@ -2,7 +2,7 @@ Shader "Sprite/Vertex Colored, Fast" {
 Properties {
  _MainTex ("Particle Texture", 2D) = "white" {}
 }
-SubShader {
+SubShader { 
  Tags { "QUEUE"="Transparent" "IGNOREPROJECTOR"="True" "RenderType"="Transparent" }
  Pass {
   Tags { "QUEUE"="Transparent" "IGNOREPROJECTOR"="True" "RenderType"="Transparent" }

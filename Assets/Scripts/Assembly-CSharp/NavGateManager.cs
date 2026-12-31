@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class NavGateManager : MonoBehaviour
 {
@@ -37,7 +38,7 @@ public class NavGateManager : MonoBehaviour
 		m_NavGates.Remove(navGate);
 	}
 
-	public void SetGatesOnNavAgent(UnityEngine.AI.NavMeshAgent agent, bool isnpc, FactionHelper.Category faction)
+	public void SetGatesOnNavAgent(NavMeshAgent agent, bool isnpc, FactionHelper.Category faction)
 	{
 		foreach (NavGate navGate in m_NavGates)
 		{

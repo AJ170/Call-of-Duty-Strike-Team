@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1741045308783953}
+  m_RootGameObject: {fileID: 139725}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1741045308783953
+--- !u!1 &139725
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4592585225507647}
-  - 114: {fileID: 114779306966094223}
+  - 4: {fileID: 429391}
+  - 114: {fileID: 11485075}
   m_Layer: 0
   m_Name: SecurityCameraSFX
   m_TagString: Untagged
@@ -28,23 +28,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4592585225507647
+--- !u!4 &429391
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1741045308783953}
+  m_GameObject: {fileID: 139725}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!114 &114779306966094223
+--- !u!114 &11485075
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1741045308783953}
+  m_GameObject: {fileID: 139725}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0fbfce6fe0f3d00b4036636504baaed9, type: 3}
@@ -53,7 +53,7 @@ MonoBehaviour:
   SecurityCamMoveLoop:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 831cb389f3e85da43a41bb1169aea91a, type: 3}
+    - {fileID: 8300000, guid: 6c9b91eca56cba5b0d1d3f2ac4364cb3, type: 3}
     VolGroup: 7
     m_bypassEffects: 0
     m_loop: 1

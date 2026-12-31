@@ -11,7 +11,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e058dbae155341f995a1fc29cfd66c1f, type: 3}
   m_Name: ViewModelData_PDW
   m_EditorClassIdentifier:
-  Arms: {fileID: 1678869774208921, guid: 0f0dc2880c72c544b8d2262631a37594, type: 2}
+  Arms: {fileID: 162800, guid: 8153f7acae3286393d6de5be93ef15a3, type: 2}
   Ammo: {fileID: 0}
   AN94: {fileID: 0}
   XPR50: {fileID: 0}
@@ -28,7 +28,7 @@ MonoBehaviour:
   LSAT: {fileID: 0}
   M1216: {fileID: 0}
   M8A1: {fileID: 0}
-  PDW: {fileID: 1441145854146756, guid: 0d331358db588e445b211dee1df0a163, type: 2}
+  PDW: {fileID: 133551, guid: 3e0579c288270ff5b0584f937e000316, type: 2}
   QBBLSW: {fileID: 0}
   Skorpion: {fileID: 0}
   SVUAS: {fileID: 0}
@@ -408,29 +408,29 @@ MonoBehaviour:
   PDWCoreAnims:
     PositionOffset: {x: 0, y: 0, z: 0}
     RotationOffset: {x: 1.6, y: 0.03, z: 0}
-    HipsIdle: {fileID: 7400000, guid: 5620cf1373e26314ea4dbecb3d1de68f, type: 2}
-    SightsIdle: {fileID: 7400000, guid: 8881ca569c411794b8f5f2096ca9c542, type: 2}
-    TakeOut: {fileID: 7400000, guid: 4d1c8c19aaab29c4588ec6e42bfce221, type: 2}
-    PutAway: {fileID: 7400000, guid: 33314ed117cdd5847a801cc56fdc6531, type: 2}
-    Move: {fileID: 7400000, guid: 40cd7ce1104fa114e8394b231eb0fc90, type: 2}
-    HipsToSights: {fileID: 7400000, guid: d34b294ce55d07140a10151d19fd5f2c, type: 2}
+    HipsIdle: {fileID: 7400000, guid: ffc1089eff53b10985138a762d9464eb, type: 2}
+    SightsIdle: {fileID: 7400000, guid: 79a0d6531d84fe32d3472cf1e809561e, type: 2}
+    TakeOut: {fileID: 7400000, guid: 997d8f7f1b69be366d4b63378aed517d, type: 2}
+    PutAway: {fileID: 7400000, guid: 1c261a5b60ad24091eb95f049360b9bc, type: 2}
+    Move: {fileID: 7400000, guid: 5e2818ae54f5bf377b53d60fcd372829, type: 2}
+    HipsToSights: {fileID: 7400000, guid: 3189080e48a58be024853207e459e794, type: 2}
     HipsLook:
-      Up: {fileID: 7400000, guid: 5ea8d4f861cc8c04ebccc26f6013c2f6, type: 2}
-      Down: {fileID: 7400000, guid: fa1b04060b05e574582464ec1a77dc63, type: 2}
-      Left: {fileID: 7400000, guid: b39400f6bf74d32449d5f3127c51625f, type: 2}
-      Right: {fileID: 7400000, guid: 1051b1a73649c2944968b4dbfc11e59c, type: 2}
+      Up: {fileID: 7400000, guid: 9916febb5b3cba67d9143f6e071fdfcf, type: 2}
+      Down: {fileID: 7400000, guid: c432a681422c022bf51b655675ace623, type: 2}
+      Left: {fileID: 7400000, guid: fdfc1e6b28b533f1d846dc09d5d8568e, type: 2}
+      Right: {fileID: 7400000, guid: 2bba86294f0c15c2aa40acb2ae33a838, type: 2}
     SightsLook:
-      Up: {fileID: 7400000, guid: 34ab70c652f90ad4ead674d64f5cafc4, type: 2}
-      Down: {fileID: 7400000, guid: a61bbf43636873e408f985df91da3d41, type: 2}
-      Left: {fileID: 7400000, guid: 9474a945a313b0243aab8c032a3f12d2, type: 2}
-      Right: {fileID: 7400000, guid: 2c43dd99d235be946a9fa14f662c4744, type: 2}
+      Up: {fileID: 7400000, guid: 0138085663aaf7bb6ea47d70e0190118, type: 2}
+      Down: {fileID: 7400000, guid: 8ad8cc17d91b6d160cb532f7bebb9a16, type: 2}
+      Left: {fileID: 7400000, guid: e92e75744c829bf2723dec3ee1c1df41, type: 2}
+      Right: {fileID: 7400000, guid: 15c01d29adcbd90af7e75420a0eb6e17, type: 2}
   PDWSpecificAnims:
-    HipsFire: {fileID: 7400000, guid: 39a181512e8194e42bd5f4ceeb9e86a5, type: 2}
-    SightsFire: {fileID: 7400000, guid: f66f13c2c7bd518458e3b91fb499a8df, type: 2}
-    ReloadEmpty: {fileID: 7400000, guid: bec9aeae53de1734da95393fd390ea34, type: 2}
-    ReloadTactical: {fileID: 7400000, guid: a76949a95fb25984dbe6794b2e3835a6, type: 2}
-    ReloadEmptyEvents: {fileID: 11400000, guid: c0304578fef3f7c449ce7e0e03e340a9, type: 2}
-    ReloadTacticalEvents: {fileID: 11400000, guid: ba3a012f6d9aa974c9d7d4d84482dc31, type: 2}
+    HipsFire: {fileID: 7400000, guid: 23fe97935417d994c8ab5d7328d32a20, type: 2}
+    SightsFire: {fileID: 7400000, guid: 34710c2f61e148a78ce2c8e6149d5cd5, type: 2}
+    ReloadEmpty: {fileID: 7400000, guid: 2df064ea9dbfcee8e1ffc5665a626f95, type: 2}
+    ReloadTactical: {fileID: 7400000, guid: 1fbbe58d99f6a953cdd47def1e99e2f6, type: 2}
+    ReloadEmptyEvents: {fileID: 11400000, guid: f18559323132df8919b85327032265e4, type: 2}
+    ReloadTacticalEvents: {fileID: 11400000, guid: 813f28875bd486cbc46ef6bec9cefc88, type: 2}
   QBBLSWCoreAnims:
     PositionOffset: {x: 0, y: 0, z: 0}
     RotationOffset: {x: 0, y: 0, z: 0}
@@ -562,7 +562,7 @@ MonoBehaviour:
     ReloadEmptyEvents: {fileID: 0}
     ReloadTacticalEvents: {fileID: 0}
   ThemedMaterials:
-  - BaseMaterial: {fileID: 2100000, guid: aa9ef66586144484f9f19536e7111bb2, type: 2}
+  - BaseMaterial: {fileID: 2100000, guid: f2796b9a8844dfa1df4d47afd843ad1a, type: 2}
     ThemedTextures:
     - Theme: Urban
       TextureForTheme: {fileID: 0}
@@ -572,36 +572,36 @@ MonoBehaviour:
       TextureForTheme: {fileID: 0}
     - Theme: Snow
       TextureForTheme: {fileID: 0}
-  - BaseMaterial: {fileID: 2100000, guid: e2fb9bd968c07a84db7588367969eae4, type: 2}
+  - BaseMaterial: {fileID: 2100000, guid: f481095dae49db5cc4b2c399f21ba9f5, type: 2}
     ThemedTextures:
     - Theme: Urban
-      TextureForTheme: {fileID: 2800000, guid: c1002c0fb8e520d4d963fd6b3ec0b366, type: 3}
+      TextureForTheme: {fileID: 2800000, guid: 5439d1fa0216711bda18cffd0c4282b4, type: 3}
     - Theme: Pakistan
-      TextureForTheme: {fileID: 2800000, guid: 036c3d8b3f3df024f85175f8833b095f, type: 3}
+      TextureForTheme: {fileID: 2800000, guid: e88d1427da60a88d69e3ff806d182b49, type: 3}
     - Theme: Afghanistan
-      TextureForTheme: {fileID: 2800000, guid: 036c3d8b3f3df024f85175f8833b095f, type: 3}
+      TextureForTheme: {fileID: 2800000, guid: e88d1427da60a88d69e3ff806d182b49, type: 3}
     - Theme: Snow
-      TextureForTheme: {fileID: 2800000, guid: ce21b25d84e0a014c9a6f4804f6dae10, type: 3}
-  - BaseMaterial: {fileID: 2100000, guid: 5e494f74720c0eb44b9b6fe68a589af1, type: 2}
+      TextureForTheme: {fileID: 2800000, guid: 2825eab884fbd756294b189f390846b6, type: 3}
+  - BaseMaterial: {fileID: 2100000, guid: e8e59fcea6e02c02c93c1bfefa4a7b95, type: 2}
     ThemedTextures:
     - Theme: Urban
-      TextureForTheme: {fileID: 2800000, guid: c1002c0fb8e520d4d963fd6b3ec0b366, type: 3}
+      TextureForTheme: {fileID: 2800000, guid: 5439d1fa0216711bda18cffd0c4282b4, type: 3}
     - Theme: Pakistan
-      TextureForTheme: {fileID: 2800000, guid: 036c3d8b3f3df024f85175f8833b095f, type: 3}
+      TextureForTheme: {fileID: 2800000, guid: e88d1427da60a88d69e3ff806d182b49, type: 3}
     - Theme: Afghanistan
-      TextureForTheme: {fileID: 2800000, guid: 036c3d8b3f3df024f85175f8833b095f, type: 3}
+      TextureForTheme: {fileID: 2800000, guid: e88d1427da60a88d69e3ff806d182b49, type: 3}
     - Theme: Snow
-      TextureForTheme: {fileID: 2800000, guid: ce21b25d84e0a014c9a6f4804f6dae10, type: 3}
-  - BaseMaterial: {fileID: 2100000, guid: d028534c86114c44bb5451917afa4ebf, type: 2}
+      TextureForTheme: {fileID: 2800000, guid: 2825eab884fbd756294b189f390846b6, type: 3}
+  - BaseMaterial: {fileID: 2100000, guid: 96c3bbdc04e0489a999c2a64d5ddf513, type: 2}
     ThemedTextures:
     - Theme: Urban
-      TextureForTheme: {fileID: 2800000, guid: c1002c0fb8e520d4d963fd6b3ec0b366, type: 3}
+      TextureForTheme: {fileID: 2800000, guid: 5439d1fa0216711bda18cffd0c4282b4, type: 3}
     - Theme: Pakistan
-      TextureForTheme: {fileID: 2800000, guid: 036c3d8b3f3df024f85175f8833b095f, type: 3}
+      TextureForTheme: {fileID: 2800000, guid: e88d1427da60a88d69e3ff806d182b49, type: 3}
     - Theme: Afghanistan
-      TextureForTheme: {fileID: 2800000, guid: 036c3d8b3f3df024f85175f8833b095f, type: 3}
+      TextureForTheme: {fileID: 2800000, guid: e88d1427da60a88d69e3ff806d182b49, type: 3}
     - Theme: Snow
-      TextureForTheme: {fileID: 2800000, guid: ce21b25d84e0a014c9a6f4804f6dae10, type: 3}
+      TextureForTheme: {fileID: 2800000, guid: 2825eab884fbd756294b189f390846b6, type: 3}
   XPR50Scope: {fileID: 0}
   BallistaScope: {fileID: 0}
   SVUASScope: {fileID: 0}

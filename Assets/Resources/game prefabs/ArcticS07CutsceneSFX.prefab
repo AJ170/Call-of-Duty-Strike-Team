@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1182443468216883}
+  m_RootGameObject: {fileID: 116866}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1182443468216883
+--- !u!1 &116866
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4960643222241669}
-  - 114: {fileID: 114143753509323776}
+  - 4: {fileID: 410806}
+  - 114: {fileID: 11484666}
   m_Layer: 0
   m_Name: ArcticS07CutsceneSFX
   m_TagString: Untagged
@@ -28,23 +28,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4960643222241669
+--- !u!4 &410806
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1182443468216883}
+  m_GameObject: {fileID: 116866}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!114 &114143753509323776
+--- !u!114 &11484666
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1182443468216883}
+  m_GameObject: {fileID: 116866}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6dcd6fa91f293c97d46264507491c423, type: 3}
@@ -53,7 +53,7 @@ MonoBehaviour:
   S_ARC_S07_DIALOGUE_03:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: e85354a189938f24a92f911098984133, type: 3}
+    - {fileID: 8300000, guid: 125ceeef6206d6dc5a148ae3f4b1a3c0, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -77,7 +77,7 @@ MonoBehaviour:
   S_ARC_S07_DIALOGUE_04:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 2ffa53711ef2a6944a6de45bcccc76b1, type: 3}
+    - {fileID: 8300000, guid: 8018a522378c6a1aebbd98b1793e2420, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -101,7 +101,7 @@ MonoBehaviour:
   S_ARC_S07_DIALOGUE_05:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 988836ccba6519c4fa4cf29b970921b9, type: 3}
+    - {fileID: 8300000, guid: d7174a3991c543592722854bd079ba8a, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -125,7 +125,7 @@ MonoBehaviour:
   S_ARC_S07_DIALOGUE_06:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: d694c17a0f3540241adb7eed94171625, type: 3}
+    - {fileID: 8300000, guid: 3346aef01294dbd28b5ba4589646b812, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -149,7 +149,7 @@ MonoBehaviour:
   S_ARC_S07_DIALOGUE_07:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: d36e80527286dba40a7b06992ceeadba, type: 3}
+    - {fileID: 8300000, guid: b52bf1887844489683d0d7dfd0ea443d, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -173,7 +173,7 @@ MonoBehaviour:
   S_ARC_S07_DIALOGUE_08:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: a105c3254ffdb2742881670fdfdc440b, type: 3}
+    - {fileID: 8300000, guid: 578aed472a575f6645e461bf90108974, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -197,7 +197,7 @@ MonoBehaviour:
   S_ARC_S07_DIALOGUE_09:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: bb03af3107f7e8c4da0f2fa0457f74d8, type: 3}
+    - {fileID: 8300000, guid: e1509ccbbcc8e4e88cd8fdef26c92d2c, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -221,7 +221,7 @@ MonoBehaviour:
   S_ARC_S07_DIALOGUE_03a:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 3627b824e1eb05f4995dcee89a68e169, type: 3}
+    - {fileID: 8300000, guid: d9b902a6f538073d9556e7cc32197d21, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -245,7 +245,7 @@ MonoBehaviour:
   S_ARC_S07_DIALOGUE_01:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: e5f5c5858fa40194795f790fcfa5d2d8, type: 3}
+    - {fileID: 8300000, guid: aadb4973d0b0bb0c2602e67fd579c010, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -269,7 +269,7 @@ MonoBehaviour:
   S_ARC_S07_DIALOGUE_02:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 6600cc93eb98fa54b913e3a8fb07305f, type: 3}
+    - {fileID: 8300000, guid: d30c2bd9c0bc69bfb85f8278a354e1ea, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 public class NavPortalTest : MonoBehaviour
 {
@@ -10,19 +11,19 @@ public class NavPortalTest : MonoBehaviour
 
 	private void Update()
 	{
-		UnityEngine.AI.NavMeshAgent component = GetComponent<UnityEngine.AI.NavMeshAgent>();
+		NavMeshAgent component = GetComponent<NavMeshAgent>();
 		component.destination = Target.transform.position;
 		if (Time.timeSinceLevelLoad > 5f)
 		{
-			component.walkableMask |= 1 << NavMeshUtils.GetNavMeshLayerFromName("Portal1");
+			component.walkableMask |= 1 << NavMesh.GetNavMeshLayerFromName("Portal1");
 		}
 		if (Time.timeSinceLevelLoad > 10f)
 		{
-			component.walkableMask |= 1 << NavMeshUtils.GetNavMeshLayerFromName("Portal2");
+			component.walkableMask |= 1 << NavMesh.GetNavMeshLayerFromName("Portal2");
 		}
 		if (Time.timeSinceLevelLoad > 15f)
 		{
-			component.walkableMask |= 1 << NavMeshUtils.GetNavMeshLayerFromName("Portal3");
+			component.walkableMask |= 1 << NavMesh.GetNavMeshLayerFromName("Portal3");
 		}
 	}
 }

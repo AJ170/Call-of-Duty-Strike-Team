@@ -7,7 +7,7 @@ Material:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: an94_c
-  m_Shader: {fileID: 4800000, guid: ae8aac76bc3223f419b2dcaa39d2de53, type: 3}
+  m_Shader: {fileID: 4800000, guid: f18e656c3256aa5a0a403725044bb458, type: 3}
   m_ShaderKeywords: []
   m_CustomRenderQueue: -1
   m_SavedProperties:
@@ -16,13 +16,19 @@ Material:
     - first:
         name: _MainTex
       second:
-        m_Texture: {fileID: 2800000, guid: b0ffe52d7e22172468f7b9035d89ced8, type: 3}
+        m_Texture: {fileID: 2800000, guid: 08f191f42a9b9adf89ae4f76865b8ac5, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - first:
+        name: _BumpMap
+      second:
+        m_Texture: {fileID: 2800000, guid: 5de29c9098b41527e82ccc90ea8d88b6, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - first:
         name: _SpecMap
       second:
-        m_Texture: {fileID: 2800000, guid: ffc4a63b5f4bf5542ba1d35bf61cac13, type: 3}
+        m_Texture: {fileID: 2800000, guid: b2ab0725f5f8e880d3cd605ec1ac7b6c, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Floats:
@@ -31,7 +37,7 @@ Material:
       second: 13
     - first:
         name: _Reflectivity
-      second: 0.2
+      second: 0.19999999
     m_Colors:
     - first:
         name: _Color

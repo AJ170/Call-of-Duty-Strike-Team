@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class GameplayController : NanniedBehaviour
 {
@@ -571,7 +572,7 @@ public class GameplayController : NanniedBehaviour
 
 	public bool AnySelectedAllowedCMOptionAndCanReach(ContextMenuOptionType cmOptionType, Actor target)
 	{
-		UnityEngine.AI.NavMeshPath navMeshPath = new UnityEngine.AI.NavMeshPath();
+		NavMeshPath navMeshPath = new NavMeshPath();
 		foreach (Actor item in mSelected)
 		{
 			if (cmOptionType == ContextMenuOptionType.HideBody)
@@ -583,7 +584,7 @@ public class GameplayController : NanniedBehaviour
 			{
 				return false;
 			}
-			if (item.realCharacter.Carried == null && (item.realCharacter.CMRules & cmOptionType) != 0 && UnityEngine.AI.NavMesh.CalculatePath(item.GetPosition(), target.GetPosition(), item.navAgent.walkableMask, navMeshPath) && navMeshPath.status == UnityEngine.AI.NavMeshPathStatus.PathComplete)
+			if (item.realCharacter.Carried == null && (item.realCharacter.CMRules & cmOptionType) != 0 && NavMesh.CalculatePath(item.GetPosition(), target.GetPosition(), item.navAgent.walkableMask, navMeshPath) && navMeshPath.status == NavMeshPathStatus.PathComplete)
 			{
 				return true;
 			}
@@ -1610,8 +1611,8 @@ public class GameplayController : NanniedBehaviour
 		{
 			return false;
 		}
-		UnityEngine.AI.NavMeshPath navMeshPath = new UnityEngine.AI.NavMeshPath();
-		if (WorldHelper.CalculatePath_AvoidingMantlesWhenCarrying(selected, destination, navMeshPath) && navMeshPath.status == UnityEngine.AI.NavMeshPathStatus.PathComplete)
+		NavMeshPath navMeshPath = new NavMeshPath();
+		if (WorldHelper.CalculatePath_AvoidingMantlesWhenCarrying(selected, destination, navMeshPath) && navMeshPath.status == NavMeshPathStatus.PathComplete)
 		{
 			return true;
 		}

@@ -26,153 +26,57 @@ AnimationClip:
         tangentMode: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
-    path: Node_Bin_Enter
+    path: Node_DeathFront_Start
   - curve:
       serializedVersion: 2
       m_Curve:
       - time: 0
-        value: {x: -9.4156974E-08, y: 0.7071068, z: 0.7071068, w: 9.4156974E-08}
+        value: {x: -0.03642563, y: 0.706168, z: 0.706168, w: 0.03642563}
         inSlope: {x: 0, y: 0, z: 0, w: 0}
         outSlope: {x: 0, y: 0, z: 0, w: 0}
         tangentMode: 0
       - time: 0.033333335
-        value: {x: -9.4156974E-08, y: 0.7071068, z: 0.7071068, w: 9.4156974E-08}
+        value: {x: -0.03642563, y: 0.706168, z: 0.706168, w: 0.03642563}
         inSlope: {x: 0, y: 0, z: 0, w: 0}
         outSlope: {x: 0, y: 0, z: 0, w: 0}
         tangentMode: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
-    path: Node_Bin_Int
-  - curve:
-      serializedVersion: 2
-      m_Curve:
-      - time: 0
-        value: {x: 0.0061705927, y: 0.7070799, z: 0.7070799, w: -0.0061705927}
-        inSlope: {x: 0, y: 0, z: 0, w: 0}
-        outSlope: {x: 0, y: 0, z: 0, w: 0}
-        tangentMode: 0
-      - time: 0.033333335
-        value: {x: 0.0061705927, y: 0.7070799, z: 0.7070799, w: -0.0061705927}
-        inSlope: {x: 0, y: 0, z: 0, w: 0}
-        outSlope: {x: 0, y: 0, z: 0, w: 0}
-        tangentMode: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-    path: Node_Bin_Exit_FaceBin
-  - curve:
-      serializedVersion: 2
-      m_Curve:
-      - time: 0
-        value: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
-        inSlope: {x: 0, y: 0, z: 0, w: 0}
-        outSlope: {x: 0, y: 0, z: 0, w: 0}
-        tangentMode: 0
-      - time: 0.033333335
-        value: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
-        inSlope: {x: 0, y: 0, z: 0, w: 0}
-        outSlope: {x: 0, y: 0, z: 0, w: 0}
-        tangentMode: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-    path: Node_Bin_Pos
-  - curve:
-      serializedVersion: 2
-      m_Curve:
-      - time: 0
-        value: {x: -0.70710677, y: -5.0091505E-05, z: -5.0091505E-05, w: 0.70710677}
-        inSlope: {x: 0, y: 0, z: 0, w: 0}
-        outSlope: {x: 0, y: 0, z: 0, w: 0}
-        tangentMode: 0
-      - time: 0.033333335
-        value: {x: -0.70710677, y: -5.0091505E-05, z: -5.0091505E-05, w: 0.70710677}
-        inSlope: {x: 0, y: 0, z: 0, w: 0}
-        outSlope: {x: 0, y: 0, z: 0, w: 0}
-        tangentMode: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-    path: Node_Bin_Exit_FaceAway
+    path: Node_DeathFront_End
   m_CompressedRotationCurves: []
   m_PositionCurves:
   - curve:
       serializedVersion: 2
       m_Curve:
       - time: 0
-        value: {x: 0.00010228157, y: 0, z: -0.55477107}
-        inSlope: {x: 1.6940658E-18, y: -0, z: -1.0408341E-14}
-        outSlope: {x: 1.6940658E-18, y: -0, z: -1.0408341E-14}
+        value: {x: 0.00093635917, y: 0, z: -0.0019472241}
+        inSlope: {x: 1.1616452E-17, y: -0, z: -2.3232904E-17}
+        outSlope: {x: 1.1616452E-17, y: -0, z: -2.3232904E-17}
         tangentMode: 0
       - time: 0.033333335
-        value: {x: 0.00010228157, y: 0, z: -0.55477107}
-        inSlope: {x: 7.2602826E-19, y: -0, z: -4.4607178E-15}
-        outSlope: {x: 7.2602826E-19, y: -0, z: -4.4607178E-15}
+        value: {x: 0.00093635917, y: 0, z: -0.0019472241}
+        inSlope: {x: 2.7105053E-17, y: -0, z: -5.4210105E-17}
+        outSlope: {x: 2.7105053E-17, y: -0, z: -5.4210105E-17}
         tangentMode: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
-    path: Node_Bin_Enter
+    path: Node_DeathFront_Start
   - curve:
       serializedVersion: 2
       m_Curve:
       - time: 0
-        value: {x: -0.08199948, y: 0.061332554, z: 0.77785504}
-        inSlope: {x: -8.673617E-16, y: -0, z: 6.9388935E-15}
-        outSlope: {x: -8.673617E-16, y: -0, z: 6.9388935E-15}
+        value: {x: 0.26442277, y: 0.00017334614, z: -0.12491138}
+        inSlope: {x: 1.7347234E-15, y: 5.0821977E-18, z: -1.7347234E-15}
+        outSlope: {x: 1.7347234E-15, y: 5.0821977E-18, z: -1.7347234E-15}
         tangentMode: 0
       - time: 0.033333335
-        value: {x: -0.08199948, y: 0.061332554, z: 0.77785504}
-        inSlope: {x: -3.7172647E-16, y: -0, z: 2.9738118E-15}
-        outSlope: {x: -3.7172647E-16, y: -0, z: 2.9738118E-15}
+        value: {x: 0.26442277, y: 0.00017334614, z: -0.12491138}
+        inSlope: {x: 7.4345294E-16, y: 2.1780848E-18, z: -7.4345294E-16}
+        outSlope: {x: 7.4345294E-16, y: 2.1780848E-18, z: -7.4345294E-16}
         tangentMode: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
-    path: Node_Bin_Int
-  - curve:
-      serializedVersion: 2
-      m_Curve:
-      - time: 0
-        value: {x: 0.0008009374, y: 0.00017334614, z: -0.5545839}
-        inSlope: {x: 2.032879E-17, y: 5.0821977E-18, z: -6.9388935E-15}
-        outSlope: {x: 2.032879E-17, y: 5.0821977E-18, z: -6.9388935E-15}
-        tangentMode: 0
-      - time: 0.033333335
-        value: {x: 0.0008009374, y: 0.00017334614, z: -0.5545839}
-        inSlope: {x: 8.712339E-18, y: 2.1780848E-18, z: -2.9738118E-15}
-        outSlope: {x: 8.712339E-18, y: 2.1780848E-18, z: -2.9738118E-15}
-        tangentMode: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-    path: Node_Bin_Exit_FaceBin
-  - curve:
-      serializedVersion: 2
-      m_Curve:
-      - time: 0
-        value: {x: 0.00010228157, y: 0, z: 0.0049502254}
-        inSlope: {x: 1.6940658E-18, y: -0, z: 1.0842021E-16}
-        outSlope: {x: 1.6940658E-18, y: -0, z: 1.0842021E-16}
-        tangentMode: 0
-      - time: 0.033333335
-        value: {x: 0.00010228157, y: 0, z: 0.0049502254}
-        inSlope: {x: 7.2602826E-19, y: -0, z: 4.646581E-17}
-        outSlope: {x: 7.2602826E-19, y: -0, z: 4.646581E-17}
-        tangentMode: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-    path: Node_Bin_Pos
-  - curve:
-      serializedVersion: 2
-      m_Curve:
-      - time: 0
-        value: {x: 0.0008009374, y: 0.002199769, z: -0.5545839}
-        inSlope: {x: 2.032879E-17, y: 2.7105053E-17, z: -6.9388935E-15}
-        outSlope: {x: 2.032879E-17, y: 2.7105053E-17, z: -6.9388935E-15}
-        tangentMode: 0
-      - time: 0.033333335
-        value: {x: 0.0008009374, y: 0.002199769, z: -0.5545839}
-        inSlope: {x: 8.712339E-18, y: 1.1616452E-17, z: -2.9738118E-15}
-        outSlope: {x: 8.712339E-18, y: 1.1616452E-17, z: -2.9738118E-15}
-        tangentMode: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-    path: Node_Bin_Exit_FaceAway
+    path: Node_DeathFront_End
   m_ScaleCurves:
   - curve:
       serializedVersion: 2
@@ -189,23 +93,7 @@ AnimationClip:
         tangentMode: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
-    path: Node_Bin_Enter
-  - curve:
-      serializedVersion: 2
-      m_Curve:
-      - time: 0
-        value: {x: 0.38659295, y: 0.38659295, z: 0.38659295}
-        inSlope: {x: 0, y: 0, z: 0}
-        outSlope: {x: 0, y: 0, z: 0}
-        tangentMode: 0
-      - time: 0.033333335
-        value: {x: 0.38659295, y: 0.38659295, z: 0.38659295}
-        inSlope: {x: 0, y: 0, z: 0}
-        outSlope: {x: 0, y: 0, z: 0}
-        tangentMode: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-    path: Node_Bin_Int
+    path: Node_DeathFront_Start
   - curve:
       serializedVersion: 2
       m_Curve:
@@ -221,46 +109,14 @@ AnimationClip:
         tangentMode: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
-    path: Node_Bin_Exit_FaceBin
-  - curve:
-      serializedVersion: 2
-      m_Curve:
-      - time: 0
-        value: {x: 0.39396062, y: 0.39396062, z: 0.39396062}
-        inSlope: {x: 0, y: 0, z: 0}
-        outSlope: {x: 0, y: 0, z: 0}
-        tangentMode: 0
-      - time: 0.033333335
-        value: {x: 0.39396062, y: 0.39396062, z: 0.39396062}
-        inSlope: {x: 0, y: 0, z: 0}
-        outSlope: {x: 0, y: 0, z: 0}
-        tangentMode: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-    path: Node_Bin_Pos
-  - curve:
-      serializedVersion: 2
-      m_Curve:
-      - time: 0
-        value: {x: 0.36348107, y: 0.36348107, z: 0.36348107}
-        inSlope: {x: 0, y: 0, z: 0}
-        outSlope: {x: 0, y: 0, z: 0}
-        tangentMode: 0
-      - time: 0.033333335
-        value: {x: 0.36348107, y: 0.36348107, z: 0.36348107}
-        inSlope: {x: 0, y: 0, z: 0}
-        outSlope: {x: 0, y: 0, z: 0}
-        tangentMode: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-    path: Node_Bin_Exit_FaceAway
+    path: Node_DeathFront_End
   m_FloatCurves: []
   m_PPtrCurves: []
   m_SampleRate: 30
   m_WrapMode: 0
   m_Bounds:
-    m_Center: {x: -0.039688006, y: 0.030666275, z: 0.11020374}
-    m_Extent: {x: 0.17460571, y: 0.030666294, z: 0.8080907}
+    m_Center: {x: 0.12034136, y: 8.667207E-05, z: -0.060248464}
+    m_Extent: {x: 0.25422043, y: 8.668913E-05, z: 0.20141712}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_StartTime: 0

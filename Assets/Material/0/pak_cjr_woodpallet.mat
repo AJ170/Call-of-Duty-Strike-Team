@@ -7,7 +7,7 @@ Material:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: pak_cjr_woodpallet
-  m_Shader: {fileID: 4800000, guid: a901e4dda825c654784a73e52641364f, type: 3}
+  m_Shader: {fileID: 4800000, guid: d6e5635cfb05b49b82e4fa72053c28e4, type: 3}
   m_ShaderKeywords: []
   m_CustomRenderQueue: -1
   m_SavedProperties:
@@ -16,19 +16,10 @@ Material:
     - first:
         name: _MainTex
       second:
-        m_Texture: {fileID: 2800000, guid: 53033bcf2d801af41be714189dbc838a, type: 3}
+        m_Texture: {fileID: 2800000, guid: fe48dfa2b9a2eea185376f08cbd87bb0, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    - first:
-        name: _SpecMap
-      second:
-        m_Texture: {fileID: 2800000, guid: 349b52c349353c640a1b9e6529bed948, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    m_Floats:
-    - first:
-        name: _SpecPower
-      second: 10
+    m_Floats: {}
     m_Colors:
     - first:
         name: _Color

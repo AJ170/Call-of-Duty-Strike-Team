@@ -6,7 +6,7 @@ Properties {
  _Shininess ("Shininess", Range(0.1,1)) = 0.7
  _MainTex ("Base (RGB) Trans (A)", 2D) = "white" {}
 }
-SubShader {
+SubShader { 
  Tags { "QUEUE"="Transparent" "IGNOREPROJECTOR"="True" "RenderType"="Transparent" }
  Pass {
   Tags { "QUEUE"="Transparent" "IGNOREPROJECTOR"="True" "RenderType"="Transparent" }

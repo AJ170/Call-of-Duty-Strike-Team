@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1283021829514678}
+  m_RootGameObject: {fileID: 130721}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1283021829514678
+--- !u!1 &130721
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4746585808811503}
-  - 114: {fileID: 114274371182357885}
+  - 4: {fileID: 484334}
+  - 114: {fileID: 11492666}
   m_Layer: 0
   m_Name: AmmoDropManager
   m_TagString: Untagged
@@ -28,23 +28,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4746585808811503
+--- !u!4 &484334
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1283021829514678}
+  m_GameObject: {fileID: 130721}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -75.28598, y: 40.50839, z: -77.38462}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!114 &114274371182357885
+--- !u!114 &11492666
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1283021829514678}
+  m_GameObject: {fileID: 130721}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db872b4f121a7172f49412b64168517a, type: 3}

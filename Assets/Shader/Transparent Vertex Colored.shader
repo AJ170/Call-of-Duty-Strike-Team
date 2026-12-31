@@ -4,7 +4,7 @@ Properties {
  _Emission ("Emmisive Color", Color) = (0,0,0,0)
  _MainTex ("Base (RGB) Trans (A)", 2D) = "white" {}
 }
-SubShader {
+SubShader { 
  Tags { "QUEUE"="Transparent" "IGNOREPROJECTOR"="True" "RenderType"="Transparent" }
  Pass {
   Tags { "QUEUE"="Transparent" "IGNOREPROJECTOR"="True" "RenderType"="Transparent" }

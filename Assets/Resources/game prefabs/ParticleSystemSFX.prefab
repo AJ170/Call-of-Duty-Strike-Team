@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1058505464203031}
+  m_RootGameObject: {fileID: 161766}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1058505464203031
+--- !u!1 &161766
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4215745947455829}
-  - 114: {fileID: 114837078801020627}
+  - 4: {fileID: 493027}
+  - 114: {fileID: 11468945}
   m_Layer: 0
   m_Name: ParticleSystemSFX
   m_TagString: Untagged
@@ -28,23 +28,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4215745947455829
+--- !u!4 &493027
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1058505464203031}
+  m_GameObject: {fileID: 161766}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!114 &114837078801020627
+--- !u!114 &11468945
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1058505464203031}
+  m_GameObject: {fileID: 161766}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b4cb7909b968260721e5657e39bd8251, type: 3}
@@ -53,7 +53,7 @@ MonoBehaviour:
   ElectricSpark:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 6f77f0548a95af844b117cef2ff03cd3, type: 3}
+    - {fileID: 8300000, guid: ab61bb45133a93a81a57dad022e2b219, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0

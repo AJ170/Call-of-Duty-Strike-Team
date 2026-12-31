@@ -70,27 +70,27 @@ public class FakeGunman : MonoBehaviour
 		mMuzzleLocator = mModel.transform.FindInHierarchy(MuzzleLocatorName);
 		if (CoverIdleAnimation != null)
 		{
-			mCoverIdleState = mModel.GetComponent<Animation>().AddClipSafe(CoverIdleAnimation, CoverIdleAnimation.name);
+			mCoverIdleState = AnimationExtensions.AddClipSafe(mModel.GetComponent<Animation>(), CoverIdleAnimation, CoverIdleAnimation.name);
 		}
 		if (CoverToAimingAnimation != null)
 		{
-			mCoverToAimingState = mModel.GetComponent<Animation>().AddClipSafe(CoverToAimingAnimation, CoverToAimingAnimation.name);
+			mCoverToAimingState = AnimationExtensions.AddClipSafe(mModel.GetComponent<Animation>(), CoverToAimingAnimation, CoverToAimingAnimation.name);
 		}
 		if (FiringAnimation != null)
 		{
-			mFiringState = mModel.GetComponent<Animation>().AddClipSafe(FiringAnimation, FiringAnimation.name);
+			mFiringState = AnimationExtensions.AddClipSafe(mModel.GetComponent<Animation>(), FiringAnimation, FiringAnimation.name);
 		}
 		if (AimingToCoverAnimation != null)
 		{
-			mAimingToCoverState = mModel.GetComponent<Animation>().AddClipSafe(AimingToCoverAnimation, AimingToCoverAnimation.name);
+			mAimingToCoverState = AnimationExtensions.AddClipSafe(mModel.GetComponent<Animation>(), AimingToCoverAnimation, AimingToCoverAnimation.name);
 		}
 		if (AimingHitToCoverAnimation != null)
 		{
-			mAimingHitToCoverState = mModel.GetComponent<Animation>().AddClipSafe(AimingHitToCoverAnimation, AimingHitToCoverAnimation.name);
+			mAimingHitToCoverState = AnimationExtensions.AddClipSafe(mModel.GetComponent<Animation>(), AimingHitToCoverAnimation, AimingHitToCoverAnimation.name);
 		}
 		if (DeathAnimation != null)
 		{
-			mDeathState = mModel.GetComponent<Animation>().AddClipSafe(DeathAnimation, DeathAnimation.name);
+			mDeathState = AnimationExtensions.AddClipSafe(mModel.GetComponent<Animation>(), DeathAnimation, DeathAnimation.name);
 		}
 		if (LightmapSettings.lightProbes != null)
 		{
@@ -99,7 +99,7 @@ public class FakeGunman : MonoBehaviour
 			{
 				float[] coefficients = new float[27];
 				Transform transform = mModel.transform.FindInHierarchy(ProbeAnchorName);
-				ProbeUtils.GetInterpolatedProbe(transform.position, componentsInChildren[0], coefficients);
+				LightmapSettings.lightProbes.GetInterpolatedLightProbe(transform.position, componentsInChildren[0], coefficients);
 				ProbeUtils.UpdateMaterials(coefficients, componentsInChildren);
 				mRenderers = componentsInChildren;
 			}

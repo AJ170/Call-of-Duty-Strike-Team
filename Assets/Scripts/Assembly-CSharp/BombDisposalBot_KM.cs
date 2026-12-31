@@ -1,9 +1,10 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class BombDisposalBot_KM : MonoBehaviour
 {
-	private UnityEngine.AI.NavMeshAgent agent;
+	private NavMeshAgent agent;
 
 	public GameObject Target;
 
@@ -25,7 +26,7 @@ public class BombDisposalBot_KM : MonoBehaviour
 
 	private void Start()
 	{
-		agent = GetComponent<UnityEngine.AI.NavMeshAgent>();
+		agent = GetComponent<NavMeshAgent>();
 		agent.SetDestination(Target.transform.position);
 		if (!(ProgressBlipRef != null))
 		{

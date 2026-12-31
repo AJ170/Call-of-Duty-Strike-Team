@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1511179937477196}
+  m_RootGameObject: {fileID: 150995}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1511179937477196
+--- !u!1 &150995
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4011580143127471}
-  - 114: {fileID: 114241232327681296}
+  - 4: {fileID: 430351}
+  - 114: {fileID: 11419811}
   m_Layer: 0
   m_Name: ArcticS01MidtroCutsceneSFX
   m_TagString: Untagged
@@ -28,23 +28,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4011580143127471
+--- !u!4 &430351
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1511179937477196}
+  m_GameObject: {fileID: 150995}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!114 &114241232327681296
+--- !u!114 &11419811
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1511179937477196}
+  m_GameObject: {fileID: 150995}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5abe5139255b10a621df03d1c06378f4, type: 3}
@@ -53,7 +53,7 @@ MonoBehaviour:
   S_ARC_MIDTRO_01:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 9a1a54c222f0a6840960f2aa6e6ab51c, type: 3}
+    - {fileID: 8300000, guid: 53dc4a95325d205fb3a155a8576e7e51, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -77,7 +77,7 @@ MonoBehaviour:
   S_ARC_MIDTRO_02:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 3e188f3a9335704408af75880cbcab07, type: 3}
+    - {fileID: 8300000, guid: 7d1303240700d1224d6804e3046c8af9, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -101,7 +101,7 @@ MonoBehaviour:
   S_ARC_MIDTRO_03:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 5c570410bb86a2046addad4f67f6c552, type: 3}
+    - {fileID: 8300000, guid: 28150fffeeb924d5e10f7f7c373afd1b, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -125,7 +125,7 @@ MonoBehaviour:
   S_PICKUP_ARC_MIDTRO_TACTICAL_01:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: f6aba01f220e9114e9d081c741538292, type: 3}
+    - {fileID: 8300000, guid: 034eb9ad37b3d2caeebc9a8c46391e7e, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -149,7 +149,7 @@ MonoBehaviour:
   S_PICKUP_ARC_MIDTRO_TACTICAL_02:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: ba3685a83127e4a4ca15d72c74d387d5, type: 3}
+    - {fileID: 8300000, guid: 0ccc6d66d2344e865e5e149a1dd67630, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -173,7 +173,7 @@ MonoBehaviour:
   S_PICKUP_ARC_MIDTRO_TACTICAL_03:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 5357e69be4f3a2e428599d449af84041, type: 3}
+    - {fileID: 8300000, guid: 3b2e45aaad86605d339a7f2908013764, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -197,7 +197,7 @@ MonoBehaviour:
   S_PICKUP_ARC_MIDTRO_TACTICAL_04:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 230692c6a3b03194a96401a7abadea1c, type: 3}
+    - {fileID: 8300000, guid: f8769d0fc7c297a4590e269425e20799, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -221,7 +221,7 @@ MonoBehaviour:
   S_PICKUP_ARC_MIDTRO_TACTICAL_05:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 8d72e2d1a8c41b9438d59d46923fc8c0, type: 3}
+    - {fileID: 8300000, guid: 988bae6cf96932e003861be57405f238, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0

@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1337553259106734}
+  m_RootGameObject: {fileID: 157033}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1337553259106734
+--- !u!1 &157033
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4915320416674442}
-  - 114: {fileID: 114444530056987372}
+  - 4: {fileID: 436314}
+  - 114: {fileID: 11418919}
   m_Layer: 0
   m_Name: KowloonS02CSEffectsSFX
   m_TagString: Untagged
@@ -28,23 +28,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4915320416674442
+--- !u!4 &436314
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1337553259106734}
+  m_GameObject: {fileID: 157033}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 274.93893, y: 0.37664592, z: -2.9802322E-08}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!114 &114444530056987372
+--- !u!114 &11418919
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1337553259106734}
+  m_GameObject: {fileID: 157033}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e246dc0cf72cb0ebd46caae42be7e053, type: 3}
@@ -53,7 +53,7 @@ MonoBehaviour:
   FSMetalLoopFastKoTwo:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: 05d436bf2dbe0fc46bbf35928da189ee, type: 3}
+    - {fileID: 8300000, guid: 2dd19121213ee9cc594a68525a432fef, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 1
@@ -77,7 +77,7 @@ MonoBehaviour:
   FSMetalLoopFast50cKoTwo:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: 05d436bf2dbe0fc46bbf35928da189ee, type: 3}
+    - {fileID: 8300000, guid: 2dd19121213ee9cc594a68525a432fef, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 1
@@ -101,7 +101,7 @@ MonoBehaviour:
   LandKoTwo:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: f28a37e55cbd0f3429362c966aba11ff, type: 3}
+    - {fileID: 8300000, guid: 4c07bf168d86170c2e34b765df6ccfaf, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -125,7 +125,7 @@ MonoBehaviour:
   ExplosionKoTwoMidtro:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: c51fc15f7dafaf542a55744ceca79ea4, type: 3}
+    - {fileID: 8300000, guid: 57bf9b2ccb8f6a68b1d906c0f3b1570f, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -149,7 +149,7 @@ MonoBehaviour:
   MasonryDebrisKoTwo:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: 5acaf0dcd604194428a4413463499caf, type: 3}
+    - {fileID: 8300000, guid: dced73a855195fee05504ac1fc1849f2, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -173,7 +173,7 @@ MonoBehaviour:
   UntieHands:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: 04c0d564259e9d54ab699049d7e1c8ba, type: 3}
+    - {fileID: 8300000, guid: 34e5f1fa12f3ba6578e4571b59017d65, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -197,7 +197,7 @@ MonoBehaviour:
   FSStoneLoopSlowKoTwo:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: 5ff28256f4c689e4caa4da0fce32f341, type: 3}
+    - {fileID: 8300000, guid: b3cf73065147eeb39bc6bf6aa0e7752e, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 1

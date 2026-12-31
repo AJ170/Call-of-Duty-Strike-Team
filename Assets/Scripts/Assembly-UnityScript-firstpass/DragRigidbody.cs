@@ -152,7 +152,7 @@ public class DragRigidbody : MonoBehaviour
 
 	public virtual Camera FindCamera()
 	{
-		return (!GetComponent<Camera>()) ? Camera.main : GetComponent<Camera>();
+		return (!this.GetComponent<Camera>()) ? Camera.main : this.GetComponent<Camera>();
 	}
 
 	public virtual void Main()

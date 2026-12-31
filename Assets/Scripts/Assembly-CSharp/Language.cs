@@ -27,10 +27,8 @@ public static class Language
 		LanguageCode code = LocalizationSettings.GetLanguageEnum(settings.defaultLangCode);
 		if (useSystemLanguagePerDefault)
 		{
-			//AndroidJavaObject androidJavaObject = new AndroidJavaClass("java/util/Locale").CallStatic<AndroidJavaObject>("getDefault", new object[0]);
-			//string langCode = androidJavaObject.Call<string>("getLanguage", new object[0]);
-			string langCode1 = Application.systemLanguage.ToString();
-            string langCode = langCode1.Substring(0, 2);
+			AndroidJavaObject androidJavaObject = new AndroidJavaClass("java/util/Locale").CallStatic<AndroidJavaObject>("getDefault", new object[0]);
+			string langCode = androidJavaObject.Call<string>("getLanguage", new object[0]);
 			LanguageCode languageEnum = LocalizationSettings.GetLanguageEnum(langCode);
 			if (languageEnum == LanguageCode.N)
 			{
@@ -152,22 +150,13 @@ public static class Language
 		return (TextAsset)Resources.Load("Languages/" + lang + "_" + sheetTitle, typeof(TextAsset)) != null;
 	}
 
-    private static string GetLanguageFileContents(string sheetTitle)
-    {
-        string fileName = string.Concat(currentLanguage, "_", sheetTitle);
-        if (!Application.isMobilePlatform)
-        {
-            TextAsset desktopSheet = Resources.Load<TextAsset>("Languages/PC/" + fileName);
-            if (desktopSheet != null)
-            {
-                return desktopSheet.text;
-            }
-        }
-        TextAsset textAsset = Resources.Load<TextAsset>("Languages/" + fileName);
-        return textAsset.text;
-    }
+	private static string GetLanguageFileContents(string sheetTitle)
+	{
+		TextAsset textAsset = (TextAsset)Resources.Load(string.Concat("Languages/", currentLanguage, "_", sheetTitle), typeof(TextAsset));
+		return textAsset.text;
+	}
 
-    public static LanguageCode CurrentLanguage()
+	public static LanguageCode CurrentLanguage()
 	{
 		return currentLanguage;
 	}

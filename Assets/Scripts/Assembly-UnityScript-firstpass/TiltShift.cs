@@ -73,7 +73,7 @@ public class TiltShift : PostEffectsBase
 		renderTextureDivider = ((renderTextureDivider <= 4) ? renderTextureDivider : 4);
 		blurIterations = ((blurIterations >= 1) ? blurIterations : 0);
 		blurIterations = ((blurIterations <= 4) ? blurIterations : 4);
-		float num3 = (distance01 = GetComponent<Camera>().WorldToViewportPoint(focalPoint * GetComponent<Camera>().transform.forward + GetComponent<Camera>().transform.position).z / GetComponent<Camera>().farClipPlane);
+		float num3 = (distance01 = this.GetComponent<Camera>().WorldToViewportPoint(focalPoint * this.GetComponent<Camera>().transform.forward + this.GetComponent<Camera>().transform.position).z / this.GetComponent<Camera>().farClipPlane);
 		start01 = 0f;
 		end01 = 1f;
 		start01 = Mathf.Min(num3 - float.Epsilon, start01);

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class TaskCarry : Task
 {
@@ -316,7 +317,7 @@ public class TaskCarry : Task
 			mDropOffContainer = null;
 		}
 		mState = State.MovingToFloorDropOffPosition;
-		UnityEngine.AI.NavMeshPath navMeshPath = new UnityEngine.AI.NavMeshPath();
+		NavMeshPath navMeshPath = new NavMeshPath();
 		if (!WorldHelper.CalculatePath_AvoidingMantlesWhenCarrying(mActor, pos, navMeshPath))
 		{
 			return;

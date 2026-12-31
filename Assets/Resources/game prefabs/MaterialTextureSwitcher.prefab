@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1273610056084505}
+  m_RootGameObject: {fileID: 155137}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1273610056084505
+--- !u!1 &155137
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4970500414165298}
-  - 114: {fileID: 114071961772868568}
+  - 4: {fileID: 434217}
+  - 114: {fileID: 11449233}
   m_Layer: 0
   m_Name: MaterialTextureSwitcher
   m_TagString: Untagged
@@ -28,30 +28,30 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4970500414165298
+--- !u!4 &434217
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1273610056084505}
+  m_GameObject: {fileID: 155137}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!114 &114071961772868568
+--- !u!114 &11449233
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1273610056084505}
+  m_GameObject: {fileID: 155137}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 44fb452d1b107b1ff6237b50ce4c79a9, type: 3}
   m_Name:
   m_EditorClassIdentifier:
   MaterialData:
-  - Mat: {fileID: 2100000, guid: ca6d99fef4c70174dab32ef83e5fb76c, type: 2}
+  - Mat: {fileID: 2100000, guid: 0bb3454cd0ad9a9979b412e323cf3ec4, type: 2}
     x1Texture: LoadoutMenu
     x2Texture: LoadoutMenu_@x2
     rgbTexture: LoadoutMenu_rgb
@@ -60,7 +60,7 @@ MonoBehaviour:
     Alpha: LoadoutMenu
     Availability: 1
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: 2f950a958239dd94d8a583eed0d63697, type: 2}
+  - Mat: {fileID: 2100000, guid: 1eedd406839905eaaa9717f2f242f085, type: 2}
     x1Texture: Common
     x2Texture: Common_@x2
     rgbTexture: Common_rgb
@@ -69,7 +69,7 @@ MonoBehaviour:
     Alpha: Common
     Availability: 2
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: c4a7d55f70682d84d9a36f8df0c7fb7c, type: 2}
+  - Mat: {fileID: 2100000, guid: fe2ba671db4365d2c139290b2683ab4b, type: 2}
     x1Texture: GlobeSelectHud
     x2Texture: GlobeSelectHud_@x2
     rgbTexture: GlobeSelectHud_rgb
@@ -78,7 +78,7 @@ MonoBehaviour:
     Alpha: GlobeSelectHud
     Availability: 0
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: 6bb0d507e64854e48af214303b926f7d, type: 2}
+  - Mat: {fileID: 2100000, guid: 59bdb96e686fd08fcb2c6707e6a30cf5, type: 2}
     x1Texture: CommonBackgroundBox
     x2Texture: CommonBackgroundBox_@x2
     rgbTexture: CommonBackgroundBox_rgb
@@ -87,7 +87,7 @@ MonoBehaviour:
     Alpha: CommonBackgroundBox
     Availability: 2
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: 8b1ba9156ca19f642abe4ae45eb8ab95, type: 2}
+  - Mat: {fileID: 2100000, guid: c47bd5fb7ac645575cf103b50bc648ff, type: 2}
     x1Texture: CommonForegroundBox
     x2Texture: CommonForegroundBox_@x2
     rgbTexture: CommonForegroundBox_rgb
@@ -96,7 +96,7 @@ MonoBehaviour:
     Alpha: CommonForegroundBox
     Availability: 2
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: 88d7753c83d89b045b5d7a39646bf808, type: 2}
+  - Mat: {fileID: 2100000, guid: c38288c16da6b08ec1941ac41a8cdf18, type: 2}
     x1Texture: StatisticsMenu
     x2Texture: StatisticsMenu_@x2
     rgbTexture: StatisticsMenu_rgb
@@ -105,7 +105,7 @@ MonoBehaviour:
     Alpha: StatisticsMenu
     Availability: 0
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: 5fcaf691446aeb549a15698a19778ec7, type: 2}
+  - Mat: {fileID: 2100000, guid: 6b8861a1599b87dd187caaf6e1808cb4, type: 2}
     x1Texture: Nav_boarder
     x2Texture: Nav_boarder_@x2
     rgbTexture: Nav_boarder_rgb
@@ -114,7 +114,7 @@ MonoBehaviour:
     Alpha: Nav_boarder
     Availability: 1
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: 205d2f50b46066a4286316b745fc0e46, type: 2}
+  - Mat: {fileID: 2100000, guid: acc74cc5ca1a2460dbf358c19832b8f6, type: 2}
     x1Texture: FirstPersonHud
     x2Texture: FirstPersonHud_@x2
     rgbTexture: FirstPersonHud_rgb
@@ -123,7 +123,7 @@ MonoBehaviour:
     Alpha: FirstPersonHud
     Availability: 2
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: 99178e47a758d53478d6de1276b3cbe3, type: 2}
+  - Mat: {fileID: 2100000, guid: 3e51f5096d00c5b6788f6447f925d5e2, type: 2}
     x1Texture: DefaultHud
     x2Texture: DefaultHud_@x2
     rgbTexture: DefaultHud_rgb
@@ -132,7 +132,7 @@ MonoBehaviour:
     Alpha: DefaultHud
     Availability: 2
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: 3aa787948c02e364cb47acf789c889df, type: 2}
+  - Mat: {fileID: 2100000, guid: 74456d58e07d16f01a7c147b604b1e76, type: 2}
     x1Texture: Rank_Icons_Large
     x2Texture: Rank_Icons_large_@x2
     rgbTexture: Rank_Icons_Large_rgb
@@ -141,7 +141,7 @@ MonoBehaviour:
     Alpha: Rank_Icons_Large
     Availability: 1
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: 44f778dcd2168304aa5a041754465c87, type: 2}
+  - Mat: {fileID: 2100000, guid: 7c4be8540d36ff75a7776c1531c645d3, type: 2}
     x1Texture: Rank_Icons
     x2Texture: Rank_Icons_@x2
     rgbTexture: Rank_Icons_rgb
@@ -150,7 +150,7 @@ MonoBehaviour:
     Alpha: Rank_Icons
     Availability: 2
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: 436bea88ce8f9f2458e23fef01f431c1, type: 2}
+  - Mat: {fileID: 2100000, guid: 4f6fe2ae7ed15838465584257bdedb57, type: 2}
     x1Texture: Brackets
     x2Texture: Brackets_@x2
     rgbTexture: Brackets_rgb
@@ -159,7 +159,7 @@ MonoBehaviour:
     Alpha: Brackets
     Availability: 1
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: d5feaffb2633394488cb36dcf59b8f14, type: 2}
+  - Mat: {fileID: 2100000, guid: 0ef2f76315afb6aaccb6d42e62e1e6e3, type: 2}
     x1Texture: MissionBriefing
     x2Texture: MissionBriefing_@x2
     rgbTexture: MissionBriefing_rgb
@@ -168,7 +168,7 @@ MonoBehaviour:
     Alpha: MissionBriefing
     Availability: 1
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: b193ed88d6b6e9a4bb21fd3026511dee, type: 2}
+  - Mat: {fileID: 2100000, guid: eb58792bee536b84a83f7d828a6e816d, type: 2}
     x1Texture: Header_BG
     x2Texture: Header_BG_@x2
     rgbTexture: Header_BG_rgb
@@ -177,7 +177,7 @@ MonoBehaviour:
     Alpha: Header_BG
     Availability: 2
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: f9610a9440895e34a8c7b6a2a1411c42, type: 2}
+  - Mat: {fileID: 2100000, guid: 39a123819d53723eddf0b1b564bcad2c, type: 2}
     x1Texture: BriefingText_Brackets
     x2Texture: BriefingText_Brackets_@x2
     rgbTexture: BriefingText_Brackets_rgb
@@ -186,7 +186,7 @@ MonoBehaviour:
     Alpha: BriefingText_Brackets
     Availability: 2
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: d10b3f37b90d0cc4bae5afb55a07dda0, type: 2}
+  - Mat: {fileID: 2100000, guid: 8da6dbda64a97e8655e88aa23ee1e34e, type: 2}
     x1Texture: MissionComplete
     x2Texture: MissionComplete_@x2
     rgbTexture: MissionComplete_rgb
@@ -195,7 +195,7 @@ MonoBehaviour:
     Alpha: MissionComplete
     Availability: 1
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: f6d69bea28055254099b3523495717aa, type: 2}
+  - Mat: {fileID: 2100000, guid: 53485e01e9afad64813481d289a15849, type: 2}
     x1Texture: Weapons_Large
     x2Texture: Weapons_Large_@x2
     rgbTexture: Weapons_Large_rgb
@@ -204,7 +204,7 @@ MonoBehaviour:
     Alpha: Weapons_Large
     Availability: 1
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: 202fdcc476bd42140958cfda9d8709f1, type: 2}
+  - Mat: {fileID: 2100000, guid: 1c7c9ade8a6bf4959e01271282462da4, type: 2}
     x1Texture: Weapons_Small
     x2Texture: Weapons_Small_@x2
     rgbTexture: Weapons_Small_rgb
@@ -213,7 +213,7 @@ MonoBehaviour:
     Alpha: Weapons_Small
     Availability: 1
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: 7c71ec55e507acf40877a0af6d506f76, type: 2}
+  - Mat: {fileID: 2100000, guid: 01314452822295ca8ac35f1b8eb9bdfc, type: 2}
     x1Texture: Perks_Icons_Large
     x2Texture: Perks_Icons_Large_@x2
     rgbTexture: Perks_Icons_Large_rgb
@@ -222,7 +222,7 @@ MonoBehaviour:
     Alpha: Perks_Icons_Large
     Availability: 1
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: 85b4b5babe27de14aac6b73d088e715c, type: 2}
+  - Mat: {fileID: 2100000, guid: 48e8127a054d0537e1f5e9c04a0a2bc5, type: 2}
     x1Texture: Perks_Icons_small
     x2Texture: Perks_Icons_small_@x2
     rgbTexture: Perks_Icons_small_rgb
@@ -231,7 +231,7 @@ MonoBehaviour:
     Alpha: Perks_Icons_small
     Availability: 1
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: 181c7aec1ac34a14faa1e3e3d2f93444, type: 2}
+  - Mat: {fileID: 2100000, guid: d6d6ada1af896bc4c12a34c1a2e43155, type: 2}
     x1Texture: Equipment_Largel
     x2Texture: Equipment_Largel_@x2
     rgbTexture: Equipment_Largel_rgb
@@ -240,7 +240,7 @@ MonoBehaviour:
     Alpha: Equipment_Largel
     Availability: 1
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: 857fc960e8b6bc94aa09e5f4fe285075, type: 2}
+  - Mat: {fileID: 2100000, guid: c6c4ad0aa0052eae54ac7496d866d7a6, type: 2}
     x1Texture: Equipment_Small
     x2Texture: Equipment_Small_@x2
     rgbTexture: Equipment_Small_rgb
@@ -249,7 +249,7 @@ MonoBehaviour:
     Alpha: Equipment_Small
     Availability: 1
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: af07f44774022d446bcec1dead23803a, type: 2}
+  - Mat: {fileID: 2100000, guid: ddb8160236d7091a5d97c9e8e6a9b6a7, type: 2}
     x1Texture: Medals_Icons
     x2Texture: Medals_Icons_@x2
     rgbTexture: Medals_Icons_rgb
@@ -258,7 +258,7 @@ MonoBehaviour:
     Alpha: Medals_Icons
     Availability: 2
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: c8dfa33959c836e4e9ec2829caafc7a1, type: 2}
+  - Mat: {fileID: 2100000, guid: 9e375d55ccc51c816b2e1b0741aab1d6, type: 2}
     x1Texture: Image_Frame
     x2Texture: Image_Frame_@x2
     rgbTexture: Image_Frame_rgb
@@ -267,7 +267,7 @@ MonoBehaviour:
     Alpha: Image_Frame
     Availability: 1
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: 3509c840e5fe259419e31e5f974a75a3, type: 2}
+  - Mat: {fileID: 2100000, guid: 9b406e50a8fd9d864de059171aabf469, type: 2}
     x1Texture: Title_BG
     x2Texture: Title_BG_@x2
     rgbTexture: Title_BG_rgb
@@ -276,7 +276,7 @@ MonoBehaviour:
     Alpha: Title_BG
     Availability: 2
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: 16ee97edf85965f4cba98bbb8e01fef4, type: 2}
+  - Mat: {fileID: 2100000, guid: 8e04c120eb3af8f098c3df833f63d965, type: 2}
     x1Texture: TextBoxBackground
     x2Texture: TextBoxBackground_@x2
     rgbTexture: TextBoxBackground_rgb
@@ -285,7 +285,7 @@ MonoBehaviour:
     Alpha: TextBoxBackground
     Availability: 2
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: afe4945a154078044a870692b6a72020, type: 2}
+  - Mat: {fileID: 2100000, guid: fa7530a2df38dfa64b8b5d7a19abfe96, type: 2}
     x1Texture: SectionSelectImages
     x2Texture: SectionSelectImages_@x2
     rgbTexture:
@@ -294,7 +294,7 @@ MonoBehaviour:
     Alpha:
     Availability: 0
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: 1b5090375cc0a024abf277178c319876, type: 2}
+  - Mat: {fileID: 2100000, guid: 223e96b6a9924cebbe7ee28c2080a213, type: 2}
     x1Texture: SectionSelectAfghanImages
     x2Texture: SectionSelectAfghanImages_@x2
     rgbTexture:
@@ -303,7 +303,7 @@ MonoBehaviour:
     Alpha:
     Availability: 0
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: c4d145449daa8e6429f4e168f4cf23cf, type: 2}
+  - Mat: {fileID: 2100000, guid: 84ba390ab7320f9a448324a68bf01821, type: 2}
     x1Texture: SectionSelectArcticImages
     x2Texture: SectionSelectArcticImages_@x2
     rgbTexture: SectionSelectArcticImages_rgb
@@ -312,7 +312,7 @@ MonoBehaviour:
     Alpha: SectionSelectArcticImages
     Availability: 0
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: 2836bb8715c05cd4e85dbca62385c0c8, type: 2}
+  - Mat: {fileID: 2100000, guid: a5eb933d9a39bfd6a8f7a8032d9c8511, type: 2}
     x1Texture: SectionSelectKowloonImages
     x2Texture: SectionSelectKowloonImages_@x2
     rgbTexture:
@@ -321,7 +321,7 @@ MonoBehaviour:
     Alpha:
     Availability: 0
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: 71de65c38d7769844acf916b9bd66d37, type: 2}
+  - Mat: {fileID: 2100000, guid: b1af75ac4d8d8dc9b18e0d01a9a15928, type: 2}
     x1Texture: Rank_Icons_small
     x2Texture: Rank_Icons_small_@x2
     rgbTexture: Rank_Icons_small_rgb
@@ -330,7 +330,7 @@ MonoBehaviour:
     Alpha: Rank_Icons_small
     Availability: 1
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: d980d4ceba537b948aa7e84111310ea4, type: 2}
+  - Mat: {fileID: 2100000, guid: 940ba794e7355eb6876843f9d1c2badf, type: 2}
     x1Texture: SectionSelectMoroccoImages
     x2Texture: SectionSelectMoroccoImages_@x2
     rgbTexture:
@@ -339,7 +339,7 @@ MonoBehaviour:
     Alpha: Rank_Icons_small
     Availability: 0
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: 5cdda4c0ca64fee4d98192370d52af56, type: 2}
+  - Mat: {fileID: 2100000, guid: 5f9fdf3f73042676fc0ec4719e9b4546, type: 2}
     x1Texture: LargeLeagueMedals
     x2Texture: LargeLeagueMedals_@x2
     rgbTexture:
@@ -348,7 +348,7 @@ MonoBehaviour:
     Alpha:
     Availability: 0
     Loaded: 0
-  - Mat: {fileID: 2100000, guid: 7d19455f79fd647449d7e14e01fe5110, type: 2}
+  - Mat: {fileID: 2100000, guid: aff451eb158ae7f97a46d43e6d00e360, type: 2}
     x1Texture: SectionSelectCarrierImages
     x2Texture: SectionSelectCarrierImages_@x2
     rgbTexture:
@@ -357,5 +357,5 @@ MonoBehaviour:
     Alpha:
     Availability: 0
     Loaded: 0
-  vertexColouredFast: {fileID: 2100000, guid: f38c9faa2f9a05b4481bad9e7f4f7208, type: 2}
-  vertexColoured: {fileID: 2100000, guid: 1b4f563f72eef184d97f466692643560, type: 2}
+  vertexColouredFast: {fileID: 2100000, guid: eafd4352f3e0851be97c10ba8bcf8eea, type: 2}
+  vertexColoured: {fileID: 2100000, guid: fb516fe60c3b31820eacade9395f07b9, type: 2}

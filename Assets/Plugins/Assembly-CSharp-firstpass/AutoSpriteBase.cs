@@ -386,7 +386,7 @@ public abstract class AutoSpriteBase : SpriteBase, ISpriteAggregator, ISpritePac
 	{
 		if (index >= animations.Length)
 		{
-			Debug.LogError("ERROR: Animation index " + index + " is out of bounds!" + gameObject.name);
+			Debug.LogError("ERROR: Animation index " + index + " is out of bounds!");
 		}
 		else
 		{
@@ -749,46 +749,5 @@ public abstract class AutoSpriteBase : SpriteBase, ISpriteAggregator, ISpritePac
 		}
 		sourceTextures = list.ToArray();
 		spriteFrames = list2.ToArray();
-	}
-
-	void ISpriteAggregator.SetUVs(Rect uvs)
-	{
-		SetUVs(uvs);
-	}
-
-    GameObject ISpriteAggregator.gameObject
-    {
-        get
-        {
-            return base.gameObject;
-        }
-    }
-
-    GameObject ISpritePackable.gameObject
-    {
-        get
-        {
-            return base.gameObject;
-        }
-    }
-
-    ANCHOR_METHOD ISpritePackable.Anchor
-    {
-        get
-        {
-            return base.Anchor;
-        }
-    }
-
-	Color ISpritePackable.Color
-	{
-		get
-		{
-			return base.Color;
-		}
-		set 
-		{ 
-			base.Color = value; 
-		}
 	}
 }

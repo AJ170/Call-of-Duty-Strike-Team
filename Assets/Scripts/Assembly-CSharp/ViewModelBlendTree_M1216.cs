@@ -26,12 +26,12 @@ public class ViewModelBlendTree_M1216 : IViewModelWeaponBlendTree
 
 	public ViewModelBlendTree_M1216(GameObject weapon, WeaponCoreAnims coreAnims, M1216Anims specificAnims)
 	{
-		mHipsFire = weapon.GetComponent<Animation>().AddClipSafe(specificAnims.HipsFire, "HipsFire");
-		mSightsFire = weapon.GetComponent<Animation>().AddClipSafe(specificAnims.SightsFire, "SightsFire");
-		mHipsRechamber = weapon.GetComponent<Animation>().AddClipSafe(specificAnims.HipsRechamber, "HipsRechamber");
-		mSightsRechamber = weapon.GetComponent<Animation>().AddClipSafe(specificAnims.SightsRechamber, "SightsRechamber");
-		mReloadEmpty = weapon.GetComponent<Animation>().AddClipSafe(specificAnims.ReloadEmpty, "ReloadEmpty");
-		mReloadTactical = weapon.GetComponent<Animation>().AddClipSafe(specificAnims.ReloadTactical, "ReloadTactical");
+		mHipsFire = AnimationExtensions.AddClipSafe(weapon.GetComponent<Animation>(), specificAnims.HipsFire, "HipsFire");
+		mSightsFire = AnimationExtensions.AddClipSafe(weapon.GetComponent<Animation>(), specificAnims.SightsFire, "SightsFire");
+		mHipsRechamber = AnimationExtensions.AddClipSafe(weapon.GetComponent<Animation>(), specificAnims.HipsRechamber, "HipsRechamber");
+		mSightsRechamber = AnimationExtensions.AddClipSafe(weapon.GetComponent<Animation>(), specificAnims.SightsRechamber, "SightsRechamber");
+		mReloadEmpty = AnimationExtensions.AddClipSafe(weapon.GetComponent<Animation>(), specificAnims.ReloadEmpty, "ReloadEmpty");
+		mReloadTactical = AnimationExtensions.AddClipSafe(weapon.GetComponent<Animation>(), specificAnims.ReloadTactical, "ReloadTactical");
 		mReloadEmpty.wrapMode = WrapMode.Once;
 		ViewModelRig.SetupEventData(out mReloadEventTimes, specificAnims.ReloadEmptyEvents, specificAnims.RechamberingEvents);
 	}

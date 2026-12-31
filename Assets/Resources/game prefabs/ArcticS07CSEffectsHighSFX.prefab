@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1096471121671950}
+  m_RootGameObject: {fileID: 101261}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1096471121671950
+--- !u!1 &101261
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4058450549156334}
-  - 114: {fileID: 114566991718687044}
+  - 4: {fileID: 445914}
+  - 114: {fileID: 11413858}
   m_Layer: 0
   m_Name: ArcticS07CSEffectsHighSFX
   m_TagString: Untagged
@@ -28,23 +28,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4058450549156334
+--- !u!4 &445914
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1096471121671950}
+  m_GameObject: {fileID: 101261}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!114 &114566991718687044
+--- !u!114 &11413858
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1096471121671950}
+  m_GameObject: {fileID: 101261}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cf6ea7e04a2072d9aebb8d7f21c680dc, type: 3}
@@ -53,11 +53,11 @@ MonoBehaviour:
   BulletImpsRics:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: b97107c7e12911641bed91f0880bad90, type: 3}
-    - {fileID: 8300000, guid: 14b6b7c3ff54333448395ab343dd8b5b, type: 3}
-    - {fileID: 8300000, guid: 401bdeab4d0340a45b63ca3c0a4356ec, type: 3}
-    - {fileID: 8300000, guid: 4b9e2d9f082412541ba58d25be31ad5f, type: 3}
-    - {fileID: 8300000, guid: ecab205df39a88d4c93e6bc3ce8f34b9, type: 3}
+    - {fileID: 8300000, guid: abbcd858bd791806d0ca49347e7b3cf8, type: 3}
+    - {fileID: 8300000, guid: 5a020e60d9f246a3a613ba828e228ee5, type: 3}
+    - {fileID: 8300000, guid: 9da3ab54ef2f013c8e1069c3c819b5b5, type: 3}
+    - {fileID: 8300000, guid: 89dc92112ce3f89c2330086e47ce549d, type: 3}
+    - {fileID: 8300000, guid: 3b765a44d0d14ff89945300665ab6c02, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0

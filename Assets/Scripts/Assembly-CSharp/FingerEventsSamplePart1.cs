@@ -20,7 +20,7 @@ public class FingerEventsSamplePart1 : SampleBase
 
 	public int requiredTapCount = 2;
 
-	private LegacyParticleEmitter stationaryParticleEmitter;
+	private ParticleEmitter stationaryParticleEmitter;
 
 	private int stationaryFingerIndex = -1;
 
@@ -36,7 +36,7 @@ public class FingerEventsSamplePart1 : SampleBase
 		base.Start();
 		if ((bool)fingerStationaryObject)
 		{
-			stationaryParticleEmitter = fingerStationaryObject.GetComponentInChildren<LegacyParticleEmitter>();
+			stationaryParticleEmitter = fingerStationaryObject.GetComponentInChildren<ParticleEmitter>();
 		}
 	}
 
@@ -133,7 +133,7 @@ public class FingerEventsSamplePart1 : SampleBase
 
 	private void SpawnParticles(GameObject obj)
 	{
-		LegacyParticleEmitter componentInChildren = obj.GetComponentInChildren<LegacyParticleEmitter>();
+		ParticleEmitter componentInChildren = obj.GetComponentInChildren<ParticleEmitter>();
 		if ((bool)componentInChildren)
 		{
 			componentInChildren.Emit();

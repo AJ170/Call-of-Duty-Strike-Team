@@ -821,28 +821,4 @@ public class UIPanelManager : MonoBehaviour, IEZDragDrop, IUIContainer, IUIObjec
 		gameObject.transform.position = pos;
 		return (UIPanelManager)gameObject.AddComponent(typeof(UIPanelManager));
 	}
-
-    GameObject IUIObject.gameObject
-    {
-        get
-        {
-            return base.gameObject;
-        }
-    }
-
-    Transform IUIObject.transform
-    {
-        get
-        {
-            return base.transform;
-        }
-    }
-
-    string IUIObject.name
-    {
-        get
-        {
-            return base.name;
-        }
-    }
 }

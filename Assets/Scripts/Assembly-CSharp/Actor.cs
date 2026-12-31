@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 public class Actor : MonoBehaviour
 {
@@ -42,7 +43,7 @@ public class Actor : MonoBehaviour
 
 	public AnimDirector animDirector;
 
-	public UnityEngine.AI.NavMeshAgent navAgent;
+	public NavMeshAgent navAgent;
 
 	public TaskManager tasks;
 

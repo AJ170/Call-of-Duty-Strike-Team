@@ -260,7 +260,7 @@ public class ViewModelRig : MonoBehaviour
 		}
 		else
 		{
-			AnimationState animationState5 = weaponRig.root.GetComponent<Animation>().AddClipSafe(mOverrideClip, mOverrideClip.name);
+			AnimationState animationState5 = AnimationExtensions.AddClipSafe(weaponRig.root.GetComponent<Animation>(), mOverrideClip, mOverrideClip.name);
 			animationState5.wrapMode = WrapMode.ClampForever;
 			animationState5.weight = 1f;
 			animationState5.speed = 0f;

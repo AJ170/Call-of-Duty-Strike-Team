@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class TaskStealthKill : Task
 {
@@ -79,7 +80,8 @@ public class TaskStealthKill : Task
 				else
 				{
 					mFlags |= Flags.TargetInvalidated;
-					StopApproachNavigation();
+					mActor.navAgent.ResetPath();
+					mActor.navAgent.Stop();
 				}
 			}
 			break;
@@ -109,8 +111,8 @@ public class TaskStealthKill : Task
 					Vector3 vector = mTarget.GetPosition() - characterStartNode.position;
 					setPieceLogic.PlaceSetPiece(mActor.GetPosition() + vector, rot);
 					characterStartNode = setPieceLogic.GetCharacterStartNode(0);
-					UnityEngine.AI.NavMeshPath path = new UnityEngine.AI.NavMeshPath();
-					if (!UnityEngine.AI.NavMesh.CalculatePath(mActor.GetPosition(), characterStartNode.position, mActor.navAgent.walkableMask, path) || SuspiciouslyLong(path))
+					NavMeshPath path = new NavMeshPath();
+					if (!NavMesh.CalculatePath(mActor.GetPosition(), characterStartNode.position, mActor.navAgent.walkableMask, path) || SuspiciouslyLong(path))
 					{
 						Vector3 forward = mTarget.GetPosition() - mActor.GetPosition();
 						forward.y = 0f;
@@ -164,7 +166,7 @@ public class TaskStealthKill : Task
 		}
 	}
 
-	private bool SuspiciouslyLong(UnityEngine.AI.NavMeshPath path)
+	private bool SuspiciouslyLong(NavMeshPath path)
 	{
 		if (path.status != 0)
 		{
@@ -222,22 +224,13 @@ public class TaskStealthKill : Task
 			{
 				if (a.behaviour.InActiveAlertState())
 				{
-					StopApproachNavigation();
+					mActor.navAgent.ResetPath();
+					mActor.navAgent.Stop();
 					return true;
 				}
 			}
 		}
 		return mState == State.EnagementComplete;
-	}
-
-	private void StopApproachNavigation()
-	{
-		UnityEngine.AI.NavMeshAgent agent = mActor.navAgent;
-		if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
-		{
-			agent.ResetPath();
-			agent.Stop();
-		}
 	}
 
 	private void MoveToTarget()

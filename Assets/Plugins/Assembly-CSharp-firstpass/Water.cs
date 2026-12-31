@@ -167,9 +167,11 @@ public class Water : MonoBehaviour
 				sharedMaterial.SetVector("_WaveOffset", vector3);
 				sharedMaterial.SetVector("_WaveScale4", vector2);
 				Vector3 size = base.GetComponent<Renderer>().bounds.size;
-				Matrix4x4 matrix = Matrix4x4.TRS(s: new Vector3(size.x * vector2.x, size.z * vector2.y, 1f), pos: new Vector3(vector3.x, vector3.y, 0f), q: Quaternion.identity);
+				Vector3 s = new Vector3(size.x * vector2.x, size.z * vector2.y, 1f);
+				Matrix4x4 matrix = Matrix4x4.TRS(new Vector3(vector3.x, vector3.y, 0f), Quaternion.identity, s);
 				sharedMaterial.SetMatrix("_WaveMatrix", matrix);
-				matrix = Matrix4x4.TRS(s: new Vector3(size.x * vector2.z, size.z * vector2.w, 1f), pos: new Vector3(vector3.z, vector3.w, 0f), q: Quaternion.identity);
+				s = new Vector3(size.x * vector2.z, size.z * vector2.w, 1f);
+				matrix = Matrix4x4.TRS(new Vector3(vector3.z, vector3.w, 0f), Quaternion.identity, s);
 				sharedMaterial.SetMatrix("_WaveMatrix2", matrix);
 			}
 		}
@@ -232,7 +234,7 @@ public class Water : MonoBehaviour
 				reflectionCamera.enabled = false;
 				reflectionCamera.transform.position = base.transform.position;
 				reflectionCamera.transform.rotation = base.transform.rotation;
-				reflectionCamera.gameObject.AddComponent<FlareLayer>();
+				reflectionCamera.gameObject.AddComponent<UnityEngine.FlareLayer>();
 				gameObject.hideFlags = HideFlags.HideAndDontSave;
 				m_ReflectionCameras[currentCamera] = reflectionCamera;
 			}
@@ -261,7 +263,7 @@ public class Water : MonoBehaviour
 			refractionCamera.enabled = false;
 			refractionCamera.transform.position = base.transform.position;
 			refractionCamera.transform.rotation = base.transform.rotation;
-			refractionCamera.gameObject.AddComponent<FlareLayer>();
+			refractionCamera.gameObject.AddComponent<UnityEngine.FlareLayer>();
 			gameObject2.hideFlags = HideFlags.HideAndDontSave;
 			m_RefractionCameras[currentCamera] = refractionCamera;
 		}

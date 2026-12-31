@@ -9,20 +9,20 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1132132766692168}
+  m_RootGameObject: {fileID: 145610}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1132132766692168
+--- !u!1 &145610
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4331492053554823}
-  - 20: {fileID: 20930719599117619}
-  - 92: {fileID: 92728338084295037}
-  - 114: {fileID: 114219089225624861}
+  - 4: {fileID: 418599}
+  - 20: {fileID: 2097820}
+  - 92: {fileID: 9237434}
+  - 114: {fileID: 11414363}
   m_Layer: 0
   m_Name: DebugFlyCamera
   m_TagString: Untagged
@@ -30,24 +30,24 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4331492053554823
+--- !u!4 &418599
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1132132766692168}
+  m_GameObject: {fileID: 145610}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!20 &20930719599117619
+--- !u!20 &2097820
 Camera:
   serializedVersion: 2
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1132132766692168}
+  m_GameObject: {fileID: 145610}
   m_Enabled: 1
   m_ClearFlags: 1
   m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0.019607844}
@@ -70,19 +70,19 @@ Camera:
   m_TargetTexture: {fileID: 0}
   m_HDR: 0
   m_OcclusionCulling: 1
---- !u!92 &92728338084295037
+--- !u!92 &9237434
 GUILayer:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1132132766692168}
+  m_GameObject: {fileID: 145610}
   m_Enabled: 1
---- !u!114 &114219089225624861
+--- !u!114 &11414363
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1132132766692168}
+  m_GameObject: {fileID: 145610}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d91e9a0632a1be3c246345544b7ec43a, type: 3}

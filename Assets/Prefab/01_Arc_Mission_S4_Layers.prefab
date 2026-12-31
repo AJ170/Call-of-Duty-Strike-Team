@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1993148625389002}
+  m_RootGameObject: {fileID: 175607}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1993148625389002
+--- !u!1 &175607
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4453323626136364}
-  - 114: {fileID: 114340214400627441}
+  - 4: {fileID: 464546}
+  - 114: {fileID: 11412459}
   m_Layer: 0
   m_Name: 01_Arc_Mission_S4_Layers
   m_TagString: Untagged
@@ -28,23 +28,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4453323626136364
+--- !u!4 &464546
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1993148625389002}
+  m_GameObject: {fileID: 175607}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 13.752178, y: 73.01062, z: 188.98068}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!114 &114340214400627441
+--- !u!114 &11412459
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1993148625389002}
+  m_GameObject: {fileID: 175607}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 780c78d4af376959b095359d8460246f, type: 3}

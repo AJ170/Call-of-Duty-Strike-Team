@@ -17,7 +17,7 @@ MonoBehaviour:
   CMRules: 0
   PlayerControlled: 0
   Faction: 2
-  Nationality: {fileID: 11400000, guid: dc41bbb3ee09e7b4ab68ee814c8b5b47, type: 2}
+  Nationality: {fileID: 11400000, guid: 005ad19ceb87db99bd0f03497b347484, type: 2}
   HealthMultiplier: 1
   Invulnerable: 1
   Rechargeable: 0
@@ -28,15 +28,15 @@ MonoBehaviour:
   DefaultPrimaryWeapon: {fileID: 0}
   DefaultSecondaryWeapon: {fileID: 0}
   SentryGunWeapon: {fileID: 0}
-  Model: {fileID: 11400000, guid: 20044cea2ddcf3f429c3293e63be9d3b, type: 2}
+  Model: {fileID: 11400000, guid: 8a7c89ae4bb2cc9b5f073ae616ba0b10, type: 2}
   ModelOverWatchMaterial: {fileID: 0}
   Attachments: []
-  HudMarker: {fileID: 114734680091676641, guid: 2a4256b90fbb4e14383411e89757061b, type: 2}
+  HudMarker: {fileID: 11400051, guid: 752adb4d9b81fab3fcca9ef8c532c06f, type: 2}
   BlipVisible: 1
-  AnimationLibrary: {fileID: 114933611787818261, guid: 13cc4afad116ecd4486cbb1c43d23750, type: 2}
+  AnimationLibrary: {fileID: 11490188, guid: 289b29ed3daf33d610ed5f70bd080259, type: 2}
   UseParentTransform: 0
-  MoveAimDescription: {fileID: 11400000, guid: c70d4500a2c0ed9479507073692b41f8, type: 2}
-  NavigationSetPiece: {fileID: 114998216356898913, guid: 7eed5e5ff08247c49b82f30a8c8f4360, type: 2}
+  MoveAimDescription: {fileID: 11400000, guid: a6e98d9fedc290224993e9a23ae3ff22, type: 2}
+  NavigationSetPiece: {fileID: 11418924, guid: 824143d2a67a02dc52a6425c0d83e581, type: 2}
   HasLaserSight: 1
   BroadcastPerceptionRange: 20
   IdealMaxBurstFireTimeMin: 0.5
@@ -53,5 +53,5 @@ MonoBehaviour:
   LineOfSightRearProximityRange: 0
   AuditoryAwarenessEnabled: 0
   AuditoryAwarenessRange: 100
-  HitBoxRig: {fileID: 11400000, guid: b27a0a74847d64d44b4f4af1f28675a9, type: 2}
+  HitBoxRig: {fileID: 11400000, guid: 6a8f5bb96fd0bdd265b5dee2dd385480, type: 2}
   AdditionalDetails: []

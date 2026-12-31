@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class ActorGenerator
 {
@@ -24,7 +25,7 @@ public class ActorGenerator
 		m_Instance = null;
 	}
 
-	public static void ConfigureNavMeshAgent(UnityEngine.AI.NavMeshAgent navAgent, float navBaseOffset, bool isEnemy, float angularSpeed)
+	public static void ConfigureNavMeshAgent(NavMeshAgent navAgent, float navBaseOffset, bool isEnemy, float angularSpeed)
 	{
 		navAgent.baseOffset = navBaseOffset;
 		navAgent.angularSpeed = angularSpeed;
@@ -33,16 +34,16 @@ public class ActorGenerator
 		navAgent.radius = 0.3f;
 		if (OverwatchController.Instance.Active)
 		{
-			navAgent.obstacleAvoidanceType = UnityEngine.AI.ObstacleAvoidanceType.LowQualityObstacleAvoidance;
+			navAgent.obstacleAvoidanceType = ObstacleAvoidanceType.LowQualityObstacleAvoidance;
 		}
 		else
 		{
-			navAgent.obstacleAvoidanceType = UnityEngine.AI.ObstacleAvoidanceType.HighQualityObstacleAvoidance;
+			navAgent.obstacleAvoidanceType = ObstacleAvoidanceType.HighQualityObstacleAvoidance;
 		}
 		int num = 0;
-		num |= 1 << NavMeshUtils.GetNavMeshLayerFromName("Default");
-		num |= 1 << NavMeshUtils.GetNavMeshLayerFromName("Jump");
-		num |= (isEnemy ? (1 << NavMeshUtils.GetNavMeshLayerFromName("EnemyOnly")) : 0);
+		num |= 1 << NavMesh.GetNavMeshLayerFromName("Default");
+		num |= 1 << NavMesh.GetNavMeshLayerFromName("Jump");
+		num |= (isEnemy ? (1 << NavMesh.GetNavMeshLayerFromName("EnemyOnly")) : 0);
 		navAgent.walkableMask = num;
 	}
 
@@ -105,7 +106,7 @@ public class ActorGenerator
 		if (descriptor.ChctrType != CharacterType.SecurityCamera && descriptor.ChctrType != CharacterType.SentryGun)
 		{
 			actorBase.SetActive(false);
-			UnityEngine.AI.NavMeshAgent navMeshAgent = (actor.navAgent = actorBase.AddComponent<UnityEngine.AI.NavMeshAgent>());
+			NavMeshAgent navMeshAgent = (actor.navAgent = actorBase.AddComponent<NavMeshAgent>());
 			float angularSpeed = 360f;
 			if (descriptor.ChctrType == CharacterType.RiotShieldNPC)
 			{
@@ -371,7 +372,7 @@ public class ActorGenerator
 		component.Connect(bac2);
 		if (descriptor.ChctrType != CharacterType.SecurityCamera && descriptor.ChctrType != CharacterType.SentryGun)
 		{
-			UnityEngine.AI.NavMeshAgent navAgent = component.navAgent;
+			NavMeshAgent navAgent = component.navAgent;
 			CharacterController characterController = actorBase.AddComponent<CharacterController>();
 			characterController.center = new Vector3(0f, navAgent.height / 2f, 0f);
 			characterController.radius = 0.6f;
@@ -777,12 +778,12 @@ public class ActorGenerator
 		return ragdoll;
 	}
 
-	public static SoftJointLimitSpring CreateSoftJointStructure(HitBoxDescriptor.SoftJointLimitSpring descriptor)
+	public static SoftJointLimit CreateSoftJointStructure(HitBoxDescriptor.SoftJointLimit descriptor)
 	{
-		SoftJointLimitSpring result = default(SoftJointLimitSpring);
-		//result.bounciness = descriptor.Bounciness;
+		SoftJointLimit result = default(SoftJointLimit);
+		result.bounciness = descriptor.Bounciness;
 		result.damper = descriptor.Damper;
-		//result.limit = descriptor.Limit;
+		result.limit = descriptor.Limit;
 		result.spring = descriptor.Spring;
 		return result;
 	}

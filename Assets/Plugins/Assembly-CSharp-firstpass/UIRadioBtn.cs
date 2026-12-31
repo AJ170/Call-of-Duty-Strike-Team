@@ -641,16 +641,4 @@ public class UIRadioBtn : AutoSpriteControlBase, IRadioButton
 		gameObject.transform.rotation = rotation;
 		return (UIRadioBtn)gameObject.AddComponent(typeof(UIRadioBtn));
 	}
-
-    string IRadioButton.name
-    {
-        get
-        {
-            return base.name;
-        }
-		set
-		{
-			base.name = value;
-		}
-    }
 }

@@ -18,10 +18,10 @@ public class ViewModelBlendTree_SVUAS : IViewModelWeaponBlendTree
 
 	public ViewModelBlendTree_SVUAS(GameObject weapon, WeaponCoreAnims coreAnims, SVUASAnims specificAnims)
 	{
-		mHipsFire = weapon.GetComponent<Animation>().AddClipSafe(specificAnims.HipsFire, "HipsFire");
-		mSightsFire = weapon.GetComponent<Animation>().AddClipSafe(specificAnims.SightsFire, "SightsFire");
-		mReloadEmpty = weapon.GetComponent<Animation>().AddClipSafe(specificAnims.ReloadEmpty, "ReloadEmpty");
-		mReloadTactical = weapon.GetComponent<Animation>().AddClipSafe(specificAnims.ReloadTactical, "ReloadTactical");
+		mHipsFire = AnimationExtensions.AddClipSafe(weapon.GetComponent<Animation>(), specificAnims.HipsFire, "HipsFire");
+		mSightsFire = AnimationExtensions.AddClipSafe(weapon.GetComponent<Animation>(), specificAnims.SightsFire, "SightsFire");
+		mReloadEmpty = AnimationExtensions.AddClipSafe(weapon.GetComponent<Animation>(), specificAnims.ReloadEmpty, "ReloadEmpty");
+		mReloadTactical = AnimationExtensions.AddClipSafe(weapon.GetComponent<Animation>(), specificAnims.ReloadTactical, "ReloadTactical");
 		mReloadEmpty.wrapMode = WrapMode.Once;
 		ViewModelRig.SetupEventData(out mReloadEventTimes, specificAnims.ReloadEmptyEvents, specificAnims.ReloadTacticalEvents);
 	}

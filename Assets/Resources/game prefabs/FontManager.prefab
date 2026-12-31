@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1119133004557845}
+  m_RootGameObject: {fileID: 135526}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1119133004557845
+--- !u!1 &135526
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4321013745393801}
-  - 114: {fileID: 114498204909869118}
+  - 4: {fileID: 465765}
+  - 114: {fileID: 11440781}
   m_Layer: 0
   m_Name: FontManager
   m_TagString: Untagged
@@ -28,40 +28,40 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4321013745393801
+--- !u!4 &465765
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1119133004557845}
+  m_GameObject: {fileID: 135526}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!114 &114498204909869118
+--- !u!114 &11440781
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1119133004557845}
+  m_GameObject: {fileID: 135526}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e690dbc03880a1ade4d49a6047561f4c, type: 3}
   m_Name:
   m_EditorClassIdentifier:
   FontMaterials:
-  - {fileID: 2100000, guid: fe84b29fec4a3234e8f02afe7ed61731, type: 2}
-  - {fileID: 2100000, guid: 109dbb56104f53d4092ad5d659c27684, type: 2}
-  - {fileID: 2100000, guid: 009a32d5055ff774f8d8d2a487655bd0, type: 2}
-  - {fileID: 2100000, guid: 13fde00c0ecc83e4f960b1f86f70d605, type: 2}
+  - {fileID: 2100000, guid: 03776d795557bb344b293a6248a4659e, type: 2}
+  - {fileID: 2100000, guid: 123b3c5cb26c7c6d8c8ccc5d5cffb805, type: 2}
+  - {fileID: 2100000, guid: ccec626a8b698681aa7a91c981328e87, type: 2}
+  - {fileID: 2100000, guid: d0155f606a9dddfe82cc17287ac38ae4, type: 2}
   x2Texture:
-  - {fileID: 2800000, guid: e2c26bd3aafd5eb41998202abf59f85f, type: 3}
-  - {fileID: 2800000, guid: f1dbb171694be2c46b69bec63a8f0f3e, type: 3}
-  - {fileID: 2800000, guid: 4731cf530e7a6484caf90c83d2127bfe, type: 3}
-  - {fileID: 2800000, guid: 39542b4f6f1baa84a96df506631f7ab5, type: 3}
+  - {fileID: 2800000, guid: 63e9ff112ada3a3d574862e6cadf5833, type: 3}
+  - {fileID: 2800000, guid: 6d59ee01aab03f62b7c6afba2313f20d, type: 3}
+  - {fileID: 2800000, guid: 2d872f47a2590fa97e9b19dc80db1da2, type: 3}
+  - {fileID: 2800000, guid: d663428d9e41bbc1b91308af380f24fc, type: 3}
   x2FontDef:
-  - {fileID: 4900000, guid: 0e803faa8844f90498fb8a7229388d2d, type: 3}
-  - {fileID: 4900000, guid: 5a095c7db7ea76b4cb4c12c6c11a6df1, type: 3}
-  - {fileID: 4900000, guid: 69550cdfc23085943add16e9dc896d70, type: 3}
-  - {fileID: 4900000, guid: 7d9d551087435dc488d335ee99051468, type: 3}
+  - {fileID: 4900000, guid: 8faf024b756651afc3c2d9c09f7f51a2, type: 3}
+  - {fileID: 4900000, guid: 1e4dab26f1774b0494c60ea9f0084f42, type: 3}
+  - {fileID: 4900000, guid: 5a3738e3b698dcf123521589093caddb, type: 3}
+  - {fileID: 4900000, guid: 510c9176a5e4fd88bed0d3951464b1bf, type: 3}

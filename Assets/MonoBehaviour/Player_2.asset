@@ -17,7 +17,7 @@ MonoBehaviour:
   CMRules: 268435455
   PlayerControlled: 1
   Faction: 0
-  Nationality: {fileID: 11400000, guid: 26fb8827351e00a408e05768f4a49dab, type: 2}
+  Nationality: {fileID: 11400000, guid: 185101c8351b12a9bc689d974058201a, type: 2}
   HealthMultiplier: 40
   Invulnerable: 0
   Rechargeable: 1
@@ -25,18 +25,18 @@ MonoBehaviour:
   WalkSpeed: 2
   SaunterSpeed: 1.2
   RunSpeed: 5
-  DefaultPrimaryWeapon: {fileID: 11400000, guid: 454bb323c7dbba64f9da8d16a03aeeaf, type: 2}
-  DefaultSecondaryWeapon: {fileID: 11400000, guid: fff8fa0d533a2b348a89dec3f470144c, type: 2}
+  DefaultPrimaryWeapon: {fileID: 11400000, guid: 73b6db37b284ff1924ab73667e40d4c8, type: 2}
+  DefaultSecondaryWeapon: {fileID: 11400000, guid: 352228374c0464510a804b9e721aa881, type: 2}
   SentryGunWeapon: {fileID: 0}
-  Model: {fileID: 11400000, guid: f2f7595af725e154480db435b8c95ff6, type: 2}
-  ModelOverWatchMaterial: {fileID: 2100000, guid: dadfdcc254bb7dc4b95cc0a95c47d5f5, type: 2}
+  Model: {fileID: 11400000, guid: ae19e536297ef860c5f83a421faaeeec, type: 2}
+  ModelOverWatchMaterial: {fileID: 2100000, guid: 8044b464d56ff0850b8c0c7eca2a95b7, type: 2}
   Attachments: []
-  HudMarker: {fileID: 114453329809745005, guid: d8f8549c485ec9f43896cf5a4a155bfd, type: 2}
+  HudMarker: {fileID: 11400760, guid: 75d4874770de8fbe9d05442a6ed09875, type: 2}
   BlipVisible: 1
-  AnimationLibrary: {fileID: 114951323956731538, guid: bef1c5a60e0d7924788984859a60787f, type: 2}
+  AnimationLibrary: {fileID: 11419942, guid: 35658c77545e55cd034ca7dc4f0b1357, type: 2}
   UseParentTransform: 0
-  MoveAimDescription: {fileID: 11400000, guid: e7b42b411042c354a911cbeaab2cc007, type: 2}
-  NavigationSetPiece: {fileID: 114998216356898913, guid: 7eed5e5ff08247c49b82f30a8c8f4360, type: 2}
+  MoveAimDescription: {fileID: 11400000, guid: 524cb685268bbb3394ed9b26dd48e3c7, type: 2}
+  NavigationSetPiece: {fileID: 11418924, guid: 824143d2a67a02dc52a6425c0d83e581, type: 2}
   HasLaserSight: 1
   BroadcastPerceptionRange: 20
   IdealMaxBurstFireTimeMin: 0.5
@@ -53,5 +53,5 @@ MonoBehaviour:
   LineOfSightRearProximityRange: 0
   AuditoryAwarenessEnabled: 1
   AuditoryAwarenessRange: 200
-  HitBoxRig: {fileID: 11400000, guid: 4c1d3f25f9cb72741a669c09ab029d40, type: 2}
+  HitBoxRig: {fileID: 11400000, guid: 251bee855565f613785972d793d96d02, type: 2}
   AdditionalDetails: []

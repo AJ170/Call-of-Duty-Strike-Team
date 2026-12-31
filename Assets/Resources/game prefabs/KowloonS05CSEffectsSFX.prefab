@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1634200202051904}
+  m_RootGameObject: {fileID: 113685}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1634200202051904
+--- !u!1 &113685
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4741113481096667}
-  - 114: {fileID: 114299934829023868}
+  - 4: {fileID: 443691}
+  - 114: {fileID: 11454242}
   m_Layer: 0
   m_Name: KowloonS05CSEffectsSFX
   m_TagString: Untagged
@@ -28,23 +28,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4741113481096667
+--- !u!4 &443691
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1634200202051904}
+  m_GameObject: {fileID: 113685}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 274.93893, y: 0.37664592, z: -2.9802322E-08}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!114 &114299934829023868
+--- !u!114 &11454242
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1634200202051904}
+  m_GameObject: {fileID: 113685}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 92b5a1370c87a15fc763bc40adb42435, type: 3}
@@ -53,7 +53,7 @@ MonoBehaviour:
   AllyOneStand:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: a2a9806c0dc5db240a3d79534c91dccc, type: 3}
+    - {fileID: 8300000, guid: 59e571ea05eddef74e3c69d017337c4f, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -77,7 +77,7 @@ MonoBehaviour:
   AllyTwoStand:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: 9c799209355a533429ea5c3ee41c922e, type: 3}
+    - {fileID: 8300000, guid: 7fe98704367d08a6ba9984f9cdd53ff3, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -101,7 +101,7 @@ MonoBehaviour:
   PlayerStandOne:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: bc33472f18df9264080bd918ee7931b5, type: 3}
+    - {fileID: 8300000, guid: 9db29a94f4c00e484ddec70bd4a7eda7, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -125,7 +125,7 @@ MonoBehaviour:
   PlayerStandTwo:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: 1bb35f49067569e4985339bb7f79c790, type: 3}
+    - {fileID: 8300000, guid: 569251d850f276d857b8b7a0efba806b, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -172,7 +172,7 @@ MonoBehaviour:
   MinigunFireLoopKoFive:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: 7aaa1fef5036f7a41b69661689b569ca, type: 3}
+    - {fileID: 8300000, guid: 6b80469f647ba71a1f71bb6b143661f0, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 1
@@ -196,7 +196,7 @@ MonoBehaviour:
   MinigunFireLoop60cUpKoFive:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: 7aaa1fef5036f7a41b69661689b569ca, type: 3}
+    - {fileID: 8300000, guid: 6b80469f647ba71a1f71bb6b143661f0, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 1
@@ -220,7 +220,7 @@ MonoBehaviour:
   BulletImpacts:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: 21bad048dd3f8d24b97a1fcbe1719afc, type: 3}
+    - {fileID: 8300000, guid: 0ebaf0afbef817db884600dc3cb89713, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -244,7 +244,7 @@ MonoBehaviour:
   BurningFireLoop:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: a3e2ee17740bf0c4a88a00c0c720f405, type: 3}
+    - {fileID: 8300000, guid: 26d30aafa96c91134bf56f7e5a5ad1ec, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 1
@@ -268,7 +268,7 @@ MonoBehaviour:
   RunJumpDown:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: b4a0bfbcdae1645429d51405e1f7e3ed, type: 3}
+    - {fileID: 8300000, guid: 6134514716a917db783bfebd8c6fdcc3, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -292,7 +292,7 @@ MonoBehaviour:
   HeliImpacts:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: 7887d83f974a1404d8326559edcf2e26, type: 3}
+    - {fileID: 8300000, guid: 3eaec2010eb3dbb4595cfb55586f5123, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -316,7 +316,7 @@ MonoBehaviour:
   HeliDown:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: b0dd765053b3ed24e837a8e841c758fb, type: 3}
+    - {fileID: 8300000, guid: 167f865f9f9385e8341dee2cd67bcdc5, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -340,7 +340,7 @@ MonoBehaviour:
   HeliWreckVtolDoor:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: dad823904641e5d49a583e827dc6c57f, type: 3}
+    - {fileID: 8300000, guid: d5ac8a3d3c4eac055e259971934412f5, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -364,7 +364,7 @@ MonoBehaviour:
   VtolLiftOff:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: 9dd1a09ba52b5d2479e87f41846125ad, type: 3}
+    - {fileID: 8300000, guid: b9121a0a013e0bbc583ae39c430fc334, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -388,7 +388,7 @@ MonoBehaviour:
   VtolDoorClose:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: e4afe01050c3854468729b417c7fd7d5, type: 3}
+    - {fileID: 8300000, guid: 9f84473fbbd5db168acb6c64b39f59f0, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -412,7 +412,7 @@ MonoBehaviour:
   FSMetalRunLoop:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: 05d436bf2dbe0fc46bbf35928da189ee, type: 3}
+    - {fileID: 8300000, guid: 2dd19121213ee9cc594a68525a432fef, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 1
@@ -436,7 +436,7 @@ MonoBehaviour:
   GrabMinigun:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: 5d553ea5cfb6cfc409ee1aa9f14e98c7, type: 3}
+    - {fileID: 8300000, guid: 0df4de573dae0560997a95ca7e22e36e, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -460,7 +460,7 @@ MonoBehaviour:
   VtolExtLoop:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: c49dcd586d118f243aca645239cadfa8, type: 3}
+    - {fileID: 8300000, guid: 061d51fa8547effd1e25bed465241856, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 1
@@ -484,7 +484,7 @@ MonoBehaviour:
   VtolJetSteadyLoop:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: 032f903ed8177284abb346e601b1e454, type: 3}
+    - {fileID: 8300000, guid: c2d33c9c993e0b47833fa93f4cf91306, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 1
@@ -508,7 +508,7 @@ MonoBehaviour:
   PhoneDial:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: e4eae6a1a14564f45b59eb91d4cfd7d7, type: 3}
+    - {fileID: 8300000, guid: cff1f18e24fa522117c2e026fe6ba59b, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -532,7 +532,7 @@ MonoBehaviour:
   AmbientRain:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: dc40d66858fcd014a8b9dc6528fa2eb2, type: 3}
+    - {fileID: 8300000, guid: 0c34ba07d45e4a5b4879ae99e7e8e594, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 1
@@ -556,7 +556,7 @@ MonoBehaviour:
   AmbientFire:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: a3e2ee17740bf0c4a88a00c0c720f405, type: 3}
+    - {fileID: 8300000, guid: 26d30aafa96c91134bf56f7e5a5ad1ec, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 1

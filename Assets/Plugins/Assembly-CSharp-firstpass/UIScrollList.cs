@@ -1932,7 +1932,7 @@ public class UIScrollList : MonoBehaviour, IEZDragDrop, IUIObject
 		PositionItems();
 	}
 
-    public void OnInput(POINTER_INFO ptr)
+	public void OnInput(POINTER_INFO ptr)
 	{
 		if (!m_controlIsEnabled)
 		{
@@ -2380,28 +2380,4 @@ public class UIScrollList : MonoBehaviour, IEZDragDrop, IUIObject
 			mLastScrollSfxPos = num;
 		}
 	}
-
-    GameObject IUIObject.gameObject
-    {
-        get
-        {
-            return base.gameObject;
-        }
-    }
-
-    Transform IUIObject.transform
-    {
-        get
-        {
-            return base.transform;
-        }
-    }
-
-    string IUIObject.name
-    {
-        get
-        {
-            return base.name;
-        }
-    }
 }

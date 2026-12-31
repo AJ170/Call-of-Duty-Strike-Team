@@ -2,34 +2,43 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!21 &2100000
 Material:
-  serializedVersion: 6
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: MissionRoot_atlas_009_03
-  m_Shader: {fileID: 4800000, guid: fe36c8481cba2914490e59fdcc192546, type: 3}
-  m_ShaderKeywords: 
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
+  m_Shader: {fileID: 4800000, guid: 20119e67b6be4a8b5fbb9957b2100f83, type: 3}
+  m_ShaderKeywords: []
   m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
   m_SavedProperties:
-    serializedVersion: 3
+    serializedVersion: 2
     m_TexEnvs:
-    - _MainTex:
-        m_Texture: {fileID: 2800000, guid: d39d60984034ab445a5a2e67be9c9da9, type: 3}
+    - first:
+        name: _MainTex
+      second:
+        m_Texture: {fileID: 2800000, guid: 09411faf7daa93a68083c03914f7d46b, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    m_Floats: []
+    - first:
+        name: _NoiseTex
+      second:
+        m_Texture: {fileID: 2800000, guid: 14b81f40d5d41a096222073e120ef4b3, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - first:
+        name: _PhaseLineTex
+      second:
+        m_Texture: {fileID: 2800000, guid: b6af2208a35e1f2e278ab3eb69037f07, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Floats:
+    - first:
+        name: _PhaseLineFrequency
+      second: 0.1
+    - first:
+        name: _Brightness
+      second: 2
     m_Colors:
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _SpecDir: {r: -0.66, g: 0.333, b: 0.66, a: 1}
-    - cAb: {r: 1, g: 1, b: 1, a: 1}
-    - cAg: {r: 1, g: 1, b: 1, a: 1}
-    - cAr: {r: 1, g: 1, b: 1, a: 1}
-    - cBb: {r: 1, g: 1, b: 1, a: 1}
-    - cBg: {r: 1, g: 1, b: 1, a: 1}
-    - cBr: {r: 1, g: 1, b: 1, a: 1}
-    - cC: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: _Color
+      second: {r: 1, g: 1, b: 1, a: 1}

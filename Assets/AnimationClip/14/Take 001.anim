@@ -14,77 +14,109 @@ AnimationClip:
   - curve:
       serializedVersion: 2
       m_Curve:
-      - time: 0.033333335
+      - time: 0
         value: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
         inSlope: {x: 0, y: 0, z: 0, w: 0}
         outSlope: {x: 0, y: 0, z: 0, w: 0}
         tangentMode: 0
-      - time: 0.06666667
+      - time: 7.833334
         value: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
         inSlope: {x: 0, y: 0, z: 0, w: 0}
         outSlope: {x: 0, y: 0, z: 0, w: 0}
         tangentMode: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
-    path:
+    path: Node_DisarmMine
   - curve:
       serializedVersion: 2
       m_Curve:
-      - time: 0.033333335
-        value: {x: 0, y: -0, z: -0, w: 1}
+      - time: 0
+        value: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
         inSlope: {x: 0, y: 0, z: 0, w: 0}
         outSlope: {x: 0, y: 0, z: 0, w: 0}
         tangentMode: 0
-      - time: 0.06666667
-        value: {x: 0, y: -0, z: -0, w: 1}
+      - time: 7.833334
+        value: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
         inSlope: {x: 0, y: 0, z: 0, w: 0}
         outSlope: {x: 0, y: 0, z: 0, w: 0}
         tangentMode: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
-    path: prop_afg_hescobag_new02_geom_col
+    path: Node_MinePos
   m_CompressedRotationCurves: []
-  m_PositionCurves: []
+  m_PositionCurves:
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: -0.00021314621, y: 0, z: -0.0011030142}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      - time: 7.8333335
+        value: {x: -0.00021314621, y: 0, z: -0.0011030142}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Node_DisarmMine
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: 0.00024154782, y: 0, z: 0.7615965}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      - time: 7.8333335
+        value: {x: 0.00024154782, y: 0, z: 0.7615965}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Node_MinePos
   m_ScaleCurves:
   - curve:
       serializedVersion: 2
       m_Curve:
-      - time: 0.033333335
-        value: {x: 0.0071598617, y: 0.0071598617, z: 0.0071598617}
+      - time: 0
+        value: {x: 0.39396062, y: 0.39396062, z: 0.39396062}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 0
-      - time: 0.06666667
-        value: {x: 0.0071598617, y: 0.0071598617, z: 0.0071598617}
+      - time: 7.833334
+        value: {x: 0.39396062, y: 0.39396062, z: 0.39396062}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
-    path:
+    path: Node_DisarmMine
   - curve:
       serializedVersion: 2
       m_Curve:
-      - time: 0.033333335
-        value: {x: 1, y: 1, z: 1}
+      - time: 0
+        value: {x: 0.39396062, y: 0.39396062, z: 0.39396062}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 0
-      - time: 0.06666667
-        value: {x: 1, y: 1, z: 1}
+      - time: 7.833334
+        value: {x: 0.39396062, y: 0.39396062, z: 0.39396062}
         inSlope: {x: 0, y: 0, z: 0}
         outSlope: {x: 0, y: 0, z: 0}
         tangentMode: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
-    path: prop_afg_hescobag_new02_geom_col
+    path: Node_MinePos
   m_FloatCurves: []
   m_PPtrCurves: []
   m_SampleRate: 30
   m_WrapMode: 0
   m_Bounds:
-    m_Center: {x: -1.3411865, y: 1.1543121, z: 101.11836}
-    m_Extent: {x: 89.26883, y: 88.694916, z: 101.11839}
+    m_Center: {x: -0.00021314621, y: 0, z: 0.3381135}
+    m_Extent: {x: 0.13481542, y: 1.7060742E-08, z: 0.4823324}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_StartTime: 0

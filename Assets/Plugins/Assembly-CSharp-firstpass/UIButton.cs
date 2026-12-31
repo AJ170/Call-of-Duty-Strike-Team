@@ -182,7 +182,7 @@ public class UIButton : AutoSpriteControlBase
 		}
 	}
 
-    public override void OnInput(ref POINTER_INFO ptr)
+	public override void OnInput(ref POINTER_INFO ptr)
 	{
 		if (deleted)
 		{

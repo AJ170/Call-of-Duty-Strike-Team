@@ -2,24 +2,25 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!1001 &100100000
 Prefab:
-  m_ObjectHideFlags: 1
   serializedVersion: 2
+  m_ObjectHideFlags: 1
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1244303364025833}
+  m_RootGameObject: {fileID: 129632}
   m_IsPrefabParent: 1
---- !u!1 &1244303364025833
+  m_IsExploded: 0
+--- !u!1 &129632
 GameObject:
+  serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  serializedVersion: 5
   m_Component:
-  - component: {fileID: 4005129964773132}
-  - component: {fileID: 114512418771071112}
+  - 4: {fileID: 467725}
+  - 114: {fileID: 11482811}
   m_Layer: 0
   m_Name: MusicManager
   m_TagString: Untagged
@@ -27,31 +28,29 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4005129964773132
+--- !u!4 &467725
 Transform:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1244303364025833}
+  m_GameObject: {fileID: 129632}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.38428378, y: 4995.7036, z: 5.3473477}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &114512418771071112
+--- !u!114 &11482811
 MonoBehaviour:
   m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1244303364025833}
+  m_GameObject: {fileID: 129632}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4aa6310291f27d455dfe64af939628dd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  CurrentlyPlaying: 
+  m_Name:
+  m_EditorClassIdentifier:
+  CurrentlyPlaying:
   StandardCrossFadeInTime: 2
   StandardCrossFadeOutTime: 2
   RapidCrossFadeOutTime: 0.5
@@ -62,7 +61,7 @@ MonoBehaviour:
   TitleMusic:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 5357a3170f8808d4ba842df538091259, type: 3}
+    - {fileID: 8300000, guid: a50013fd4d8b40c79098514d7edbd318, type: 3}
     VolGroup: 8
     m_bypassEffects: 0
     m_loop: 1
@@ -76,7 +75,7 @@ MonoBehaviour:
     m_maxInstances: 2
     m_timeBetweenDuplicatePlay: 0.1
     m_play3D: 0
-    m_panLevel: 0
+    m_panLevel: 1
     m_spread: 0
     m_dopplerLevel: 0
     m_minDistance: 1000
@@ -86,7 +85,7 @@ MonoBehaviour:
   StrategyMapMusic:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: f04d09cabf21be24b86c9c24ed17817c, type: 3}
+    - {fileID: 8300000, guid: 6f3a1c155f68f679d436f72d2afef46f, type: 3}
     VolGroup: 3
     m_bypassEffects: 0
     m_loop: 1
@@ -100,7 +99,7 @@ MonoBehaviour:
     m_maxInstances: 2
     m_timeBetweenDuplicatePlay: 0.1
     m_play3D: 0
-    m_panLevel: 0
+    m_panLevel: 1
     m_spread: 0
     m_dopplerLevel: 0
     m_minDistance: 5
@@ -110,7 +109,7 @@ MonoBehaviour:
   AmbientRainMusic:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: d39f5c9673a72f9429f66efcb038c389, type: 3}
+    - {fileID: 8300000, guid: de9284a7023940ce9fceab53bc9e6cbb, type: 3}
     VolGroup: 3
     m_bypassEffects: 0
     m_loop: 0
@@ -124,7 +123,7 @@ MonoBehaviour:
     m_maxInstances: 2
     m_timeBetweenDuplicatePlay: 0.1
     m_play3D: 0
-    m_panLevel: 0
+    m_panLevel: 1
     m_spread: 0
     m_dopplerLevel: 0
     m_minDistance: 5
@@ -134,7 +133,7 @@ MonoBehaviour:
   AmbientArcticMusic:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: c61ba10ecdd7eef43a5b4bc4592b4402, type: 3}
+    - {fileID: 8300000, guid: fd395b09aed69d8a111c81d635c88e41, type: 3}
     VolGroup: 3
     m_bypassEffects: 0
     m_loop: 0
@@ -148,7 +147,7 @@ MonoBehaviour:
     m_maxInstances: 2
     m_timeBetweenDuplicatePlay: 0.1
     m_play3D: 0
-    m_panLevel: 0
+    m_panLevel: 1
     m_spread: 0
     m_dopplerLevel: 0
     m_minDistance: 5
@@ -158,7 +157,7 @@ MonoBehaviour:
   AmbientMiddleEastMusic:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: c2d37c962ece93c4896c237bac542a95, type: 3}
+    - {fileID: 8300000, guid: e09d33d4471a441057b457f6174623a6, type: 3}
     VolGroup: 3
     m_bypassEffects: 0
     m_loop: 0
@@ -172,7 +171,7 @@ MonoBehaviour:
     m_maxInstances: 2
     m_timeBetweenDuplicatePlay: 0.1
     m_play3D: 0
-    m_panLevel: 0
+    m_panLevel: 1
     m_spread: 0
     m_dopplerLevel: 0
     m_minDistance: 5
@@ -182,7 +181,7 @@ MonoBehaviour:
   LoadOutMusic:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: f04d09cabf21be24b86c9c24ed17817c, type: 3}
+    - {fileID: 8300000, guid: 6f3a1c155f68f679d436f72d2afef46f, type: 3}
     VolGroup: 8
     m_bypassEffects: 0
     m_loop: 1
@@ -196,7 +195,7 @@ MonoBehaviour:
     m_maxInstances: 2
     m_timeBetweenDuplicatePlay: 0.1
     m_play3D: 0
-    m_panLevel: 0
+    m_panLevel: 1
     m_spread: 0
     m_dopplerLevel: 0
     m_minDistance: 5
@@ -206,7 +205,7 @@ MonoBehaviour:
   MissionFailMusic:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: d784b609820883c498b86dd7af2a21a3, type: 3}
+    - {fileID: 8300000, guid: f7be894a8c34a7f721dd7242f876beee, type: 3}
     VolGroup: 3
     m_bypassEffects: 0
     m_loop: 1
@@ -220,7 +219,7 @@ MonoBehaviour:
     m_maxInstances: 2
     m_timeBetweenDuplicatePlay: 0.1
     m_play3D: 0
-    m_panLevel: 0
+    m_panLevel: 1
     m_spread: 0
     m_dopplerLevel: 0
     m_minDistance: 5
@@ -230,7 +229,7 @@ MonoBehaviour:
   MissionPassMusic:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: b21a2b5012d5577419f2c7849c5ebdfb, type: 3}
+    - {fileID: 8300000, guid: f959b670f58cc33f74d705e91ef96c86, type: 3}
     VolGroup: 3
     m_bypassEffects: 0
     m_loop: 1
@@ -244,7 +243,7 @@ MonoBehaviour:
     m_maxInstances: 2
     m_timeBetweenDuplicatePlay: 0.1
     m_play3D: 0
-    m_panLevel: 0
+    m_panLevel: 1
     m_spread: 0
     m_dopplerLevel: 0
     m_minDistance: 5
@@ -254,7 +253,7 @@ MonoBehaviour:
   TensionThemeMusic:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: f837276ef18bb204b9001b312ea0ad1f, type: 3}
+    - {fileID: 8300000, guid: 0d183ba536eb8b4aab66c9135ea85120, type: 3}
     VolGroup: 3
     m_bypassEffects: 0
     m_loop: 1
@@ -268,7 +267,7 @@ MonoBehaviour:
     m_maxInstances: 2
     m_timeBetweenDuplicatePlay: 0.1
     m_play3D: 0
-    m_panLevel: 0
+    m_panLevel: 1
     m_spread: 0
     m_dopplerLevel: 0
     m_minDistance: 1000
@@ -278,8 +277,8 @@ MonoBehaviour:
   CombatThemeMusic:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 854726929bd25694ab8d4ae693bf79b6, type: 3}
-    - {fileID: 8300000, guid: 4bd971fee9e314c4a9492598f44901f9, type: 3}
+    - {fileID: 8300000, guid: 7d99192769bbfd32954aac0a38608efc, type: 3}
+    - {fileID: 8300000, guid: bedfdead414fd838e515e5b9e8807805, type: 3}
     VolGroup: 3
     m_bypassEffects: 0
     m_loop: 1
@@ -293,7 +292,7 @@ MonoBehaviour:
     m_maxInstances: 2
     m_timeBetweenDuplicatePlay: 0.1
     m_play3D: 0
-    m_panLevel: 0
+    m_panLevel: 1
     m_spread: 0
     m_dopplerLevel: 0
     m_minDistance: 1000
@@ -303,8 +302,8 @@ MonoBehaviour:
   HighDramaThemeMusic:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: dfb8ea6d5c3116041ab60b888f329799, type: 3}
-    - {fileID: 8300000, guid: 2697be19bcd8ab34aaf5026a27a67b68, type: 3}
+    - {fileID: 8300000, guid: 3eb9964cf157c841e0edd769527e7c63, type: 3}
+    - {fileID: 8300000, guid: 414de5d815c7e57fe3c009aee18b2982, type: 3}
     VolGroup: 3
     m_bypassEffects: 0
     m_loop: 1
@@ -318,7 +317,7 @@ MonoBehaviour:
     m_maxInstances: 2
     m_timeBetweenDuplicatePlay: 0.1
     m_play3D: 0
-    m_panLevel: 0
+    m_panLevel: 1
     m_spread: 0
     m_dopplerLevel: 0
     m_minDistance: 1000
@@ -328,7 +327,7 @@ MonoBehaviour:
   MortallyWoundedThemeMusic:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 1d3eda1c18997f24182d86ac498fa3b7, type: 3}
+    - {fileID: 8300000, guid: f171d29c865ec5eedc6f07741c5df9ab, type: 3}
     VolGroup: 3
     m_bypassEffects: 0
     m_loop: 1
@@ -342,7 +341,7 @@ MonoBehaviour:
     m_maxInstances: 2
     m_timeBetweenDuplicatePlay: 0.1
     m_play3D: 0
-    m_panLevel: 0
+    m_panLevel: 1
     m_spread: 0
     m_dopplerLevel: 0
     m_minDistance: 1000
@@ -352,7 +351,7 @@ MonoBehaviour:
   AfgIntro:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: c2d37c962ece93c4896c237bac542a95, type: 3}
+    - {fileID: 8300000, guid: e09d33d4471a441057b457f6174623a6, type: 3}
     VolGroup: 3
     m_bypassEffects: 0
     m_loop: 0
@@ -366,7 +365,7 @@ MonoBehaviour:
     m_maxInstances: 1
     m_timeBetweenDuplicatePlay: 0.1
     m_play3D: 0
-    m_panLevel: 0
+    m_panLevel: 1
     m_spread: 0
     m_dopplerLevel: 0
     m_minDistance: 1000
@@ -376,7 +375,7 @@ MonoBehaviour:
   AfgOutro:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: 1e67f7db42e37d34f8b895f54f7166b0, type: 3}
+    - {fileID: 8300000, guid: 5eb61f63c03c57555b0e089eccd758be, type: 3}
     VolGroup: 3
     m_bypassEffects: 0
     m_loop: 0
@@ -390,7 +389,7 @@ MonoBehaviour:
     m_maxInstances: 1
     m_timeBetweenDuplicatePlay: 0.1
     m_play3D: 0
-    m_panLevel: 0
+    m_panLevel: 1
     m_spread: 0
     m_dopplerLevel: 0
     m_minDistance: 1000
@@ -400,7 +399,7 @@ MonoBehaviour:
   ArcIntro:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: c61ba10ecdd7eef43a5b4bc4592b4402, type: 3}
+    - {fileID: 8300000, guid: fd395b09aed69d8a111c81d635c88e41, type: 3}
     VolGroup: 3
     m_bypassEffects: 0
     m_loop: 0
@@ -414,7 +413,7 @@ MonoBehaviour:
     m_maxInstances: 1
     m_timeBetweenDuplicatePlay: 0.1
     m_play3D: 0
-    m_panLevel: 0
+    m_panLevel: 1
     m_spread: 0
     m_dopplerLevel: 0
     m_minDistance: 1000
@@ -424,7 +423,7 @@ MonoBehaviour:
   ArcOutro:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: 18d159b2674c3e14a81a8b59172a6a3d, type: 3}
+    - {fileID: 8300000, guid: e7bc384315c8015457c7e34394ec0723, type: 3}
     VolGroup: 3
     m_bypassEffects: 0
     m_loop: 0
@@ -438,7 +437,7 @@ MonoBehaviour:
     m_maxInstances: 1
     m_timeBetweenDuplicatePlay: 0.1
     m_play3D: 0
-    m_panLevel: 0
+    m_panLevel: 1
     m_spread: 0
     m_dopplerLevel: 0
     m_minDistance: 1000
@@ -448,7 +447,7 @@ MonoBehaviour:
   KowIntro:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: d39f5c9673a72f9429f66efcb038c389, type: 3}
+    - {fileID: 8300000, guid: de9284a7023940ce9fceab53bc9e6cbb, type: 3}
     VolGroup: 3
     m_bypassEffects: 0
     m_loop: 0
@@ -462,7 +461,7 @@ MonoBehaviour:
     m_maxInstances: 1
     m_timeBetweenDuplicatePlay: 0.1
     m_play3D: 0
-    m_panLevel: 0
+    m_panLevel: 1
     m_spread: 0
     m_dopplerLevel: 0
     m_minDistance: 1000
@@ -472,7 +471,7 @@ MonoBehaviour:
   KowOutro:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: eef8964dc6dd1e943a896804b2631456, type: 3}
+    - {fileID: 8300000, guid: fa43c681e2776a9a1e59b9aeeedd1d80, type: 3}
     VolGroup: 3
     m_bypassEffects: 0
     m_loop: 0
@@ -486,7 +485,7 @@ MonoBehaviour:
     m_maxInstances: 1
     m_timeBetweenDuplicatePlay: 0.1
     m_play3D: 0
-    m_panLevel: 0
+    m_panLevel: 1
     m_spread: 0
     m_dopplerLevel: 0
     m_minDistance: 1000
@@ -496,7 +495,7 @@ MonoBehaviour:
   Silence:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: b21a2b5012d5577419f2c7849c5ebdfb, type: 3}
+    - {fileID: 8300000, guid: f959b670f58cc33f74d705e91ef96c86, type: 3}
     VolGroup: 3
     m_bypassEffects: 0
     m_loop: 1
@@ -510,7 +509,7 @@ MonoBehaviour:
     m_maxInstances: 1
     m_timeBetweenDuplicatePlay: 0.1
     m_play3D: 0
-    m_panLevel: 0
+    m_panLevel: 1
     m_spread: 0
     m_dopplerLevel: 0
     m_minDistance: 5
@@ -520,7 +519,7 @@ MonoBehaviour:
   CombatTheme1:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 854726929bd25694ab8d4ae693bf79b6, type: 3}
+    - {fileID: 8300000, guid: 7d99192769bbfd32954aac0a38608efc, type: 3}
     VolGroup: 3
     m_bypassEffects: 0
     m_loop: 1
@@ -534,7 +533,7 @@ MonoBehaviour:
     m_maxInstances: 2
     m_timeBetweenDuplicatePlay: 0.1
     m_play3D: 0
-    m_panLevel: 0
+    m_panLevel: 1
     m_spread: 0
     m_dopplerLevel: 0
     m_minDistance: 5
@@ -544,7 +543,7 @@ MonoBehaviour:
   CombatTheme2:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 4bd971fee9e314c4a9492598f44901f9, type: 3}
+    - {fileID: 8300000, guid: bedfdead414fd838e515e5b9e8807805, type: 3}
     VolGroup: 3
     m_bypassEffects: 0
     m_loop: 1
@@ -558,7 +557,7 @@ MonoBehaviour:
     m_maxInstances: 2
     m_timeBetweenDuplicatePlay: 0.1
     m_play3D: 0
-    m_panLevel: 0
+    m_panLevel: 1
     m_spread: 0
     m_dopplerLevel: 0
     m_minDistance: 5
@@ -568,7 +567,7 @@ MonoBehaviour:
   HighDrama1:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: dfb8ea6d5c3116041ab60b888f329799, type: 3}
+    - {fileID: 8300000, guid: 3eb9964cf157c841e0edd769527e7c63, type: 3}
     VolGroup: 3
     m_bypassEffects: 0
     m_loop: 1
@@ -582,7 +581,7 @@ MonoBehaviour:
     m_maxInstances: 2
     m_timeBetweenDuplicatePlay: 0.1
     m_play3D: 0
-    m_panLevel: 0
+    m_panLevel: 1
     m_spread: 0
     m_dopplerLevel: 0
     m_minDistance: 5
@@ -592,7 +591,7 @@ MonoBehaviour:
   HighDrama2:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 2697be19bcd8ab34aaf5026a27a67b68, type: 3}
+    - {fileID: 8300000, guid: 414de5d815c7e57fe3c009aee18b2982, type: 3}
     VolGroup: 3
     m_bypassEffects: 0
     m_loop: 1
@@ -606,7 +605,7 @@ MonoBehaviour:
     m_maxInstances: 2
     m_timeBetweenDuplicatePlay: 0.1
     m_play3D: 0
-    m_panLevel: 0
+    m_panLevel: 1
     m_spread: 0
     m_dopplerLevel: 0
     m_minDistance: 5

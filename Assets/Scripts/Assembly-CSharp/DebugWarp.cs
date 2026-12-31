@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class DebugWarp : MonoBehaviour
 {
@@ -151,8 +152,8 @@ public class DebugWarp : MonoBehaviour
 				a.navAgent.ResetPath();
 			}
 			a.navAgent.enabled = false;
-			int navMeshLayerFromName = NavMeshUtils.GetNavMeshLayerFromName("Default");
-			UnityEngine.AI.NavMeshHit navMeshHit = NavMeshUtils.SampleNavMesh(pos, 1 << navMeshLayerFromName);
+			int navMeshLayerFromName = NavMesh.GetNavMeshLayerFromName("Default");
+			NavMeshHit navMeshHit = NavMeshUtils.SampleNavMesh(pos, 1 << navMeshLayerFromName);
 			if (navMeshHit.hit)
 			{
 				a.SetPosition(navMeshHit.position);

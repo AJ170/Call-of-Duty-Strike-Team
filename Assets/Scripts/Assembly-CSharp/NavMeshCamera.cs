@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class NavMeshCamera : CameraBase, PlayCameraInterface
 {
@@ -81,7 +82,7 @@ public class NavMeshCamera : CameraBase, PlayCameraInterface
 
 	private float mRealTimeLastFrame;
 
-	private UnityEngine.AI.NavMeshAgent mNavAgent;
+	private NavMeshAgent mNavAgent;
 
 	private float mTargetingDist = 20f;
 
@@ -278,7 +279,7 @@ public class NavMeshCamera : CameraBase, PlayCameraInterface
 	private bool AttachToNavMesh(int cameraNavMeshLayer)
 	{
 		mCameraNavMeshMask = 1 << cameraNavMeshLayer;
-		UnityEngine.AI.NavMeshHit navMeshHit = NavMeshUtils.SampleNavMesh(base.transform.position, mCameraNavMeshMask);
+		NavMeshHit navMeshHit = NavMeshUtils.SampleNavMesh(base.transform.position, mCameraNavMeshMask);
 		if (navMeshHit.hit)
 		{
 			GameObject gameObject = new GameObject("NavCamParent");
@@ -288,9 +289,9 @@ public class NavMeshCamera : CameraBase, PlayCameraInterface
 			mTargetingAdjacent = mTargetingDist / Mathf.Cos((float)Math.PI / 180f * Pitch);
 			base.transform.position = new Vector3(0f, 0f, 0f);
 			SetCameraRelativeToTarget();
-			mNavAgent = gameObject.AddComponent<UnityEngine.AI.NavMeshAgent>();
+			mNavAgent = gameObject.AddComponent<NavMeshAgent>();
 			mNavAgent.updateRotation = false;
-			mNavAgent.obstacleAvoidanceType = UnityEngine.AI.ObstacleAvoidanceType.NoObstacleAvoidance;
+			mNavAgent.obstacleAvoidanceType = ObstacleAvoidanceType.NoObstacleAvoidance;
 			mNavAgent.walkableMask = 1 << cameraNavMeshLayer;
 			mNavAgent.autoRepath = false;
 			mNavAgent.autoTraverseOffMeshLink = false;
@@ -315,7 +316,7 @@ public class NavMeshCamera : CameraBase, PlayCameraInterface
 		yaw = num;
 		num = (IdealPitch = eulerAngles.x);
 		pitch = num;
-		int navMeshLayerFromName = NavMeshUtils.GetNavMeshLayerFromName("Camera");
+		int navMeshLayerFromName = NavMesh.GetNavMeshLayerFromName("Camera");
 		if (!AttachToNavMesh(navMeshLayerFromName))
 		{
 		}
@@ -414,9 +415,6 @@ public class NavMeshCamera : CameraBase, PlayCameraInterface
 
 	private void DisableInput()
 	{
-#if UNITY_EDITOR || UNITY_STANDALONE
-		ResetMouseRotation();
-#endif
 		if (mInputEnabled)
 		{
 			mInputEnabled = false;
@@ -616,6 +614,9 @@ public class NavMeshCamera : CameraBase, PlayCameraInterface
 		}
 		else if (allowPinchZoom)
 		{
+			mIdealFocusPoint = CurrentFocusPoint();
+			mLastDistToFocus = 0f;
+			mIsZooming = true;
 			float num = IdealFov - delta * pinchZoomSensitivity;
 			float num2 = pinchZoomSensitivity;
 			float num3 = 10f;
@@ -631,91 +632,10 @@ public class NavMeshCamera : CameraBase, PlayCameraInterface
 				value2 = Mathf.Clamp(value2, 0f, num3);
 				num2 *= (num3 - value2) / num3;
 			}
-			ApplyZoomDelta(-delta * num2);
+			IdealFov -= delta * num2;
+			IdealFov = Mathf.Clamp(IdealFov, 1f, 180f);
 		}
 	}
-
-	private void ApplyZoomDelta(float fovDelta)
-	{
-		mIdealFocusPoint = CurrentFocusPoint();
-		mLastDistToFocus = 0f;
-		mIsZooming = true;
-		IdealFov = Mathf.Clamp(IdealFov + fovDelta, MIN_FOV, MAX_FOV);
-	}
-
-#if UNITY_EDITOR || UNITY_STANDALONE
-	private bool mMouseRotating;
-	private Vector2 mLastMouseRotatePosition;
-
-	private bool CanUseDesktopCameraInput()
-	{
-		GameController game = GameController.Instance;
-		CameraManager cameras = CameraManager.Instance;
-		return mInputEnabled && Input.touchCount == 0 && game != null && !game.IsPaused &&
-			!game.IsFirstPerson && !CinematicHelper.IsInCinematic && cameras != null &&
-			!cameras.IsSwitching && cameras.ActiveCamera == CameraManager.ActiveCameraType.PlayCamera &&
-			cameras.PlayCameraController.CurrentCameraBase == this &&
-			(MessageBoxController.Instance == null || !MessageBoxController.Instance.IsAnyMessageActive);
-	}
-
-	private void ApplyMouseWheelZoom(float wheelDelta)
-	{
-		if (wheelDelta == 0f || !allowPinchZoom || !CanUseDesktopCameraInput()) return;
-		float targetFov = Mathf.Clamp(IdealFov - wheelDelta * 3f, MinFov, MaxFov);
-		if (targetFov != IdealFov) ApplyZoomDelta(targetFov - IdealFov);
-	}
-
-	private void UpdateMouseRotation(Vector2 position, bool pressed, bool held, bool released)
-	{
-		if (!allowOrbit || !CanUseDesktopCameraInput())
-		{
-			ResetMouseRotation();
-			return;
-		}
-		if (pressed)
-		{
-			if (position.x < 0f || position.y < 0f || position.x >= Screen.width || position.y >= Screen.height) return;
-			Camera_OnRotateBegin(position, position);
-			panVelocity = Vector3.zero;
-			mPanMove = Vector3.zero;
-			orbitVelocity = Vector2.zero;
-			mBeginRotateMove = false;
-			mMouseRotating = true;
-			mLastMouseRotatePosition = position;
-			return;
-		}
-		if (!mMouseRotating) return;
-		if (released || !held)
-		{
-			ResetMouseRotation();
-			return;
-		}
-		Vector2 delta = position - mLastMouseRotatePosition;
-		mLastMouseRotatePosition = position;
-		Camera_OnRotateMove(position, position, delta.x * yawSensitivity * 0.02f);
-	}
-
-	private void ResetMouseRotation()
-	{
-		if (!mMouseRotating) return;
-		mMouseRotating = false;
-		if (Input.touchCount == 0)
-		{
-			Camera_OnRotateEnd(Vector2.zero, Vector2.zero, 0f);
-			disableFingerDrag = false;
-		}
-	}
-
-	private void OnDisable()
-	{
-		ResetMouseRotation();
-	}
-
-	private void OnApplicationFocus(bool focused)
-	{
-		if (!focused) ResetMouseRotation();
-	}
-#endif
 
 	private void Camera_OnTwoFingerDragBegin(Vector2 fingerPos, Vector2 startPos)
 	{
@@ -953,7 +873,8 @@ public class NavMeshCamera : CameraBase, PlayCameraInterface
 		}
 		base.transform.rotation = Quaternion.Euler(pitch, yaw, 0f);
 		Vector3 vector4 = base.transform.position - vector3;
-		Matrix4x4 matrix4x = Matrix4x4.TRS(q: (!(mNavAgent != null)) ? Quaternion.Euler(pitch - num3, yaw - num2, 0f) : Quaternion.Euler(0f, yaw - num2, 0f), pos: Vector3.zero, s: new Vector3(1f, 1f, 1f));
+		Quaternion q = ((!(mNavAgent != null)) ? Quaternion.Euler(pitch - num3, yaw - num2, 0f) : Quaternion.Euler(0f, yaw - num2, 0f));
+		Matrix4x4 matrix4x = Matrix4x4.TRS(Vector3.zero, q, new Vector3(1f, 1f, 1f));
 		Vector3 vector5 = matrix4x * vector4;
 		Vector3 vector6 = vector5 - vector4;
 		mWorldSpacePanScale = mWorldSpacePanScale * 0.98f + ((!mInputEnabled) ? 0f : mTargetWorldSpacePanScale) * 0.02f;
@@ -972,8 +893,8 @@ public class NavMeshCamera : CameraBase, PlayCameraInterface
 		{
 			mNavAgent.Move(mPanMove + mWorldSpacePan * num4);
 			base.transform.position += vector6;
-			UnityEngine.AI.NavMeshHit hit;
-			if (UnityEngine.AI.NavMesh.SamplePosition(base.transform.position, out hit, mTargetingDist * 2f, mCameraNavMeshMask))
+			NavMeshHit hit;
+			if (NavMesh.SamplePosition(base.transform.position, out hit, mTargetingDist * 2f, mCameraNavMeshMask))
 			{
 				float to = hit.position.y - mNavAgent.transform.position.y;
 				base.transform.localPosition = new Vector3(base.transform.localPosition.x, Mathf.Lerp(base.transform.localPosition.y, to, 0.5f), base.transform.localPosition.z);
@@ -988,10 +909,6 @@ public class NavMeshCamera : CameraBase, PlayCameraInterface
 
 	private void LateUpdate()
 	{
-#if UNITY_EDITOR || UNITY_STANDALONE
-		UpdateMouseRotation(Input.mousePosition, Input.GetMouseButtonDown(1), Input.GetMouseButton(1), Input.GetMouseButtonUp(1));
-		ApplyMouseWheelZoom(Input.mouseScrollDelta.y);
-#endif
 		Apply();
 	}
 

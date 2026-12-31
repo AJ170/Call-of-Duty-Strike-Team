@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class MoveToDescriptor : TaskDescriptor
 {
@@ -13,7 +14,7 @@ public class MoveToDescriptor : TaskDescriptor
 
 	public TaskDescriptor ExecuteOnCompletion;
 
-	protected UnityEngine.AI.NavMeshPath mPath;
+	protected NavMeshPath mPath;
 
 	public override Task CreateTask(TaskManager owner, TaskManager.Priority priority, Task.Config flags)
 	{

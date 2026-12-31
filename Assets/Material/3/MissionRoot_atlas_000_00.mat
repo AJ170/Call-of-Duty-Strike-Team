@@ -2,36 +2,40 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!21 &2100000
 Material:
-  serializedVersion: 6
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: MissionRoot_atlas_000_00
-  m_Shader: {fileID: 4800000, guid: 439d541709b4a6a448c2713d912f016a, type: 3}
-  m_ShaderKeywords: 
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
+  m_Shader: {fileID: 4800000, guid: f5955802a492ca623bfc9c4fb8da4000, type: 3}
+  m_ShaderKeywords: []
   m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
   m_SavedProperties:
-    serializedVersion: 3
+    serializedVersion: 2
     m_TexEnvs:
-    - _DetailTex:
-        m_Texture: {fileID: 2800000, guid: 45f7cc996ab3dea42aab1aaa7414f9ec, type: 3}
+    - first:
+        name: _MainTex
+      second:
+        m_Texture: {fileID: 2800000, guid: 38e0270034c58e28f73bf7befa71f886, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    - _MainTex:
-        m_Texture: {fileID: 2800000, guid: b641d8bf5ab77b7409b64e935ee6696f, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _SpecMap:
-        m_Texture: {fileID: 2800000, guid: bddd21503d2d45d4ba6af647c26ad5ed, type: 3}
+    - first:
+        name: _SpecMap
+      second:
+        m_Texture: {fileID: 2800000, guid: 1ddc5aa6359f890718cdd3a6ff67e781, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Floats:
-    - _DetailPower: 0.5
-    - _SpecPower: 10
+    - first:
+        name: _SpecPower
+      second: 90
+    - first:
+        name: _Reflectivity
+      second: 0.3
     m_Colors:
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: _Color
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: _SpecDir
+      second: {r: 0.552664, g: 0.41709307, b: 0.7215235, a: 0}

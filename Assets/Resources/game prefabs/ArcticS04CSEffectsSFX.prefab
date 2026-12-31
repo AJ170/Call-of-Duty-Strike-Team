@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1509620645993757}
+  m_RootGameObject: {fileID: 135799}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1509620645993757
+--- !u!1 &135799
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4462065594424615}
-  - 114: {fileID: 114794544765289243}
+  - 4: {fileID: 447590}
+  - 114: {fileID: 11476447}
   m_Layer: 0
   m_Name: ArcticS04CSEffectsSFX
   m_TagString: Untagged
@@ -28,23 +28,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4462065594424615
+--- !u!4 &447590
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1509620645993757}
+  m_GameObject: {fileID: 135799}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!114 &114794544765289243
+--- !u!114 &11476447
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1509620645993757}
+  m_GameObject: {fileID: 135799}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c919a96253a39a4d5c87c150d6582584, type: 3}
@@ -53,7 +53,7 @@ MonoBehaviour:
   TruckInArSFour:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: 27540a5a9fb24ff4f9967045c4772fd9, type: 3}
+    - {fileID: 8300000, guid: 7079fe1df89bc241c546100b6dbe02b8, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -77,7 +77,7 @@ MonoBehaviour:
   TruckMoveArSFour:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: bbb90cfbdfb35fd45a85c0e230b7b705, type: 3}
+    - {fileID: 8300000, guid: 8347827f4d440366c2509014e160c3c0, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -101,7 +101,7 @@ MonoBehaviour:
   DoorSlamShut:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: 1492d91842ce5b8428985a99ec9e88d2, type: 3}
+    - {fileID: 8300000, guid: ab8f370d63662a946f659cf8f3dd95cb, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -125,7 +125,7 @@ MonoBehaviour:
   DoorOpen:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: 0756bc8065627e340be323da222fd52b, type: 3}
+    - {fileID: 8300000, guid: 39529473cac564ebca9184d357d345e0, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -149,7 +149,7 @@ MonoBehaviour:
   TruckIdleLoopArSFour:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: a5ee06c77297ffb4c8be51eba3af6613, type: 3}
+    - {fileID: 8300000, guid: b4af84b93d332301ee8a019c3a54f9f7, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 1
@@ -173,7 +173,7 @@ MonoBehaviour:
   TruckStopArSFour:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: e6c57e482f3d5884ca0026eafe9c13db, type: 3}
+    - {fileID: 8300000, guid: d7cd266584833889c863b08538de8f03, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -197,7 +197,7 @@ MonoBehaviour:
   MantleGrabPitchedDown:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: f8fc51e89fc1f034c9c22b4da73db5b7, type: 3}
+    - {fileID: 8300000, guid: 155a7d3b42b57a0738c979d271c66ecd, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -221,7 +221,7 @@ MonoBehaviour:
   FSMetalPitchedDown:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 7acbc232f7cb9484b84be603c6a4d1db, type: 3}
+    - {fileID: 8300000, guid: f56d3c7a7c107a3bf78629605a5cd843, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -245,7 +245,7 @@ MonoBehaviour:
   MetalDoorOpen:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: 67bc33669205efe4c879b09eafc435ca, type: 3}
+    - {fileID: 8300000, guid: 4f3e6bb984c9871c8cebfba423565bf6, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -269,7 +269,7 @@ MonoBehaviour:
   ArcDoorOpenCabin:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: 67bc33669205efe4c879b09eafc435ca, type: 3}
+    - {fileID: 8300000, guid: 4f3e6bb984c9871c8cebfba423565bf6, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -293,7 +293,7 @@ MonoBehaviour:
   SnowFSLoop:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: d52569053909d3144962bac759513d12, type: 3}
+    - {fileID: 8300000, guid: 3817ad3a18ecc55cba50afc6b27f5616, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 1

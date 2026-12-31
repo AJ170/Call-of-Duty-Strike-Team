@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!43 &4300000
+Mesh:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: DoorBlockCube02
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 36
+    topology: 0
+    firstVertex: 0
+    vertexCount: 36
+    localAABB:
+      m_Center: {x: 0, y: -9.536743E-07, z: 0}
+      m_Extent: {x: 0.5000005, y: 0.50000095, z: 0.5}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: []
+  m_RootBoneNameHash: 0
+  m_MeshCompression: 1
+  m_StreamCompression: 0
+  m_IsReadable: 0
+  m_KeepVertices: 1
+  m_KeepIndices: 1
+  m_IndexBuffer:
+  m_Skin: []
+  m_VertexData:
+    m_CurrentChannels: 0
+    m_VertexCount: 0
+    m_Channels: []
+    m_Streams: []
+    m_DataSize: 0
+    _typelessdata:
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 108
+      m_Range: 1.0000024
+      m_Start: -0.5000019
+      m_Data: f7ffff000000f7ffff200000f7fffff7ffff180000000000f7fffff7ffff000000f7fffff7fffff7fffff7ffff200000f7fffff7fffff7fffff7fffff7ffff200000f7ffff200000200000f7fffff7fffff7fffff7fffff7fffffffffff7ffff200000200000f7ffff200000fffffff7ffff200000200000000000600000200000f7ffff200000fffffff7ffff200000ffffff000000200000200000000000600000ffffff000000200000180000000000f7ffff200000000000600000ffffff000000200000f7ffff000000f7ffff180000000000f7ffff180000000000f7ffff200000f7ffff200000200000000000600000180000000000f7ffff200000f7fffff7ffff200000f7ffff200000ffffff000000200000f7fffff7fffff7fffff7ffff000000f7ffffffffff000000200000fffffff7ffff200000f7fffff7fffff7ffff
+      m_BitSize: 24
+    m_UV:
+      m_NumItems: 144
+      m_Range: 1
+      m_Start: 0
+      m_Data: 000000000000ffffffffffffffffff000000000000000000000000ffffffffffffffffff000000000000ffffffffffffffffff000000000000000000000000ffffffffffffffffff000000000000ffffffffffffffffff000000000000000000000000ffffffffffffffffff000000000000ffffffffffffffffff000000000000000000000000ffffffffffffffffff000000000000ffffffffffffffffff000000000000000000000000ffffffffffffffffff000000000000ffffffffffffffffff000000000000000000000000ffffffffffffffffff7fb4ab005f567fb4fbaa09a17fb4fb005f567fb4ab005f567fb4abaa09a17fb4fbaa09a180b44baa09a1d50901005f56d50901aa09a180b44baa09a180b44b005f56d50901005f562a5f56005f562a5fa6aa09a12a5fa6005f562a5f56005f562a5f56aa09a12a5fa6aa09a12a5f56ab09012a5fa655b44b2a5fa6ab09012a5f56ab09012a5f5655b44b2a5fa655b44b7fb4ab55b44b7fb4fbab09017fb4abab09017fb4ab55b44b7fb4fb55b44b7fb4fbab090180b44bab0901d5090155b44b80b44b55b44b80b44bab0901d50901ab0901d5090155b44b
+      m_BitSize: 24
+    m_BindPoses:
+      m_NumItems: 0
+      m_Range: -Infinity
+      m_Start: Infinity
+      m_Data:
+      m_BitSize: 24
+    m_Normals:
+      m_NumItems: 72
+      m_Range: 2
+      m_Start: -1
+      m_Data: 330180efff7f330180efff7f330180efff7f330180efff7f330180efff7f330180efff7f0b0080ffffff0b0080ffffff0b0080ffffff0b0080ffffff0b0080ffffff0b0080ffffffccfe7f100080ccfe7f100080ccfe7f100080ccfe7f100080ccfe7f100080ccfe7f100080f4ff7f000000f4ff7f000000f4ff7f000000f4ff7f000000f4ff7f000000f4ff7f000000000000080080000000080080000000080080000000080080000000080080000000080080fffffff7ff7ffffffff7ff7ffffffff7ff7ffffffff7ff7ffffffff7ff7ffffffff7ff7f
+      m_BitSize: 24
+    m_Tangents:
+      m_NumItems: 72
+      m_Range: 1.0000068
+      m_Start: -1
+      m_Data: 000000a9ffff000000a9ffff000000a9ffff000000a9ffff000000a9ffff000000a9ffff000000a9ffff000000a9ffff000000a9ffff000000a9ffff000000a9ffff000000a9ffff000000a9ffff000000a9ffff000000a9ffff000000a9ffff000000a9ffff000000a9ffff000000a9ffff000000a9ffff000000a9ffff000000a9ffff000000a9ffff000000a9ffff1cffff97ffff1cffff97ffff1cffff97ffff1cffff97ffff1cffff97ffff1cffff97ffffffffff84ffffffffff84ffffffffff84ffffffffff84ffffffffff84ffffffffff84ffff
+      m_BitSize: 24
+    m_Weights:
+      m_NumItems: 0
+      m_Data:
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 36
+      m_Data: 3f00fcc00f
+      m_BitSize: 1
+    m_TangentSigns:
+      m_NumItems: 72
+      m_Data: 000000000000005055
+      m_BitSize: 1
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data:
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 36
+      m_Data: 40200c44611c48a22c4ce33c50244d54655d58a66d5ce77d60288e
+      m_BitSize: 6
+    m_Colors:
+      m_NumItems: 0
+      m_Data:
+      m_BitSize: 0
+  m_LocalAABB:
+    m_Center: {x: 0, y: -9.536743E-07, z: 0}
+    m_Extent: {x: 0.5000005, y: 0.50000095, z: 0.5}
+  m_MeshUsageFlags: 0
+  m_MeshOptimized: 1

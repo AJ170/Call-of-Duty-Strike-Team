@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1361792246864007}
+  m_RootGameObject: {fileID: 143812}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1361792246864007
+--- !u!1 &143812
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4821857240257468}
-  - 114: {fileID: 114113635140763129}
+  - 4: {fileID: 425811}
+  - 114: {fileID: 11452704}
   m_Layer: 0
   m_Name: KowloonS04CSEffectsSFX
   m_TagString: Untagged
@@ -28,23 +28,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4821857240257468
+--- !u!4 &425811
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1361792246864007}
+  m_GameObject: {fileID: 143812}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 224.30219, y: -20.153809, z: 34.73985}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!114 &114113635140763129
+--- !u!114 &11452704
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1361792246864007}
+  m_GameObject: {fileID: 143812}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d058568ae04b754e60c69921cb2013ba, type: 3}
@@ -53,7 +53,7 @@ MonoBehaviour:
   ZiplineShort:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: 7d960d4afb5a6e94384f9930f581cf27, type: 3}
+    - {fileID: 8300000, guid: 6fca42f66d9078797a2d784c84756ace, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -77,7 +77,7 @@ MonoBehaviour:
   ZiplineUnhookKoFour:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: edd944bb15da8f749aee2cd3685c6662, type: 3}
+    - {fileID: 8300000, guid: fc746c9b3593038285b6c3071d3c82c3, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -101,7 +101,7 @@ MonoBehaviour:
   ExplosionKoFour:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: ff0b7430eef5e094099b875901c508f9, type: 3}
+    - {fileID: 8300000, guid: 52fede2e12cba89d9e9fde91f465343c, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -125,7 +125,7 @@ MonoBehaviour:
   DoorBarge:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: 21fc0162533521b47b9b1578705a9f80, type: 3}
+    - {fileID: 8300000, guid: 5da0d72142b06c553c79e59c010be034, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -149,7 +149,7 @@ MonoBehaviour:
   DoorPush:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: 4eb45a80fb582ca47b4cafb48ab7af81, type: 3}
+    - {fileID: 8300000, guid: 0b48d0d0ca854e9ab931e5d3bf493c1a, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -173,7 +173,7 @@ MonoBehaviour:
   DoorKickOpen:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: 45cac52e44099d64fa3978cd26b40076, type: 3}
+    - {fileID: 8300000, guid: 84675a742a215497e0c5565e3fcb3c18, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -197,7 +197,7 @@ MonoBehaviour:
   DoorSlamShut:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: c66bfd2b29638e84faa45f2413cc6038, type: 3}
+    - {fileID: 8300000, guid: 5db60171d6d33061824de0c1078441e0, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -221,7 +221,7 @@ MonoBehaviour:
   DoorExplode:
     m_nextSoundChoice: 0
     m_audioSourceData:
-    - {fileID: 8300000, guid: 4ae8412908b96ad4890c89538c16b80b, type: 3}
+    - {fileID: 8300000, guid: c94e707d6000993e1851d7e7198bfad1, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0

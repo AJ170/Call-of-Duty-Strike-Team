@@ -109,7 +109,7 @@ public class PostEffectsBase : MonoBehaviour
 		{
 			if (needDepth)
 			{
-				GetComponent<Camera>().depthTextureMode |= DepthTextureMode.Depth;
+				this.GetComponent<Camera>().depthTextureMode |= DepthTextureMode.Depth;
 			}
 			result = 1;
 		}

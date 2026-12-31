@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public static class WorldHelper
 {
@@ -462,7 +463,7 @@ public static class WorldHelper
 	{
 		if (noMantlingMask == 0)
 		{
-			mantlingLayer = 1 << NavMeshUtils.GetNavMeshLayerFromName("Jump");
+			mantlingLayer = 1 << NavMesh.GetNavMeshLayerFromName("Jump");
 			noMantlingMask = ~mantlingLayer;
 		}
 		a.navAgent.walkableMask = a.navAgent.walkableMask | mantlingLayer;
@@ -472,13 +473,13 @@ public static class WorldHelper
 	{
 		if (noMantlingMask == 0)
 		{
-			mantlingLayer = 1 << NavMeshUtils.GetNavMeshLayerFromName("Jump");
+			mantlingLayer = 1 << NavMesh.GetNavMeshLayerFromName("Jump");
 			noMantlingMask = ~mantlingLayer;
 		}
 		a.navAgent.walkableMask = a.navAgent.walkableMask & noMantlingMask;
 	}
 
-	public static bool CalculatePath_AvoidingMantlesWhenCarrying(Actor a, Vector3 destination, UnityEngine.AI.NavMeshPath path)
+	public static bool CalculatePath_AvoidingMantlesWhenCarrying(Actor a, Vector3 destination, NavMeshPath path)
 	{
 		if (!a.navAgent.enabled)
 		{
@@ -494,7 +495,7 @@ public static class WorldHelper
 		{
 			return false;
 		}
-		if (path.status == UnityEngine.AI.NavMeshPathStatus.PathPartial)
+		if (path.status == NavMeshPathStatus.PathPartial)
 		{
 			SetCanMantle(a);
 			return a.navAgent.CalculatePath(destination, path);

@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1689206243569274}
+  m_RootGameObject: {fileID: 178731}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1689206243569274
+--- !u!1 &178731
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4753825752046312}
-  - 114: {fileID: 114479808764924579}
+  - 4: {fileID: 431407}
+  - 114: {fileID: 11464435}
   m_Layer: 0
   m_Name: ExplosivesSFX
   m_TagString: Untagged
@@ -28,23 +28,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4753825752046312
+--- !u!4 &431407
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1689206243569274}
+  m_GameObject: {fileID: 178731}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 2.1447206, y: 4.362706, z: -3.0833502}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!114 &114479808764924579
+--- !u!114 &11464435
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1689206243569274}
+  m_GameObject: {fileID: 178731}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6a2a7f6752388964f31bcf39c9f6124f, type: 3}
@@ -53,7 +53,7 @@ MonoBehaviour:
   GrenadeRelease:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 67b7dcaa28314af49abf95dcd05a0049, type: 3}
+    - {fileID: 8300000, guid: cd92a85b04719fa079563bc5b87973d2, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -77,7 +77,7 @@ MonoBehaviour:
   GrenadeBounce:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: 699bd3c2e13f4184ca64d8e0bd300cb2, type: 3}
+    - {fileID: 8300000, guid: 6323e0a57115d08291275a109767b3b1, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -124,7 +124,7 @@ MonoBehaviour:
   GrenadeBounceWater:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 78d82d3bc711fc94187c71f2aea7050e, type: 3}
+    - {fileID: 8300000, guid: 0d950ca408726a7751091f5b07587e14, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -148,7 +148,7 @@ MonoBehaviour:
   GrenadeExplosion:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: b867af38aaeba4542a36701b058a9834, type: 3}
+    - {fileID: 8300000, guid: 078be3fd013eb5ad665c2a6815312900, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -172,7 +172,7 @@ MonoBehaviour:
   GrenadeExplodeUnderwater:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 07dfb74ec519a824cb0c58ee260a3e0e, type: 3}
+    - {fileID: 8300000, guid: c0c5fbf76e01405cbb5f5a0627da2b89, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -196,7 +196,7 @@ MonoBehaviour:
   C4DoorBombPlant:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 0e07346832a796a489715fbaca50fbeb, type: 3}
+    - {fileID: 8300000, guid: 0644268909d1fc2618abdf2e2330ead8, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -220,7 +220,7 @@ MonoBehaviour:
   C4DoorFuseClick:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: df92293b6518f0f42899a0ca0468aaf1, type: 3}
+    - {fileID: 8300000, guid: 9903b0e3b9c0aec91a2426f8c8658c41, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -244,7 +244,7 @@ MonoBehaviour:
   C4DoorFuseBeep:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: d97c8d2114be7254e9042d0da3e13400, type: 3}
+    - {fileID: 8300000, guid: 773e71e9c1b388c3fd0cb19de48685e3, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -268,7 +268,7 @@ MonoBehaviour:
   C4DoorBreachExplosion:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: c51fc15f7dafaf542a55744ceca79ea4, type: 3}
+    - {fileID: 8300000, guid: 57bf9b2ccb8f6a68b1d906c0f3b1570f, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -292,7 +292,7 @@ MonoBehaviour:
   ExplodeMortar:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: 2231807cd33dd17489b01c1411aa4720, type: 3}
+    - {fileID: 8300000, guid: 73ffda150ca2b0ddfed2c09fe5879d2c, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -316,7 +316,7 @@ MonoBehaviour:
   BarrelExplode:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: 46664500c83a74847903b69ca0cdcb34, type: 3}
+    - {fileID: 8300000, guid: f71000bfa473d9cae8bcf24af275d831, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -340,7 +340,7 @@ MonoBehaviour:
   CarExplode:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: dfcca8f00402ac94d8ad87f4aba4738c, type: 3}
+    - {fileID: 8300000, guid: 1877b5940cde2826530d7e21177e523d, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -364,7 +364,7 @@ MonoBehaviour:
   AmmoCrateDestroy:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: bb721a7830a76f3498a0b1b3bac011d8, type: 3}
+    - {fileID: 8300000, guid: 482da49b6e30ccfdf20ab5ea0affaa1a, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -388,7 +388,7 @@ MonoBehaviour:
   ClaymorePlant:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 6f77f0548a95af844b117cef2ff03cd3, type: 3}
+    - {fileID: 8300000, guid: ab61bb45133a93a81a57dad022e2b219, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -412,7 +412,7 @@ MonoBehaviour:
   ClaymoreTriggered:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: a6d9bf7ff21c69540bc0cf7be1e2c26b, type: 3}
+    - {fileID: 8300000, guid: 3170c7a3e0f017da5ceb91b238d5b9ed, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -436,7 +436,7 @@ MonoBehaviour:
   HelicopterExplode:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 46664500c83a74847903b69ca0cdcb34, type: 3}
+    - {fileID: 8300000, guid: f71000bfa473d9cae8bcf24af275d831, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0

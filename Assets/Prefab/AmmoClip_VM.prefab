@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1032612049426718}
+  m_RootGameObject: {fileID: 172114}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1032612049426718
+--- !u!1 &172114
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4794885122721076}
-  - 111: {fileID: 111022962033517473}
+  - 4: {fileID: 418809}
+  - 111: {fileID: 11194528}
   m_Layer: 0
   m_Name: AmmoClip_VM
   m_TagString: Untagged
@@ -28,26 +28,26 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4794885122721076
+--- !u!4 &418809
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1032612049426718}
+  m_GameObject: {fileID: 172114}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
-  - {fileID: 4864050949422958}
-  - {fileID: 4466110854816042}
+  - {fileID: 430704}
+  - {fileID: 462408}
   m_Father: {fileID: 0}
---- !u!111 &111022962033517473
+--- !u!111 &11194528
 Animation:
   serializedVersion: 3
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1032612049426718}
+  m_GameObject: {fileID: 172114}
   m_Enabled: 1
   m_Animation: {fileID: 0}
   m_Animations: []
@@ -55,14 +55,14 @@ Animation:
   m_PlayAutomatically: 1
   m_AnimatePhysics: 0
   m_CullingType: 0
---- !u!1 &1693373996849955
+--- !u!1 &183867
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4864050949422958}
+  - 4: {fileID: 430704}
   m_Layer: 0
   m_Name: AmmoClip
   m_TagString: Untagged
@@ -70,25 +70,25 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4864050949422958
+--- !u!4 &430704
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1693373996849955}
+  m_GameObject: {fileID: 183867}
   m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
   m_LocalPosition: {x: 0.17099404, y: 0, z: -0.0018737316}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 4794885122721076}
---- !u!1 &1685592964705383
+  m_Father: {fileID: 418809}
+--- !u!1 &114979
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4466110854816042}
+  - 4: {fileID: 462408}
   m_Layer: 0
   m_Name: Type25_Clip_Control
   m_TagString: Untagged
@@ -96,66 +96,66 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4466110854816042
+--- !u!4 &462408
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1685592964705383}
+  m_GameObject: {fileID: 114979}
   m_LocalRotation: {x: 0.79048324, y: 7.345137E-08, z: -0.6124837, w: 4.6139593E-08}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.0000001, y: 0.9999998, z: 1.0000001}
   m_Children:
-  - {fileID: 4141806495940623}
-  m_Father: {fileID: 4794885122721076}
---- !u!1 &1009622359724676
+  - {fileID: 455399}
+  m_Father: {fileID: 418809}
+--- !u!1 &177565
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4141806495940623}
-  - 33: {fileID: 33740430554758268}
-  - 23: {fileID: 23458644659887974}
+  - 4: {fileID: 455399}
+  - 33: {fileID: 3304576}
+  - 23: {fileID: 2333723}
   m_Layer: 0
   m_Name: Type25Clip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 4294967295
+  m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4141806495940623
+--- !u!4 &455399
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1009622359724676}
+  m_GameObject: {fileID: 177565}
   m_LocalRotation: {x: 0.5589561, y: 0.43309137, z: -0.43309134, w: 0.558956}
   m_LocalPosition: {x: -0.02022861, y: -4.617125E-05, z: -0.0077928826}
   m_LocalScale: {x: 0.99999994, y: 0.99999994, z: 1.0000002}
   m_Children: []
-  m_Father: {fileID: 4466110854816042}
---- !u!33 &33740430554758268
+  m_Father: {fileID: 462408}
+--- !u!33 &3304576
 MeshFilter:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1009622359724676}
-  m_Mesh: {fileID: 4300000, guid: 8e96ba10a4204ad4aab6d8b2625ac3d7, type: 2}
---- !u!23 &23458644659887974
+  m_GameObject: {fileID: 177565}
+  m_Mesh: {fileID: 4300000, guid: 570b6909f4c922aabb3a12f7bb10f457, type: 2}
+--- !u!23 &2333723
 MeshRenderer:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1009622359724676}
+  m_GameObject: {fileID: 177565}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_LightmapIndex: 255
   m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
   m_Materials:
-  - {fileID: 2100000, guid: feeafd42cf51a304495580621cf31e9c, type: 2}
+  - {fileID: 2100000, guid: 163ad0cb557c6448aea43f38dd8608a2, type: 2}
   m_SubsetIndices: []
   m_StaticBatchInfo:
     firstSubMesh: 0

@@ -63,7 +63,7 @@ public class BundleWrapper
 		get
 		{
 			string text = "http://" + DebugDlcServer.Ip + ":8000/";
-			if (Application.platform == RuntimePlatform.WindowsEditor || Application.platform == RuntimePlatform.WindowsPlayer || Application.platform == RuntimePlatform.WebGLPlayer)
+			if (Application.platform == RuntimePlatform.WindowsEditor || Application.platform == RuntimePlatform.WindowsPlayer || Application.platform == RuntimePlatform.WindowsWebPlayer)
 			{
 				return text + "standalonewindows/" + mBundleSubPath + "/";
 			}

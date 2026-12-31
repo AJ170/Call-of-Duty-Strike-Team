@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1337382632646005}
+  m_RootGameObject: {fileID: 180439}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1337382632646005
+--- !u!1 &180439
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4846825157034091}
-  - 114: {fileID: 114612632996532813}
+  - 4: {fileID: 496397}
+  - 114: {fileID: 11427846}
   m_Layer: 0
   m_Name: FX_Minigun_muzzle
   m_TagString: Untagged
@@ -28,67 +28,67 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4846825157034091
+--- !u!4 &496397
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1337382632646005}
+  m_GameObject: {fileID: 180439}
   m_LocalRotation: {x: 0, y: -0.70710665, z: 0, w: 0.70710695}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
-  - {fileID: 4482023154442897}
-  - {fileID: 4580527868017508}
-  - {fileID: 4135890170654892}
+  - {fileID: 430084}
+  - {fileID: 478466}
+  - {fileID: 471343}
   m_Father: {fileID: 0}
---- !u!114 &114612632996532813
+--- !u!114 &11427846
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1337382632646005}
+  m_GameObject: {fileID: 180439}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e73339e66ce1f4bd7f9f5d6cec22e643, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  pfx: {fileID: 1337382632646005}
+  pfx: {fileID: 180439}
   time: 0.02
---- !u!1 &1639659057359998
+--- !u!1 &115826
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4482023154442897}
-  - 198: {fileID: 198692567041791906}
-  - 199: {fileID: 199777244866005852}
+  - 4: {fileID: 430084}
+  - 198: {fileID: 19839840}
+  - 199: {fileID: 19902229}
   m_Layer: 0
   m_Name: FX_Flare
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 4294967295
+  m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4482023154442897
+--- !u!4 &430084
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1639659057359998}
+  m_GameObject: {fileID: 115826}
   m_LocalRotation: {x: 0, y: 0.70710665, z: 0, w: 0.70710695}
   m_LocalPosition: {x: -0, y: 0, z: 0.0507735}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 4846825157034091}
---- !u!198 &198692567041791906
+  m_Father: {fileID: 496397}
+--- !u!198 &19839840
 ParticleSystem:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1639659057359998}
+  m_GameObject: {fileID: 115826}
   lengthInSec: 0.1
   startDelay: 0
   speed: 1
@@ -1095,19 +1095,19 @@ ParticleSystem:
     subEmitterCollision1: {fileID: 0}
     subEmitterDeath: {fileID: 0}
     subEmitterDeath1: {fileID: 0}
---- !u!199 &199777244866005852
+--- !u!199 &19902229
 ParticleSystemRenderer:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1639659057359998}
+  m_GameObject: {fileID: 115826}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_LightmapIndex: 255
   m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
   m_Materials:
-  - {fileID: 2100000, guid: 30dc79dffcfe1aa4ba934ae1b4f8a53c, type: 2}
+  - {fileID: 2100000, guid: 943bfaf4b53d64be3966215c4134da85, type: 2}
   m_SubsetIndices: []
   m_StaticBatchRoot: {fileID: 0}
   m_UseLightProbes: 0
@@ -1128,46 +1128,46 @@ ParticleSystemRenderer:
   m_Mesh1: {fileID: 0}
   m_Mesh2: {fileID: 0}
   m_Mesh3: {fileID: 0}
---- !u!1 &1637321775630074
+--- !u!1 &127419
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4580527868017508}
-  - 120: {fileID: 120175354905761347}
+  - 4: {fileID: 478466}
+  - 120: {fileID: 12002408}
   m_Layer: 0
   m_Name: FX_flare_big
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 4294967295
+  m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4580527868017508
+--- !u!4 &478466
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1637321775630074}
+  m_GameObject: {fileID: 127419}
   m_LocalRotation: {x: 0, y: -2.1073423E-07, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 4846825157034091}
---- !u!120 &120175354905761347
+  m_Father: {fileID: 496397}
+--- !u!120 &12002408
 LineRenderer:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1637321775630074}
+  m_GameObject: {fileID: 127419}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_LightmapIndex: 255
   m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
   m_Materials:
-  - {fileID: 2100000, guid: ad4f99ad14738984691132803c187c8a, type: 2}
+  - {fileID: 2100000, guid: 896c3111762fc9d0f5f01e91b03e7769, type: 2}
   m_SubsetIndices: []
   m_StaticBatchRoot: {fileID: 0}
   m_UseLightProbes: 0
@@ -1189,41 +1189,41 @@ LineRenderer:
       serializedVersion: 2
       rgba: 4278190080
   m_UseWorldSpace: 0
---- !u!1 &1945799164392008
+--- !u!1 &110030
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4135890170654892}
-  - 12: {fileID: 12251824910506836}
-  - 26: {fileID: 26334403951134027}
-  - 15: {fileID: 15121895518454677}
+  - 4: {fileID: 471343}
+  - 12: {fileID: 1214702}
+  - 26: {fileID: 2614570}
+  - 15: {fileID: 1599536}
   m_Layer: 0
   m_Name: FX_smoke
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 4294967295
+  m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4135890170654892
+--- !u!4 &471343
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1945799164392008}
+  m_GameObject: {fileID: 110030}
   m_LocalRotation: {x: 0, y: 0.70710665, z: 0, w: 0.70710695}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 4846825157034091}
---- !u!12 &12251824910506836
+  m_Father: {fileID: 496397}
+--- !u!12 &1214702
 ParticleAnimator:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1945799164392008}
+  m_GameObject: {fileID: 110030}
   Does Animate Color?: 1
   colorAnimation[0]:
     serializedVersion: 2
@@ -1248,20 +1248,20 @@ ParticleAnimator:
   damping: 1
   stopSimulation: 0
   autodestruct: 1
---- !u!26 &26334403951134027
+--- !u!26 &2614570
 ParticleRenderer:
   serializedVersion: 2
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1945799164392008}
+  m_GameObject: {fileID: 110030}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_LightmapIndex: 255
   m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
   m_Materials:
-  - {fileID: 2100000, guid: 0e9516d55e32e0b4cb77ee0fc0dcb41f, type: 2}
+  - {fileID: 2100000, guid: 0519e59f25fec4b699b0a8c8908af2fc, type: 2}
   m_SubsetIndices: []
   m_StaticBatchRoot: {fileID: 0}
   m_UseLightProbes: 0
@@ -1279,13 +1279,13 @@ ParticleRenderer:
     x Tile: 1
     y Tile: 1
     cycles: 1
---- !u!15 &15121895518454677
+--- !u!15 &1599536
 EllipsoidParticleEmitter:
   serializedVersion: 2
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1945799164392008}
+  m_GameObject: {fileID: 110030}
   m_Enabled: 1
   m_Emit: 1
   minSize: 0.5

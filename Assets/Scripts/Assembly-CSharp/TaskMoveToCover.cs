@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class TaskMoveToCover : Task
 {
@@ -53,7 +54,7 @@ public class TaskMoveToCover : Task
 
 	private bool ignoreDodgeBecauseFPCanSeeUsAnyway;
 
-	private UnityEngine.AI.NavMeshHit myNavMeshHit;
+	private NavMeshHit myNavMeshHit;
 
 	private bool orderPopDown = true;
 

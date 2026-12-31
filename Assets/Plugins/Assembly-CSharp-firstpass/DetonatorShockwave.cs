@@ -18,7 +18,7 @@ public class DetonatorShockwave : DetonatorComponent
 
 	public Material shockwaveMaterial;
 
-	public LegacyParticleRenderMode renderMode;
+	public ParticleRenderMode renderMode;
 
 	public override void Init()
 	{

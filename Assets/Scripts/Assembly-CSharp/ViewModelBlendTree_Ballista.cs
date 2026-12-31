@@ -24,11 +24,11 @@ public class ViewModelBlendTree_Ballista : IViewModelWeaponBlendTree
 
 	public ViewModelBlendTree_Ballista(GameObject weapon, WeaponCoreAnims coreAnims, BallistaAnims specificAnims)
 	{
-		mHipsFire = weapon.GetComponent<Animation>().AddClipSafe(specificAnims.HipsFire, "HipsFire");
-		mSightsFire = weapon.GetComponent<Animation>().AddClipSafe(specificAnims.SightsFire, "SightsFire");
-		mHipsChamber = weapon.GetComponent<Animation>().AddClipSafe(specificAnims.HipsChamber, "HipsChamber");
-		mSightsChamber = weapon.GetComponent<Animation>().AddClipSafe(specificAnims.SightsChamber, "SightsChamber");
-		mReload = weapon.GetComponent<Animation>().AddClipSafe(specificAnims.Reload, "Reload");
+		mHipsFire = AnimationExtensions.AddClipSafe(weapon.GetComponent<Animation>(), specificAnims.HipsFire, "HipsFire");
+		mSightsFire = AnimationExtensions.AddClipSafe(weapon.GetComponent<Animation>(), specificAnims.SightsFire, "SightsFire");
+		mHipsChamber = AnimationExtensions.AddClipSafe(weapon.GetComponent<Animation>(), specificAnims.HipsChamber, "HipsChamber");
+		mSightsChamber = AnimationExtensions.AddClipSafe(weapon.GetComponent<Animation>(), specificAnims.SightsChamber, "SightsChamber");
+		mReload = AnimationExtensions.AddClipSafe(weapon.GetComponent<Animation>(), specificAnims.Reload, "Reload");
 		mReload.wrapMode = WrapMode.Once;
 		ViewModelRig.SetupEventData(out mReloadEventTimes, specificAnims.ReloadEmptyEvents, specificAnims.RechamberingEvents);
 	}

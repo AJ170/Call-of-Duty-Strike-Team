@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class EmitParticles : MonoBehaviour
 {
-	public LegacyParticleEmitter emitter;
+	public ParticleEmitter emitter;
 
 	public Transform left;
 

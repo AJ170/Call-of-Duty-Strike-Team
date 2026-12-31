@@ -45,10 +45,7 @@ public class TaskOpen : Task
 			break;
 		}
 		case State.Opening:
-			if (mTarget == null || mTarget.m_Interface.State != BuildingDoor.DoorSate.Opening)
-			{
-				mState = State.OpeningComplete;
-			}
+			mState = State.OpeningComplete;
 			break;
 		case State.MovingToTarget:
 			break;
@@ -57,9 +54,7 @@ public class TaskOpen : Task
 
 	public override void Finish()
 	{
-		if (mTarget != null && mTarget.m_NavGate != null &&
-			mTarget.m_Interface.State != BuildingDoor.DoorSate.Open &&
-			mTarget.m_Interface.State != BuildingDoor.DoorSate.Missing)
+		if (mTarget.m_Interface.State != BuildingDoor.DoorSate.Open)
 		{
 			mActor.navAgent.walkableMask &= ~mTarget.m_NavGate.m_Interface.NavLayerID;
 		}
@@ -67,10 +62,6 @@ public class TaskOpen : Task
 
 	public override bool HasFinished()
 	{
-		if (mTarget == null)
-		{
-			return true;
-		}
 		if (mState == State.Start)
 		{
 			return false;

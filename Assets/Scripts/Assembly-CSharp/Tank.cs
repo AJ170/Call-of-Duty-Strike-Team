@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class Tank : MonoBehaviour
 {
@@ -21,7 +22,7 @@ public class Tank : MonoBehaviour
 
 	private SnapTarget mSnapTarget;
 
-	private UnityEngine.AI.NavMeshAgent mNavAgent;
+	private NavMeshAgent mNavAgent;
 
 	private HealthComponent mHealth;
 
@@ -129,17 +130,17 @@ public class Tank : MonoBehaviour
 
 	private void SetupNavMeshAgent()
 	{
-		UnityEngine.AI.NavMeshAgent navMeshAgent = base.gameObject.AddComponent<UnityEngine.AI.NavMeshAgent>();
+		NavMeshAgent navMeshAgent = base.gameObject.AddComponent<NavMeshAgent>();
 		navMeshAgent.angularSpeed = 90f;
 		navMeshAgent.autoTraverseOffMeshLink = false;
 		navMeshAgent.autoRepath = false;
 		navMeshAgent.radius = 5f;
-		navMeshAgent.obstacleAvoidanceType = UnityEngine.AI.ObstacleAvoidanceType.HighQualityObstacleAvoidance;
+		navMeshAgent.obstacleAvoidanceType = ObstacleAvoidanceType.HighQualityObstacleAvoidance;
 		navMeshAgent.avoidancePriority = 0;
 		navMeshAgent.speed = MAX_SPEED;
 		int num = 0;
-		num |= 1 << (NavMeshUtils.GetNavMeshLayerFromName("Default") & 0x1F);
-		num |= 1 << (NavMeshUtils.GetNavMeshLayerFromName("EnemyOnly") & 0x1F);
+		num |= 1 << (NavMesh.GetNavMeshLayerFromName("Default") & 0x1F);
+		num |= 1 << (NavMesh.GetNavMeshLayerFromName("EnemyOnly") & 0x1F);
 		navMeshAgent.walkableMask = num;
 		mNavAgent = navMeshAgent;
 	}

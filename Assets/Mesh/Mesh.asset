@@ -6,17 +6,17 @@ Mesh:
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
-  m_Name: Mesh
+  m_Name:
   m_SubMeshes:
   - serializedVersion: 2
     firstByte: 0
-    indexCount: 6
+    indexCount: 0
     topology: 0
     firstVertex: 0
-    vertexCount: 4
+    vertexCount: 0
     localAABB:
       m_Center: {x: 0, y: 0, z: 0}
-      m_Extent: {x: 0.125, y: 0.125, z: 2.77556E-16}
+      m_Extent: {x: 0, y: 0, z: 0}
   m_Shapes:
     vertices: []
     shapes: []
@@ -30,16 +30,20 @@ Mesh:
   m_IsReadable: 1
   m_KeepVertices: 1
   m_KeepIndices: 1
-  m_IndexBuffer: 000001000200000003000100
+  m_IndexBuffer:
   m_Skin: []
   m_VertexData:
-    m_CurrentChannels: 9
-    m_VertexCount: 4
+    m_CurrentChannels: 0
+    m_VertexCount: 0
     m_Channels:
     - stream: 0
       offset: 0
       format: 0
-      dimension: 3
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
     - stream: 0
       offset: 0
       format: 0
@@ -48,10 +52,6 @@ Mesh:
       offset: 0
       format: 0
       dimension: 0
-    - stream: 0
-      offset: 12
-      format: 0
-      dimension: 2
     - stream: 0
       offset: 0
       format: 0
@@ -61,11 +61,6 @@ Mesh:
       format: 0
       dimension: 0
     m_Streams:
-    - channelMask: 9
-      offset: 0
-      stride: 20
-      dividerOp: 0
-      frequency: 0
     - channelMask: 0
       offset: 0
       stride: 0
@@ -81,8 +76,13 @@ Mesh:
       stride: 0
       dividerOp: 0
       frequency: 0
-    m_DataSize: 80
-    _typelessdata: 0000003e0000003e0900a0a50000000000000000000000be000000be0900a0250000803f0000803f0000003e000000be0900a025000000000000803f000000be0000003e0900a0a50000803f00000000
+    - channelMask: 0
+      offset: 0
+      stride: 0
+      dividerOp: 0
+      frequency: 0
+    m_DataSize: 0
+    _typelessdata:
   m_CompressedMesh:
     m_Vertices:
       m_NumItems: 0
@@ -140,6 +140,6 @@ Mesh:
       m_BitSize: 0
   m_LocalAABB:
     m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0.125, y: 0.125, z: 2.77556E-16}
+    m_Extent: {x: 0, y: 0, z: 0}
   m_MeshUsageFlags: 0
   m_MeshOptimized: 1

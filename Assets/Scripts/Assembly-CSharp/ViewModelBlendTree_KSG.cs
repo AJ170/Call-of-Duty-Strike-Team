@@ -26,11 +26,11 @@ public class ViewModelBlendTree_KSG : IViewModelWeaponBlendTree
 
 	public ViewModelBlendTree_KSG(GameObject weapon, WeaponCoreAnims coreAnims, KSGAnims specificAnims)
 	{
-		mHipsFire = weapon.GetComponent<Animation>().AddClipSafe(specificAnims.HipsFire, "HipsFire");
-		mSightsFire = weapon.GetComponent<Animation>().AddClipSafe(specificAnims.SightsFire, "SightsFire");
-		mReloadStart = weapon.GetComponent<Animation>().AddClipSafe(specificAnims.ReloadStart, "ReloadStart");
-		mReloadLoop = weapon.GetComponent<Animation>().AddClipSafe(specificAnims.ReloadLoop, "ReloadLoop");
-		mReloadEnd = weapon.GetComponent<Animation>().AddClipSafe(specificAnims.ReloadEnd, "ReloadEnd");
+		mHipsFire = AnimationExtensions.AddClipSafe(weapon.GetComponent<Animation>(), specificAnims.HipsFire, "HipsFire");
+		mSightsFire = AnimationExtensions.AddClipSafe(weapon.GetComponent<Animation>(), specificAnims.SightsFire, "SightsFire");
+		mReloadStart = AnimationExtensions.AddClipSafe(weapon.GetComponent<Animation>(), specificAnims.ReloadStart, "ReloadStart");
+		mReloadLoop = AnimationExtensions.AddClipSafe(weapon.GetComponent<Animation>(), specificAnims.ReloadLoop, "ReloadLoop");
+		mReloadEnd = AnimationExtensions.AddClipSafe(weapon.GetComponent<Animation>(), specificAnims.ReloadEnd, "ReloadEnd");
 		mHipsFire.wrapMode = WrapMode.ClampForever;
 		mSightsFire.wrapMode = WrapMode.ClampForever;
 		mReloadStart.wrapMode = WrapMode.ClampForever;

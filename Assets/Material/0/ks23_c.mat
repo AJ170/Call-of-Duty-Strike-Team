@@ -7,7 +7,7 @@ Material:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: ks23_c
-  m_Shader: {fileID: 4800000, guid: ae8aac76bc3223f419b2dcaa39d2de53, type: 3}
+  m_Shader: {fileID: 4800000, guid: f18e656c3256aa5a0a403725044bb458, type: 3}
   m_ShaderKeywords: []
   m_CustomRenderQueue: -1
   m_SavedProperties:
@@ -16,13 +16,19 @@ Material:
     - first:
         name: _MainTex
       second:
-        m_Texture: {fileID: 2800000, guid: e9a3bbc3d2d78914e99ac26c1c5453b5, type: 3}
+        m_Texture: {fileID: 2800000, guid: 8c000c008f7d4c905d20180f1fe8f40c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - first:
+        name: _BumpMap
+      second:
+        m_Texture: {fileID: 2800000, guid: 9ba07949807f902205ab43d3399b03d2, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - first:
         name: _SpecMap
       second:
-        m_Texture: {fileID: 2800000, guid: d782af23f0bddf143b47a7f76610d9b7, type: 3}
+        m_Texture: {fileID: 2800000, guid: 3e0d21d319ce006e3f61e33711d3b100, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Floats:

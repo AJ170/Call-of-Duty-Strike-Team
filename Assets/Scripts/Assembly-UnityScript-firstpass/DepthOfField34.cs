@@ -154,12 +154,12 @@ public class DepthOfField34 : PostEffectsBase
 
 	public override void OnEnable()
 	{
-		GetComponent<Camera>().depthTextureMode |= DepthTextureMode.Depth;
+		this.GetComponent<Camera>().depthTextureMode |= DepthTextureMode.Depth;
 	}
 
 	public virtual float FocalDistance01(float worldDist)
 	{
-		return GetComponent<Camera>().WorldToViewportPoint((worldDist - GetComponent<Camera>().nearClipPlane) * GetComponent<Camera>().transform.forward + GetComponent<Camera>().transform.position).z / (GetComponent<Camera>().farClipPlane - GetComponent<Camera>().nearClipPlane);
+		return this.GetComponent<Camera>().WorldToViewportPoint((worldDist - this.GetComponent<Camera>().nearClipPlane) * this.GetComponent<Camera>().transform.forward + this.GetComponent<Camera>().transform.position).z / (this.GetComponent<Camera>().farClipPlane - this.GetComponent<Camera>().nearClipPlane);
 	}
 
 	public virtual int GetDividerBasedOnQuality()
@@ -209,16 +209,16 @@ public class DepthOfField34 : PostEffectsBase
 		bokeh = num;
 		float num2 = ((!bokeh) ? 1f : BOKEH_EXTRA_BLUR);
 		bool flag = quality > Dof34QualitySetting.OnlyBackground;
-		float num3 = focalSize / (GetComponent<Camera>().farClipPlane - GetComponent<Camera>().nearClipPlane);
+		float num3 = focalSize / (this.GetComponent<Camera>().farClipPlane - this.GetComponent<Camera>().nearClipPlane);
 		if (simpleTweakMode)
 		{
-			focalDistance01 = ((!objectFocus) ? FocalDistance01(focalPoint) : (GetComponent<Camera>().WorldToViewportPoint(objectFocus.position).z / GetComponent<Camera>().farClipPlane));
+			focalDistance01 = ((!objectFocus) ? FocalDistance01(focalPoint) : (this.GetComponent<Camera>().WorldToViewportPoint(objectFocus.position).z / this.GetComponent<Camera>().farClipPlane));
 			focalStartCurve = focalDistance01 * smoothness;
 			focalEndCurve = focalStartCurve;
 			bool num4 = flag;
 			if (num4)
 			{
-				num4 = focalPoint > GetComponent<Camera>().nearClipPlane + float.Epsilon;
+				num4 = focalPoint > this.GetComponent<Camera>().nearClipPlane + float.Epsilon;
 			}
 			flag = num4;
 		}
@@ -226,8 +226,8 @@ public class DepthOfField34 : PostEffectsBase
 		{
 			if ((bool)objectFocus)
 			{
-				Vector3 vector = GetComponent<Camera>().WorldToViewportPoint(objectFocus.position);
-				vector.z /= GetComponent<Camera>().farClipPlane;
+				Vector3 vector = this.GetComponent<Camera>().WorldToViewportPoint(objectFocus.position);
+				vector.z /= this.GetComponent<Camera>().farClipPlane;
 				focalDistance01 = vector.z;
 			}
 			else
@@ -239,7 +239,7 @@ public class DepthOfField34 : PostEffectsBase
 			bool num5 = flag;
 			if (num5)
 			{
-				num5 = focalPoint > GetComponent<Camera>().nearClipPlane + float.Epsilon;
+				num5 = focalPoint > this.GetComponent<Camera>().nearClipPlane + float.Epsilon;
 			}
 			flag = num5;
 		}

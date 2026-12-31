@@ -9,45 +9,45 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1547591627064602}
+  m_RootGameObject: {fileID: 153598}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1547591627064602
+--- !u!1 &153598
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4661109561520250}
-  - 198: {fileID: 198770517287449262}
-  - 199: {fileID: 199137934407956125}
-  - 114: {fileID: 114911854994828938}
+  - 4: {fileID: 420303}
+  - 198: {fileID: 19844433}
+  - 199: {fileID: 19997011}
+  - 114: {fileID: 11458057}
   m_Layer: 0
   m_Name: ElectricSparks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 4294967295
+  m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4661109561520250
+--- !u!4 &420303
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1547591627064602}
+  m_GameObject: {fileID: 153598}
   m_LocalRotation: {x: 0, y: 1, z: 0, w: -4.371139E-08}
   m_LocalPosition: {x: 1.3132191, y: 0.7165384, z: -4.4659705}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
-  - {fileID: 4369356382501807}
+  - {fileID: 409081}
   m_Father: {fileID: 0}
---- !u!198 &198770517287449262
+--- !u!198 &19844433
 ParticleSystem:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1547591627064602}
+  m_GameObject: {fileID: 153598}
   lengthInSec: 7
   startDelay: 0
   speed: 1
@@ -1054,19 +1054,19 @@ ParticleSystem:
     subEmitterCollision1: {fileID: 0}
     subEmitterDeath: {fileID: 0}
     subEmitterDeath1: {fileID: 0}
---- !u!199 &199137934407956125
+--- !u!199 &19997011
 ParticleSystemRenderer:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1547591627064602}
+  m_GameObject: {fileID: 153598}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_LightmapIndex: 255
   m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
   m_Materials:
-  - {fileID: 2100000, guid: a5cd4d7031d67ab4fb5ce708634b88be, type: 2}
+  - {fileID: 2100000, guid: 50608327b83fbed90df2a8615b0490ed, type: 2}
   m_SubsetIndices: []
   m_StaticBatchRoot: {fileID: 0}
   m_UseLightProbes: 0
@@ -1087,55 +1087,55 @@ ParticleSystemRenderer:
   m_Mesh1: {fileID: 0}
   m_Mesh2: {fileID: 0}
   m_Mesh3: {fileID: 0}
---- !u!114 &114911854994828938
+--- !u!114 &11458057
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1547591627064602}
+  m_GameObject: {fileID: 153598}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fc68485cbfd914caba5eff89b73e6139, type: 3}
   m_Name:
   m_EditorClassIdentifier:
-  SoundBank: {fileID: 114941463995791236, guid: d77bda3ddaa50ea4e8ffd14cd3693899, type: 2}
+  SoundBank: {fileID: 11490151, guid: 9637502f0d6d431e9e4480587d5102bf, type: 2}
   PlayFunction: ElectricSparks
   PlayOnceWhenFirstEmit: 0
   PlayCondition: 0
---- !u!1 &1430062187263397
+--- !u!1 &149444
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4369356382501807}
-  - 198: {fileID: 198635182669343148}
-  - 199: {fileID: 199442042782134831}
+  - 4: {fileID: 409081}
+  - 198: {fileID: 19869111}
+  - 199: {fileID: 19961155}
   m_Layer: 0
   m_Name: Electricity
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 4294967295
+  m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4369356382501807
+--- !u!4 &409081
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1430062187263397}
+  m_GameObject: {fileID: 149444}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 4661109561520250}
---- !u!198 &198635182669343148
+  m_Father: {fileID: 420303}
+--- !u!198 &19869111
 ParticleSystem:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1430062187263397}
+  m_GameObject: {fileID: 149444}
   lengthInSec: 7
   startDelay: 0
   speed: 1
@@ -2127,19 +2127,19 @@ ParticleSystem:
     subEmitterCollision1: {fileID: 0}
     subEmitterDeath: {fileID: 0}
     subEmitterDeath1: {fileID: 0}
---- !u!199 &199442042782134831
+--- !u!199 &19961155
 ParticleSystemRenderer:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1430062187263397}
+  m_GameObject: {fileID: 149444}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_LightmapIndex: 255
   m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
   m_Materials:
-  - {fileID: 2100000, guid: 5d97e3013f071ae4980151ec46acf8af, type: 2}
+  - {fileID: 2100000, guid: 64a150a2e1a1c235a95faf1f90109b0c, type: 2}
   m_SubsetIndices: []
   m_StaticBatchRoot: {fileID: 0}
   m_UseLightProbes: 0

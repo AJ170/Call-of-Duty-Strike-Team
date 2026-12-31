@@ -9,19 +9,19 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1463222067742344}
+  m_RootGameObject: {fileID: 148309}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1463222067742344
+--- !u!1 &148309
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4114630505797734}
-  - 114: {fileID: 114638085458972862}
-  - 114: {fileID: 114687687724436576}
+  - 4: {fileID: 453193}
+  - 114: {fileID: 11479698}
+  - 114: {fileID: 11485513}
   m_Layer: 0
   m_Name: GameSettings
   m_TagString: Untagged
@@ -29,23 +29,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4114630505797734
+--- !u!4 &453193
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1463222067742344}
+  m_GameObject: {fileID: 148309}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 1.257597, y: 1.18149, z: -30.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!114 &114638085458972862
+--- !u!114 &11479698
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1463222067742344}
+  m_GameObject: {fileID: 148309}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 31276b65418f0e9b7e94b20d51c007e4, type: 3}
@@ -54,20 +54,20 @@ MonoBehaviour:
   PERK_SLOT_COST: 500
   ALL_BUNDLE_COST: 11500
   DefaultCustomDescriptor:
-  - {fileID: 11400000, guid: f9d6ea210a47c0848b6e84bda41ac187, type: 2}
-  - {fileID: 11400000, guid: 35eb8e238b5e4f64dafe50fb50f68433, type: 2}
-  - {fileID: 11400000, guid: 90d51763c2522b844a512f3aecd40188, type: 2}
-  - {fileID: 11400000, guid: 798c16ada898c9d49b9117d038a068d3, type: 2}
+  - {fileID: 11400000, guid: fe305b33eb8d945c8f2b1fd75ab87a99, type: 2}
+  - {fileID: 11400000, guid: b6eb9ce7dc73e660ee9789f708e050af, type: 2}
+  - {fileID: 11400000, guid: d606072b056441f99b36fbedf7a49f26, type: 2}
+  - {fileID: 11400000, guid: bf3490c4f30385041b9653ef640e4e00, type: 2}
   VeteranEnemyHealthModifier: 2
   VeteranPlayerHealthModifier: 0.5
   FreePerkSetting: 2
-  FreeEquipmentSetting: {fileID: 11400000, guid: 20702eb7b968ed841b83292e2c2f1d67, type: 2}
---- !u!114 &114687687724436576
+  FreeEquipmentSetting: {fileID: 11400000, guid: 6292008ddd5210823a8e11390f002fea, type: 2}
+--- !u!114 &11485513
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1463222067742344}
+  m_GameObject: {fileID: 148309}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b3dd126dff159e7e10e61afe276e7b2b, type: 3}

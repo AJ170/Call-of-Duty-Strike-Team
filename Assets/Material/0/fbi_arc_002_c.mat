@@ -7,7 +7,7 @@ Material:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: fbi_arc_002_c
-  m_Shader: {fileID: 4800000, guid: ae8aac76bc3223f419b2dcaa39d2de53, type: 3}
+  m_Shader: {fileID: 4800000, guid: 8337aa8c28349d48ffd1fc10082d2ccf, type: 3}
   m_ShaderKeywords: []
   m_CustomRenderQueue: -1
   m_SavedProperties:
@@ -16,22 +16,19 @@ Material:
     - first:
         name: _MainTex
       second:
-        m_Texture: {fileID: 2800000, guid: 8b6675de4b255334a8f67e6096ca8aaa, type: 3}
+        m_Texture: {fileID: 2800000, guid: fcbcb59da4201ededa951e2ca450eb5a, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - first:
         name: _SpecMap
       second:
-        m_Texture: {fileID: 2800000, guid: b576aad2886d09340ba7ca04357c90a8, type: 3}
+        m_Texture: {fileID: 2800000, guid: 1718784e3e1f761f2de8672a5065b8c5, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Floats:
     - first:
         name: _SpecPower
-      second: 37.313435
-    - first:
-        name: _Reflectivity
-      second: 0.2835821
+      second: 10
     m_Colors:
     - first:
         name: _Color

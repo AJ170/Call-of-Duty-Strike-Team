@@ -9,43 +9,43 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1825194364840315}
+  m_RootGameObject: {fileID: 174332}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1825194364840315
+--- !u!1 &174332
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4942452253966778}
-  - 198: {fileID: 198584515587041246}
-  - 199: {fileID: 199626627296933187}
+  - 4: {fileID: 426613}
+  - 198: {fileID: 19872714}
+  - 199: {fileID: 19977162}
   m_Layer: 0
   m_Name: sniper_sup_muzzle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 4294967295
+  m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4942452253966778
+--- !u!4 &426613
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1825194364840315}
+  m_GameObject: {fileID: 174332}
   m_LocalRotation: {x: -0.7071076, y: 5.835291E-07, z: 0.707106, w: 4.7601455E-07}
   m_LocalPosition: {x: -10.927155, y: 0.725538, z: 3.4814525}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!198 &198584515587041246
+--- !u!198 &19872714
 ParticleSystem:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1825194364840315}
+  m_GameObject: {fileID: 174332}
   lengthInSec: 5
   startDelay: 0
   speed: 1
@@ -1067,19 +1067,19 @@ ParticleSystem:
     subEmitterCollision1: {fileID: 0}
     subEmitterDeath: {fileID: 0}
     subEmitterDeath1: {fileID: 0}
---- !u!199 &199626627296933187
+--- !u!199 &19977162
 ParticleSystemRenderer:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1825194364840315}
+  m_GameObject: {fileID: 174332}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_LightmapIndex: 255
   m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
   m_Materials:
-  - {fileID: 2100000, guid: 0e9516d55e32e0b4cb77ee0fc0dcb41f, type: 2}
+  - {fileID: 2100000, guid: 0519e59f25fec4b699b0a8c8908af2fc, type: 2}
   m_SubsetIndices: []
   m_StaticBatchRoot: {fileID: 0}
   m_UseLightProbes: 0

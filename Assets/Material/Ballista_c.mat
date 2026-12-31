@@ -7,7 +7,7 @@ Material:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: Ballista_c
-  m_Shader: {fileID: 4800000, guid: 04f653ef71ddfef4a947f45e5345ff9f, type: 3}
+  m_Shader: {fileID: 4800000, guid: f3157fedf3ba97c7ac397fc0fd3f4511, type: 3}
   m_ShaderKeywords: []
   m_CustomRenderQueue: -1
   m_SavedProperties:
@@ -16,19 +16,13 @@ Material:
     - first:
         name: _MainTex
       second:
-        m_Texture: {fileID: 2800000, guid: 11b95bcb1b747594f9236a6472ffad1e, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - first:
-        name: _BumpMap
-      second:
-        m_Texture: {fileID: 2800000, guid: ad52d8a03b7775c43944cd872c31ccd0, type: 3}
+        m_Texture: {fileID: 2800000, guid: 0059a5cbe5b8c6648a8735924af8f16e, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - first:
         name: _SpecMap
       second:
-        m_Texture: {fileID: 2800000, guid: c16281fba311f174698cb84bee3fd75d, type: 3}
+        m_Texture: {fileID: 2800000, guid: 87b189f112f69032953bdc1405913af3, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Floats:
@@ -38,4 +32,34 @@ Material:
     - first:
         name: _Reflectivity
       second: 0.25
-    m_Colors: {}
+    m_Colors:
+    - first:
+        name: _Color
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: _SpecDir
+      second: {r: -0.66, g: 0.333, b: 0.66, a: 1}
+    - first:
+        name: cAr
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: cAg
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: cAb
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: cBr
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: cBg
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: cBb
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: cC
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: _ReflectColor
+      second: {r: 1, g: 1, b: 1, a: 0.5}

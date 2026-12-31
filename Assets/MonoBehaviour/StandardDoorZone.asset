@@ -11,20 +11,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ca60ac5d73c174091631edad175f217, type: 3}
   m_Name: StandardDoorZone
   m_EditorClassIdentifier:
-  SP_OpenTowardsLeaveAjar: {fileID: 114445249656795553, guid: 0f995b30bc9a4bd468bbf778d022b987, type: 2}
-  SP_OpenAwayLeaveAjar: {fileID: 114049342705350636, guid: 77aa50688972c9b4eb8e7609872d2911, type: 2}
-  SP_OpenTowardsAndClose: {fileID: 114533126628611611, guid: 88560f5330bf47b45af2185db26913dd, type: 2}
-  SP_OpenAwayAndClose: {fileID: 114324043924830597, guid: b81fdc55cbc74db4980df32e910060ca, type: 2}
-  SP_WalkThroughAndCloseTowards: {fileID: 114926183681192813, guid: 1da4bd9b1b18f0644a2afb83602d80a7, type: 2}
-  SP_WalkThroughAndCloseAway: {fileID: 114271593043368719, guid: 3adb00729a92e0e49ad809a49fa9e221, type: 2}
-  SP_FlingOpenTowards: {fileID: 114378759026192589, guid: 2762b9b52d9456744a5b978bf417e90d, type: 2}
-  SP_BurstThrough: {fileID: 114760469822189765, guid: 104a7a6ae19166c47a1be19fabb9aca7, type: 2}
-  PlayerOpenTowardsNormal: {fileID: 114456320633436635, guid: 73ea84506bbb3b7469d2e163d7567922, type: 2}
-  PlayerOpenTowardsNormal_FPP: {fileID: 114034416297365244, guid: 7f40e4a1e15f4c44d88c61fcf08cea28, type: 2}
-  PlayerOpenAwayNormal: {fileID: 114291146607155017, guid: 6cb522f6fa5d695439d8239e01a8ef86, type: 2}
-  PlayerOpenAwayNormal_FPP: {fileID: 114223190462734046, guid: 988bf9b6dcbc81c42bd0e777e4004bf7, type: 2}
-  PlayerOpenTowardsStealth: {fileID: 114680076123247749, guid: 3dfb576b2b835bc43a9bf8b7c9d2a6dc, type: 2}
-  PlayerOpenAwayStealth: {fileID: 114741818059558928, guid: 77cba59fb3ca0ab498d7b840801c8da5, type: 2}
+  SP_OpenTowardsLeaveAjar: {fileID: 11449622, guid: 6919aac92dd6384afc022108d48089f3, type: 2}
+  SP_OpenAwayLeaveAjar: {fileID: 11459149, guid: 5cb8217d898a98469eace33e94822535, type: 2}
+  SP_OpenTowardsAndClose: {fileID: 11402361, guid: 52aaa498a2f12b80e8f46a9b03dd634d, type: 2}
+  SP_OpenAwayAndClose: {fileID: 11496512, guid: 86174bbf43af97e4e6215dba4b144570, type: 2}
+  SP_WalkThroughAndCloseTowards: {fileID: 11458519, guid: bf11fdfac6ad9105ef760d8381183229, type: 2}
+  SP_WalkThroughAndCloseAway: {fileID: 11403481, guid: 0024ee6cebe77f755c249f0dc7951452, type: 2}
+  SP_FlingOpenTowards: {fileID: 11463317, guid: 9157d2f2e82b77f0cc69b25b225b9947, type: 2}
+  SP_BurstThrough: {fileID: 11473262, guid: f6ed338037032b340b9e5b6f0d543b2e, type: 2}
+  PlayerOpenTowardsNormal: {fileID: 11406080, guid: 9135f16da4e7b586be840328230f82fa, type: 2}
+  PlayerOpenTowardsNormal_FPP: {fileID: 11405420, guid: 3bc91b504fb9f262cc928fe9bb33dae0, type: 2}
+  PlayerOpenAwayNormal: {fileID: 11448038, guid: e69daf6eeaea18d4cf50207f661230e0, type: 2}
+  PlayerOpenAwayNormal_FPP: {fileID: 11422920, guid: a069badacf186d6e2dcf59e035436d8a, type: 2}
+  PlayerOpenTowardsStealth: {fileID: 11473643, guid: 2170893d3a84c6f608c863ccc02495ee, type: 2}
+  PlayerOpenAwayStealth: {fileID: 11485752, guid: 1ccabade6224542b52857da518ae6641, type: 2}
   delay_OpenTowardsLeaveAjar: {x: 3.5, y: 2.5}
   delay_OpenAwayLeaveAjar: {x: 1.5, y: 3}
   delay_OpenTowardsAndClose: {x: 3, y: 3}

@@ -7,7 +7,7 @@ Material:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: MissionRoot_atlas_002_02
-  m_Shader: {fileID: 4800000, guid: fe36c8481cba2914490e59fdcc192546, type: 3}
+  m_Shader: {fileID: 4800000, guid: 9f64cb11c7b36137e981a3488b0552d8, type: 3}
   m_ShaderKeywords: []
   m_CustomRenderQueue: -1
   m_SavedProperties:
@@ -16,14 +16,23 @@ Material:
     - first:
         name: _MainTex
       second:
-        m_Texture: {fileID: 2800000, guid: 063cd24cde9f4624cab26a95c87c7665, type: 3}
+        m_Texture: {fileID: 2800000, guid: 31edf9635daa4c5da41fe1cfb2958e82, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    m_Floats: {}
+    - first:
+        name: _EmissiveTex
+      second:
+        m_Texture: {fileID: 2800000, guid: 5bcb6be091a3f538854be02570939450, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Floats:
+    - first:
+        name: _Shininess
+      second: 0.078125
     m_Colors:
     - first:
         name: _Color
       second: {r: 1, g: 1, b: 1, a: 1}
     - first:
-        name: _SpecDir
-      second: {r: -0.66, g: 0.333, b: 0.66, a: 1}
+        name: _SpecColor
+      second: {r: 0.5, g: 0.5, b: 0.5, a: 1}

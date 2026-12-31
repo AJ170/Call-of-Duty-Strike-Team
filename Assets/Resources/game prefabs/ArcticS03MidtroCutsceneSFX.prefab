@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1945762276548759}
+  m_RootGameObject: {fileID: 133478}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1945762276548759
+--- !u!1 &133478
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4517988410380540}
-  - 114: {fileID: 114765438961447926}
+  - 4: {fileID: 446269}
+  - 114: {fileID: 11460727}
   m_Layer: 0
   m_Name: ArcticS03MidtroCutsceneSFX
   m_TagString: Untagged
@@ -28,23 +28,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4517988410380540
+--- !u!4 &446269
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1945762276548759}
+  m_GameObject: {fileID: 133478}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!114 &114765438961447926
+--- !u!114 &11460727
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1945762276548759}
+  m_GameObject: {fileID: 133478}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a669beabb60cdef1c23f6ca7a086a55, type: 3}
@@ -53,7 +53,7 @@ MonoBehaviour:
   S_ARC_S3_MIDTRO_01:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 79c2cff9109e88246bd89ebd44f696e3, type: 3}
+    - {fileID: 8300000, guid: d5f08738824a535fb5a8505a2b42890a, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -77,7 +77,7 @@ MonoBehaviour:
   S_ARC_S3_MIDTRO_02:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 5c3a170df6944ae49bb58f8c913a78c5, type: 3}
+    - {fileID: 8300000, guid: 8a282105bf05b6a53746950ed5ac72b4, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -101,7 +101,7 @@ MonoBehaviour:
   S_PICKUP_ARC_S3_MIDTRO_03:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: a10ce9ff9f60b614282d9a7897eb7070, type: 3}
+    - {fileID: 8300000, guid: dccf93d00c6b96e3893ed2759483d591, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -125,7 +125,7 @@ MonoBehaviour:
   S_ARC_S3_MIDTRO_04:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 419306502ad0a4b4a8c27270bd541fff, type: 3}
+    - {fileID: 8300000, guid: 39ef2573091a340aacaa36d0a93dea1f, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0
@@ -149,7 +149,7 @@ MonoBehaviour:
   S_ARC_S3_MIDTRO_05:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 0eb962cb8a70d4e4d9e95c9d07d5079a, type: 3}
+    - {fileID: 8300000, guid: bc96f4241e34066e225c0c88c84665f7, type: 3}
     VolGroup: 1
     m_bypassEffects: 0
     m_loop: 0

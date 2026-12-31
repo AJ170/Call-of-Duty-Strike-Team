@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1206049100024365}
+  m_RootGameObject: {fileID: 139633}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1206049100024365
+--- !u!1 &139633
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4972278396686918}
-  - 111: {fileID: 111197165002907941}
+  - 4: {fileID: 407723}
+  - 111: {fileID: 11194205}
   m_Layer: 0
   m_Name: RiotShield
   m_TagString: Untagged
@@ -28,26 +28,26 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4972278396686918
+--- !u!4 &407723
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1206049100024365}
+  m_GameObject: {fileID: 139633}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
-  - {fileID: 4378157268817378}
-  - {fileID: 4039231132628998}
+  - {fileID: 480428}
+  - {fileID: 470118}
   m_Father: {fileID: 0}
---- !u!111 &111197165002907941
+--- !u!111 &11194205
 Animation:
   serializedVersion: 3
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1206049100024365}
+  m_GameObject: {fileID: 139633}
   m_Enabled: 1
   m_Animation: {fileID: 0}
   m_Animations: []
@@ -55,14 +55,14 @@ Animation:
   m_PlayAutomatically: 1
   m_AnimatePhysics: 0
   m_CullingType: 0
---- !u!1 &1064632082083729
+--- !u!1 &186203
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4378157268817378}
+  - 4: {fileID: 480428}
   m_Layer: 0
   m_Name: Particle View 001
   m_TagString: Untagged
@@ -70,25 +70,25 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4378157268817378
+--- !u!4 &480428
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1064632082083729}
+  m_GameObject: {fileID: 186203}
   m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 4972278396686918}
---- !u!1 &1697274381869264
+  m_Father: {fileID: 407723}
+--- !u!1 &138969
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4039231132628998}
+  - 4: {fileID: 470118}
   m_Layer: 0
   m_Name: Shield_Control
   m_TagString: Untagged
@@ -96,66 +96,66 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4039231132628998
+--- !u!4 &470118
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1697274381869264}
+  m_GameObject: {fileID: 138969}
   m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
   m_LocalPosition: {x: 0.00017586723, y: 0.69359004, z: -0.0013491958}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
-  - {fileID: 4702981590470204}
-  m_Father: {fileID: 4972278396686918}
---- !u!1 &1715862076981310
+  - {fileID: 492156}
+  m_Father: {fileID: 407723}
+--- !u!1 &140312
 GameObject:
   serializedVersion: 4
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4702981590470204}
-  - 33: {fileID: 33177696127945684}
-  - 23: {fileID: 23180314036147857}
+  - 4: {fileID: 492156}
+  - 33: {fileID: 3383742}
+  - 23: {fileID: 2333579}
   m_Layer: 0
   m_Name: riot_shield
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 4294967295
+  m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4702981590470204
+--- !u!4 &492156
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1715862076981310}
+  m_GameObject: {fileID: 140312}
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -0.00017586723, y: -0.15750764, z: 0.014579654}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 4039231132628998}
---- !u!33 &33177696127945684
+  m_Father: {fileID: 470118}
+--- !u!33 &3383742
 MeshFilter:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1715862076981310}
-  m_Mesh: {fileID: 4300000, guid: 323c2095729491d4e8bae8473f14c885, type: 2}
---- !u!23 &23180314036147857
+  m_GameObject: {fileID: 140312}
+  m_Mesh: {fileID: 4300000, guid: f8b4295c6b6f833599c096034a203154, type: 2}
+--- !u!23 &2333579
 MeshRenderer:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1715862076981310}
+  m_GameObject: {fileID: 140312}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_LightmapIndex: 255
   m_LightmapTilingOffset: {x: 1, y: 1, z: 0, w: 0}
   m_Materials:
-  - {fileID: 2100000, guid: 3e26661bd802fc346874a58509da3c93, type: 2}
+  - {fileID: 2100000, guid: f08c43e0a7aed5c047097827e9801c9d, type: 2}
   m_SubsetIndices: []
   m_StaticBatchInfo:
     firstSubMesh: 0

@@ -7,7 +7,7 @@ Material:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: veh_MI24P_HIND_c
-  m_Shader: {fileID: 4800000, guid: fe36c8481cba2914490e59fdcc192546, type: 3}
+  m_Shader: {fileID: 4800000, guid: bd65e7e49a62e0005bc2a0ec48dcc7a8, type: 3}
   m_ShaderKeywords: []
   m_CustomRenderQueue: -1
   m_SavedProperties:
@@ -16,11 +16,35 @@ Material:
     - first:
         name: _MainTex
       second:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: ccfba4c34c9caedbe06060bf16619815, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Floats: {}
     m_Colors:
     - first:
         name: _Color
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: _SpecDir
+      second: {r: -0.66, g: 0.333, b: 0.66, a: 1}
+    - first:
+        name: cAr
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: cAg
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: cAb
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: cBr
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: cBg
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: cBb
+      second: {r: 1, g: 1, b: 1, a: 1}
+    - first:
+        name: cC
       second: {r: 1, g: 1, b: 1, a: 1}

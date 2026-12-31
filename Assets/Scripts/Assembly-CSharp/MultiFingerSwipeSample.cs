@@ -48,7 +48,7 @@ public class MultiFingerSwipeSample : SampleBase
 
 	private void SpawnParticles(GameObject obj)
 	{
-		LegacyParticleEmitter componentInChildren = obj.GetComponentInChildren<LegacyParticleEmitter>();
+		ParticleEmitter componentInChildren = obj.GetComponentInChildren<ParticleEmitter>();
 		if ((bool)componentInChildren)
 		{
 			componentInChildren.Emit();

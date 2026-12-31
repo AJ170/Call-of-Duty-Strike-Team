@@ -147,7 +147,7 @@ public class ColorCorrectionCurves : PostEffectsBase
 		}
 		if (useDepthCorrection)
 		{
-			GetComponent<Camera>().depthTextureMode |= DepthTextureMode.Depth;
+			this.GetComponent<Camera>().depthTextureMode |= DepthTextureMode.Depth;
 		}
 		RenderTexture renderTexture = destination;
 		if (selectiveCc)

@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class GlobeSelect : MonoBehaviour
 {
@@ -97,7 +96,7 @@ public class GlobeSelect : MonoBehaviour
 		mLoadingSearchTypeLabel = LoadingText.gameObject.GetComponent<SearchTypeLabel>();
 		LoadingText.Text = Language.Get("S_LOADING_MSG_00");
 		yield return new WaitForSeconds(0.5f);
-		AsyncOperation settings = SceneManager.LoadSceneAsync("SettingsMenu", LoadSceneMode.Additive);
+		AsyncOperation settings = Application.LoadLevelAdditiveAsync("SettingsMenu");
 		while (!settings.isDone)
 		{
 			yield return settings;
@@ -106,7 +105,7 @@ public class GlobeSelect : MonoBehaviour
 		mLoadingSearchTypeLabel.ResetAndProcess();
 		StartCoroutine(FadeInGlobe(0.5f));
 		yield return new WaitForSeconds(0.5f);
-		AsyncOperation stats = SceneManager.LoadSceneAsync("StatsMenu", LoadSceneMode.Additive);
+		AsyncOperation stats = Application.LoadLevelAdditiveAsync("StatsMenu");
 		while (!stats.isDone)
 		{
 			yield return stats;
@@ -114,7 +113,7 @@ public class GlobeSelect : MonoBehaviour
 		StartCoroutine(FadeInGlobeBackground(0.5f));
 		LoadingText.Text = Language.Get("S_LOADING_MSG_05");
 		mLoadingSearchTypeLabel.ResetAndProcess();
-		AsyncOperation credits = SceneManager.LoadSceneAsync("Credits", LoadSceneMode.Additive);
+		AsyncOperation credits = Application.LoadLevelAdditiveAsync("Credits");
 		while (!credits.isDone)
 		{
 			yield return credits;
@@ -123,7 +122,7 @@ public class GlobeSelect : MonoBehaviour
 		LoadingText.Text = Language.Get("S_LOADING_MSG_06");
 		mLoadingSearchTypeLabel.ResetAndProcess();
 		StartCoroutine(CreateSatellites());
-		AsyncOperation globeadditive = SceneManager.LoadSceneAsync("GlobeSelectAdditive", LoadSceneMode.Additive);
+		AsyncOperation globeadditive = Application.LoadLevelAdditiveAsync("GlobeSelectAdditive");
 		while (!globeadditive.isDone)
 		{
 			yield return globeadditive;
@@ -131,7 +130,7 @@ public class GlobeSelect : MonoBehaviour
 		yield return new WaitForSeconds(0.3f);
 		LoadingText.Text = string.Empty;
 		mLoadingSearchTypeLabel.ResetAndProcess();
-        SceneManager.LoadSceneAsync("AlwaysLoaded", LoadSceneMode.Additive);
+		Application.LoadLevelAdditiveAsync("AlwaysLoaded");
 		CreditsController creditsController = UnityEngine.Object.FindObjectOfType(typeof(CreditsController)) as CreditsController;
 		if (creditsController == null || !creditsController.SequenceIsRunning)
 		{

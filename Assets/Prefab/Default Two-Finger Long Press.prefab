@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1792979371013426}
+  m_RootGameObject: {fileID: 161825}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1792979371013426
+--- !u!1 &161825
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4906902090738392}
-  - 114: {fileID: 114250972153816992}
+  - 4: {fileID: 448877}
+  - 114: {fileID: 11470007}
   m_Layer: 0
   m_Name: Default Two-Finger Long Press
   m_TagString: Untagged
@@ -28,23 +28,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4906902090738392
+--- !u!4 &448877
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1792979371013426}
+  m_GameObject: {fileID: 161825}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 141.00745, y: -213.04199, z: -34.64258}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!114 &114250972153816992
+--- !u!114 &11470007
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1792979371013426}
+  m_GameObject: {fileID: 161825}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d480943b39ccfe641dd7c25d903f1d74, type: 3}

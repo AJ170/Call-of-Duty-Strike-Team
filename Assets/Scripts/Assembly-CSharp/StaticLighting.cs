@@ -32,7 +32,7 @@ public class StaticLighting : MonoBehaviour
 			}
 			if (LightmapSettings.lightProbes != null && ProbeAnchor != null)
 			{
-				ProbeUtils.GetInterpolatedProbe(ProbeAnchor.position, mRenderers[0], mCoefficientTemp);
+				LightmapSettings.lightProbes.GetInterpolatedLightProbe(ProbeAnchor.position, mRenderers[0], mCoefficientTemp);
 			}
 			else
 			{

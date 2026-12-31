@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1070037046234411}
+  m_RootGameObject: {fileID: 180234}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1070037046234411
+--- !u!1 &180234
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4483718949865172}
-  - 114: {fileID: 114375702131510430}
+  - 4: {fileID: 420783}
+  - 114: {fileID: 11446070}
   m_Layer: 0
   m_Name: BodyFallHighSFX
   m_TagString: Untagged
@@ -28,23 +28,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4483718949865172
+--- !u!4 &420783
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1070037046234411}
+  m_GameObject: {fileID: 180234}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 215.42589, y: 3.973485, z: 6.1815357}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!114 &114375702131510430
+--- !u!114 &11446070
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1070037046234411}
+  m_GameObject: {fileID: 180234}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 452a094e60829ffdb286e2c2bccc7172, type: 3}
@@ -53,8 +53,8 @@ MonoBehaviour:
   BodyFallWood:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: 7e666eb9760d63c449e294b7efb52c44, type: 3}
-    - {fileID: 8300000, guid: 3bf95925f463cdd4b899fd4543b66004, type: 3}
+    - {fileID: 8300000, guid: a604021486acc98a95c6952b7c1b83c9, type: 3}
+    - {fileID: 8300000, guid: 3dbf396271f62325e6674a0f32597e27, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -78,7 +78,7 @@ MonoBehaviour:
   BodyFallWater:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: d5e69069e921bfc4183270ed9e39e0a2, type: 3}
+    - {fileID: 8300000, guid: 55bc55dcbb28b4f10c2ca1cd32682b48, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -102,8 +102,8 @@ MonoBehaviour:
   BodyFallDirt:
     m_nextSoundChoice: 1
     m_audioSourceData:
-    - {fileID: 8300000, guid: 8a4750b18dbcc4840b09b1f95bd8b4e5, type: 3}
-    - {fileID: 8300000, guid: 733c0ca859a15134e9bab8bc76bdd0dd, type: 3}
+    - {fileID: 8300000, guid: 70e0de8b409b04f8edd9035a25d6263c, type: 3}
+    - {fileID: 8300000, guid: 06349fdb5a3a48e819dfd73e08fa442d, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -127,8 +127,8 @@ MonoBehaviour:
   BodyFallMetalSolid:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: 35fcb0f7a1109f54e8068e2abd12a722, type: 3}
-    - {fileID: 8300000, guid: 27ac85ae757fb9f4293e78962715d97d, type: 3}
+    - {fileID: 8300000, guid: 9d85e5d4b4d819605dd4d8dd58027161, type: 3}
+    - {fileID: 8300000, guid: 4ee745c69fb0025bedb4477fbb02785d, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -152,8 +152,8 @@ MonoBehaviour:
   BodyFallStone:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: 8a4750b18dbcc4840b09b1f95bd8b4e5, type: 3}
-    - {fileID: 8300000, guid: 733c0ca859a15134e9bab8bc76bdd0dd, type: 3}
+    - {fileID: 8300000, guid: 70e0de8b409b04f8edd9035a25d6263c, type: 3}
+    - {fileID: 8300000, guid: 06349fdb5a3a48e819dfd73e08fa442d, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -177,8 +177,8 @@ MonoBehaviour:
   BodyFallSnow:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: 8a4750b18dbcc4840b09b1f95bd8b4e5, type: 3}
-    - {fileID: 8300000, guid: 733c0ca859a15134e9bab8bc76bdd0dd, type: 3}
+    - {fileID: 8300000, guid: 70e0de8b409b04f8edd9035a25d6263c, type: 3}
+    - {fileID: 8300000, guid: 06349fdb5a3a48e819dfd73e08fa442d, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -202,7 +202,7 @@ MonoBehaviour:
   BodyFallGeneric:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: c83fbfe9d00c22f46af81066eb3caedc, type: 3}
+    - {fileID: 8300000, guid: fe1126cc61de9a6ff15f57cbf332116b, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0
@@ -226,7 +226,7 @@ MonoBehaviour:
   BodyFallStealth:
     m_nextSoundChoice: 2
     m_audioSourceData:
-    - {fileID: 8300000, guid: c83fbfe9d00c22f46af81066eb3caedc, type: 3}
+    - {fileID: 8300000, guid: fe1126cc61de9a6ff15f57cbf332116b, type: 3}
     VolGroup: 0
     m_bypassEffects: 0
     m_loop: 0

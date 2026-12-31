@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using UnityEngine;
+using UnityEngine.Profiling;
 
 [RequireComponent(typeof(ContextMenuTriggerLogic))]
 public class GameController : MonoBehaviour
@@ -234,8 +235,6 @@ public class GameController : MonoBehaviour
 			return mTimeSinceLock > 2f;
 		}
 	}
-
-	public bool AimAssistEnabled { get; set; }
 
 	public bool DirectFireToSoftLockPosition
 	{
@@ -810,7 +809,7 @@ public class GameController : MonoBehaviour
 		GameSettings instance = GameSettings.Instance;
 		bool flag = instance != null;
 		mAimimgDownScopeThisFrame = AimingDownScope;
-		PeakHeapUsage = Math.Max(PeakHeapUsage, UnityEngine.Profiling.Profiler.usedHeapSize);
+		PeakHeapUsage = Math.Max(PeakHeapUsage, Profiler.usedHeapSize);
 		if (mPaused || !(deltaTime > 0f))
 		{
 			return;
@@ -890,21 +889,10 @@ public class GameController : MonoBehaviour
 			float num13 = num2 * num * num12;
 			num13 += CommonHudController.Instance.LookAmountTouch.x * num4;
 			num13 += CommonHudController.Instance.LookAmountGamepad.x * num6;
-#if UNITY_STANDALONE || UNITY_EDITOR
-			if (GameCursor.CanUseMouse)
-			{
-				num10 -= Input.GetAxisRaw("Mouse Y") * 2f;
-				num13 += Input.GetAxisRaw("Mouse X") * 2f;
-			}
-#endif
 			LastLookInput = new Vector2(num10, num13);
 			float num14 = 4f;
-			float a = 0f;
-			if (AimAssistEnabled)
-			{
-				a = ((!FirstPersonTargetIsLivingEnemy) ? 0f : Mathf.Clamp01(player.FirstPersonAimAssist));
-				a = Mathf.Clamp(mLastAimAssistValue - TimeManager.DeltaTime * num14, Mathf.Max(a, 0f), 1f);
-			}
+			float a = ((!FirstPersonTargetIsLivingEnemy) ? 0f : Mathf.Clamp01(player.FirstPersonAimAssist));
+			a = Mathf.Clamp(mLastAimAssistValue - TimeManager.DeltaTime * num14, Mathf.Max(a, 0f), 1f);
 			float num15 = Mathf.Lerp(1f, InputSettings.FirstPersonAimAssistSensitivityModifierX, a);
 			float num16 = Mathf.Lerp(1f, InputSettings.FirstPersonAimAssistSensitivityModifierY, a);
 			float num17 = ((!(mFirstPersonActor != null)) ? 1f : mFirstPersonActor.realCharacter.GetSensitivityModifier());
@@ -963,7 +951,7 @@ public class GameController : MonoBehaviour
 				}
 				if (mAutoSnapTarget != null)
 				{
-					if (AimAssistEnabled) FirstPersonSnapToActor(mAutoSnapTarget);
+					FirstPersonSnapToActor(mAutoSnapTarget);
 					mAutoSnapTarget = null;
 				}
 			}
@@ -1021,12 +1009,6 @@ public class GameController : MonoBehaviour
 			}
 			Vector2 delta = new Vector2(num34, 0f - num31);
 			delta.Scale(scale);
-#if UNITY_STANDALONE || UNITY_EDITOR
-			if (GameCursor.CanUseOverwatchMouse)
-			{
-				delta += new Vector2(-Input.GetAxisRaw("Mouse X"), -Input.GetAxisRaw("Mouse Y"));
-			}
-#endif
 			overwatchLC.DoPan(delta);
 		}
 	}
@@ -1890,7 +1872,6 @@ public class GameController : MonoBehaviour
 
 	public void ADSAutoLockOn()
 	{
-		if (!AimAssistEnabled) return;
 		GameSettings instance = GameSettings.Instance;
 		if (instance != null && instance.PlayerGameSettings().ADSAutoLockOn)
 		{
@@ -1971,7 +1952,7 @@ public class GameController : MonoBehaviour
 			mFirstPersonLockOnAngles -= vector;
 			TurnFirstPersonCamera(vector);
 			mLastLockOnUpdate += vector;
-			if (AimAssistEnabled && mFirstPersonLockOnAngles.sqrMagnitude < 1f && mFirstPersonPointOfInterest == null)
+			if (mFirstPersonLockOnAngles.sqrMagnitude < 1f && mFirstPersonPointOfInterest == null)
 			{
 				float num2 = ((!(mSoftLockTarget != null) || !(mSoftLockTarget.realCharacter != null)) ? 0f : Mathf.Clamp01(mSoftLockTarget.realCharacter.AliveTimeReal));
 				float x = ((!(Mathf.Abs(LastLookInput.x) < 0.25f) && Mathf.Sign(LastLookInput.x) != Mathf.Sign(mFirstPersonSoftLockAngles.x)) ? 0f : 1f);
@@ -2287,7 +2268,8 @@ public class GameController : MonoBehaviour
 					yield return null;
 				}
 				cam.Fov -= timeDelta * fovPerSecond;
-				cam.Rotation = Quaternion.RotateTowards(to: Quaternion.LookRotation((actor.realCharacter.GetCameraTransitionTarget() - cam.Position).normalized, Vector3.up), from: cam.Rotation, maxDegreesDelta: timeDelta * 30f);
+				Vector3 toTarget = (actor.realCharacter.GetCameraTransitionTarget() - cam.Position).normalized;
+				cam.Rotation = Quaternion.RotateTowards(cam.Rotation, Quaternion.LookRotation(toTarget, Vector3.up), timeDelta * 30f);
 			}
 			if (!CameraManager.Instance.IsSwitching && CameraManager.Instance.ActiveCamera != CameraManager.ActiveCameraType.StrategyCamera)
 			{
@@ -2297,7 +2279,7 @@ public class GameController : MonoBehaviour
 			mDisableZoomButtonsDuringCoroutineTransition = false;
 			UnityEngine.Object.Destroy(cam.gameObject);
 		}
-		if (AimAssistEnabled && mAutoSnapTarget == null && !(damageDealer == null))
+		if (mAutoSnapTarget == null && !(damageDealer == null))
 		{
 			mAutoSnapTarget = new AutoSnapTarget(damageDealer.baseCharacter.SnapTarget);
 		}
@@ -2461,40 +2443,36 @@ public class GameController : MonoBehaviour
 			cc.ForcedCutTo(cam);
 		}
 		mDisableZoomButtonsDuringCoroutineTransition = true;
-		try
+		CameraController cc2 = default(CameraController);
+		Func<bool> cameraCheck = () => (!cc2.IsTransitioning() && cc2.CurrentCameraBase == cam) || cc2.IsTransitioningTo(cam);
+		while (transitionTime > 0f && cameraCheck())
 		{
-			Func<bool> cameraCheck = () => cc != null && ((!cc.IsTransitioning() && cc.CurrentCameraBase == cam) || cc.IsTransitioningTo(cam));
-			while (transitionTime > 0f && cameraCheck())
+			if (InteractionsManager.Instance.IsPlayingCutscene())
 			{
-				if (InteractionsManager.Instance.IsPlayingCutscene())
-				{
-					yield break;
-				}
-				float timeDelta = TimeManager.DeltaTime;
-				if (IsPaused)
-				{
-					timeDelta = 0f;
-				}
-				transitionTime -= timeDelta;
-				if (!CameraManager.Instance.IsSwitching)
-				{
-					yield return null;
-				}
-				cam.Fov = fovCurve.Evaluate(transitionTime);
-				cam.Rotation = Quaternion.RotateTowards(cam.Rotation, targetCam.Rotation, timeDelta * 10f);
+				mDisableZoomButtonsDuringCoroutineTransition = false;
+				yield break;
+			}
+			float timeDelta = TimeManager.DeltaTime;
+			if (IsPaused)
+			{
+				timeDelta = 0f;
+			}
+			transitionTime -= timeDelta;
+			if (!CameraManager.Instance.IsSwitching)
+			{
 				yield return null;
 			}
-			if (cameraCheck())
-			{
-				cc.ForcedCutTo(targetCam);
-				cc.RestoreCameraToDefault();
-			}
+			cam.Fov = fovCurve.Evaluate(transitionTime);
+			cam.Rotation = Quaternion.RotateTowards(cam.Rotation, targetCam.Rotation, timeDelta * 10f);
+			yield return null;
 		}
-		finally
+		mDisableZoomButtonsDuringCoroutineTransition = false;
+		if (cameraCheck())
 		{
-			mDisableZoomButtonsDuringCoroutineTransition = false;
-			UnityEngine.Object.Destroy(cam.gameObject);
+			cc.ForcedCutTo(targetCam);
+			cc.RestoreCameraToDefault();
 		}
+		UnityEngine.Object.Destroy(cam.gameObject);
 	}
 
 	public void ExitFirstPerson(bool DoTransition)

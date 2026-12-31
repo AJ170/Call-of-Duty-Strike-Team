@@ -498,33 +498,4 @@ public class UIListItem : UIButton, IUIListObject, IEZDragDrop, IUIObject
 		gameObject.transform.rotation = rotation;
 		return (UIListItem)gameObject.AddComponent(typeof(UIListItem));
 	}
-
-	void IUIListObject.UpdateCamera()
-	{
-		UpdateCamera();
-	}
-
-	Vector2 IUIListObject.TopLeftEdge
-	{
-		get
-		{
-            return base.TopLeftEdge;
-        }
-	}
-
-	Vector2 IUIListObject.BottomRightEdge
-	{
-		get
-		{
-			return base.BottomRightEdge;
-		}
-	}
-
-	bool IUIListObject.Managed
-	{
-		get
-		{
-			return base.Managed;
-		}
-	}
 }

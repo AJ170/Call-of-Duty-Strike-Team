@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 public class NavigationZone : MonoBehaviour
 {
@@ -84,7 +85,7 @@ public class NavigationZone : MonoBehaviour
 		}
 		foreach (Transform item in transform)
 		{
-			UnityEngine.AI.OffMeshLink component = item.GetComponent<UnityEngine.AI.OffMeshLink>();
+			OffMeshLink component = item.GetComponent<OffMeshLink>();
 			if (component != null)
 			{
 				component.activated = true;
@@ -148,7 +149,7 @@ public class NavigationZone : MonoBehaviour
 		int num = first;
 		int num2 = 1;
 		int num3 = -1;
-		if (num < length - 1 && (mLinkArray[num + 1, end].position - comingFrom).sqrMagnitude > (mLinkArray[num, end].position - comingFrom).sqrMagnitude)
+		if (num < length - 1 && (mLinkArray[num, end].position - comingFrom).sqrMagnitude < (mLinkArray[num + 1, end].position - comingFrom).sqrMagnitude)
 		{
 			num2 = -num2;
 			num3 = -num3;

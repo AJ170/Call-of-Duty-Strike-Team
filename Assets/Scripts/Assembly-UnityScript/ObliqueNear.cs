@@ -19,14 +19,14 @@ public class ObliqueNear : MonoBehaviour
 
 	public virtual void OnPreCull()
 	{
-		Matrix4x4 projectionMatrix = GetComponent<Camera>().projectionMatrix;
-		Matrix4x4 worldToCameraMatrix = GetComponent<Camera>().worldToCameraMatrix;
+		Matrix4x4 projectionMatrix = this.GetComponent<Camera>().projectionMatrix;
+		Matrix4x4 worldToCameraMatrix = this.GetComponent<Camera>().worldToCameraMatrix;
 		Vector3 rhs = worldToCameraMatrix.MultiplyPoint(plane.position);
 		Vector3 vector = worldToCameraMatrix.MultiplyVector(-Vector3.up);
 		vector.Normalize();
 		Vector4 clipPlane = vector;
 		clipPlane.w = 0f - Vector3.Dot(vector, rhs);
-		GetComponent<Camera>().projectionMatrix = CalculateObliqueMatrix(projectionMatrix, clipPlane);
+		this.GetComponent<Camera>().projectionMatrix = CalculateObliqueMatrix(projectionMatrix, clipPlane);
 	}
 
 	public virtual void Main()

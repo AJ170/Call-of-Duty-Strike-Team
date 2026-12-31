@@ -9,18 +9,18 @@ Prefab:
     m_Modifications: []
     m_RemovedComponents: []
   m_ParentPrefab: {fileID: 0}
-  m_RootGameObject: {fileID: 1574304211586650}
+  m_RootGameObject: {fileID: 178238}
   m_IsPrefabParent: 1
   m_IsExploded: 0
---- !u!1 &1574304211586650
+--- !u!1 &178238
 GameObject:
   serializedVersion: 4
   m_ObjectHideFlags: 0
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
   m_Component:
-  - 4: {fileID: 4469865155838648}
-  - 114: {fileID: 114290807256965555}
+  - 4: {fileID: 434487}
+  - 114: {fileID: 11472775}
   m_Layer: 0
   m_Name: Default Mouse Pinch
   m_TagString: Untagged
@@ -28,23 +28,23 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4469865155838648
+--- !u!4 &434487
 Transform:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1574304211586650}
+  m_GameObject: {fileID: 178238}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 141.00745, y: -213.04199, z: -34.64258}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
---- !u!114 &114290807256965555
+--- !u!114 &11472775
 MonoBehaviour:
-  m_ObjectHideFlags: 0
+  m_ObjectHideFlags: 1
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 100100000}
-  m_GameObject: {fileID: 1574304211586650}
+  m_GameObject: {fileID: 178238}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 336cc20acf3a2de144b4b47d2dc7b8f5, type: 3}

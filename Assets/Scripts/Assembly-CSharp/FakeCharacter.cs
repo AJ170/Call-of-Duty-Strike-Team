@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class FakeCharacter : BaseCharacter
 {
@@ -33,7 +34,7 @@ public class FakeCharacter : BaseCharacter
 
 	private void Update()
 	{
-		UnityEngine.AI.NavMeshAgent component = GetComponent<UnityEngine.AI.NavMeshAgent>();
+		NavMeshAgent component = GetComponent<NavMeshAgent>();
 		component.enabled = mNextFrameNavMesh;
 		if (component.isOnOffMeshLink)
 		{

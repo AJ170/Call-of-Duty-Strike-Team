@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class TaskMultiCharacterSetPiece : Task
 {
@@ -186,7 +187,7 @@ public class TaskMultiCharacterSetPiece : Task
 					{
 						continue;
 					}
-					UnityEngine.AI.NavMeshPath navMeshPath = new UnityEngine.AI.NavMeshPath();
+					NavMeshPath navMeshPath = new NavMeshPath();
 					if (actor.navAgent.CalculatePath(formationSlot2.Position, navMeshPath))
 					{
 						if (navMeshPath.status != 0)
@@ -278,18 +279,16 @@ public class TaskMultiCharacterSetPiece : Task
 		}
 		case State.Animating:
 		{
+			for (int i = 0; i < mActors.Count; i++)
+			{
+				if (!mSetPiece.HasActorFinished(i))
+				{
+					mActors[i].realCharacter.mIdleTimer = 0f;
+				}
+			}
 			if (mSetPiece.HasFinished())
 			{
 				EndSetPiece();
-				break;
-			}
-			for (int i = 0; i < mActors.Count; i++)
-			{
-				Actor actor = mActors[i];
-				if (actor != null && actor.baseCharacter != null && !mSetPiece.HasActorFinished(i))
-				{
-					actor.baseCharacter.mIdleTimer = 0f;
-				}
 			}
 			break;
 		}

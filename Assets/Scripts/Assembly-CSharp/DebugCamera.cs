@@ -92,7 +92,7 @@ public class DebugCamera : MonoBehaviour
 			if (Input.GetKeyDown(KeyCode.O) && Input.GetKey(KeyCode.LeftShift))
 			{
 				string text = Application.persistentDataPath + string.Format("/capture-{0:yyyy-MM-dd_hh-mm-ss-tt}.png", DateTime.Now);
-				ScreenCapture.CaptureScreenshot(text);
+				UnityEngine.ScreenCapture.CaptureScreenshot(text);
 				Debug.Log(text);
 			}
 		}

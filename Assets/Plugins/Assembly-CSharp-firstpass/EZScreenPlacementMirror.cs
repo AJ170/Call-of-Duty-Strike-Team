@@ -26,7 +26,7 @@ public class EZScreenPlacementMirror
 		relativeTo.Copy(sp.relativeTo);
 		relativeObject = sp.relativeObject;
 		renderCamera = sp.renderCamera;
-		screenSize = new Vector2(sp.renderCamera.pixelWidth, sp.renderCamera.pixelHeight);
+		screenSize = new Vector2((float)sp.renderCamera.pixelWidth, (float)sp.renderCamera.pixelHeight);
 	}
 
 	public virtual bool Validate(EZScreenPlacement sp)

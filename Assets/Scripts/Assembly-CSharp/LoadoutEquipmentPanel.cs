@@ -1,4 +1,5 @@
 using System.Globalization;
+using UnityEngine;
 
 public class LoadoutEquipmentPanel : MenuScreenBlade
 {
@@ -47,7 +48,7 @@ public class LoadoutEquipmentPanel : MenuScreenBlade
 		{
 			string text2 = AutoLocalize.Get(item.LongDescription);
 			SelectedItemDescription.Text = text2;
-			SelectedItemDescription.GetComponent<UnityEngine.Renderer>().enabled = true;
+			SelectedItemDescription.GetComponent<Renderer>().enabled = true;
 		}
 		char c = CommonHelper.HardCurrencySymbol();
 		if (SelectedItemCost != null)
